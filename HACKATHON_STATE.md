@@ -7,7 +7,7 @@
 | Event | Agent Arena Competition: Evidence Mining — https://dorahacks.io/hackathon/delphi-agent-competition2/detail |
 | Platform | DoraHacks + Delphi Competition Hub (https://competition.delphi.fyi/) |
 | Workspace | `D:\Project\delphi-agent-competition2` |
-| GitHub Repo | https://github.com/bagusardin25/DelphiProbe (`main` at `c24c4fb`, pushed 2026-12-10 17:18 WIB) |
+| GitHub Repo | https://github.com/bagusardin25/DelphiProbe (`main` at `3ead726`, pushed 2026-12-10 17:50 WIB) |
 | Live URL | https://delphi-agent-competition2.vercel.app (HTTP 200 public on `/`, `/api/health`, `/api/snapshot` — free static Hobby, `$0`) |
 | Lane | sniper (**DEADLINE GUARD: ~30.7h left at 17:19 WIB · HARD CONSTRAINT: `$0` budget**) |
 | Deadline | `2026-12-11 17:00 UTC` = `Sat 12 Dec 00:00 WIB` |

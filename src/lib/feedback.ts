@@ -38,7 +38,7 @@ export function validateFeedbackPayload(
   const fullText = buildFeedbackText(finding);
   if (!WALLET_REGEX.test(issuedWallet)) {
     errors.push(
-      `Invalid DELPHI_ISSUED_WALLET ('${issuedWallet || "<empty>"}'). Must be 0x + 40 hex chars matching "Issued to wallet" on https://api-access.delphi.fyi.`
+      `Invalid DELPHI_ISSUED_WALLET (${describeWalletShape(issuedWallet)}). Must be 0x + 40 hex chars matching "Issued to wallet" on https://api-access.delphi.fyi.`
     );
   }
   if (!VALID_AREAS.has(finding.area)) {
@@ -175,4 +175,15 @@ export async function submitApprovedFeedback(
   );
 
   return { mode: "live", validated, submitted, mineCount };
+}
+
+/** Describes why a wallet string is malformed without printing the address itself. */
+function describeWalletShape(wallet: string | undefined): string {
+  if (!wallet) return "empty";
+  const issues: string[] = [];
+  if (!wallet.startsWith("0x")) issues.push(`prefix is "${wallet.slice(0, 2)}", expected "0x" (zero-x)`);
+  const body = wallet.slice(2);
+  if (body.length !== 40) issues.push(`${body.length} chars after the prefix, expected 40`);
+  if (/[^0-9a-fA-F]/.test(body)) issues.push("non-hex characters after the prefix");
+  return issues.length ? issues.join("; ") : "format looks valid";
 }
