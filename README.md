@@ -37,10 +37,10 @@ flowchart LR
 
 | Part | Status |
 |---|---|
-| Live Evidence API submissions (`/v1/submissions`) | **Real Mainnet, done 2026-12-10:** 11 judged across 8 markets — 4 accepted (`below_minimum`, $0), 7 `duplicate` (refunded), $0.00 judgment so far — receipts in `evidence/receipts/` |
+| Live Evidence API submissions (`/v1/submissions`) | **Real Mainnet, done 2026-12-10:** 11 judged across 8 markets — 4 accepted (`below_minimum`, $0, `settlementUpTo: "0"`), 7 `duplicate` (refunded), $0.00 judgment and $0 settlement ceiling — receipts in `evidence/receipts/` |
 | Live Feedback Bounty submissions (`/v1/feedback`) | Real execution — receipts in `evidence/feedback/` *(not yet: sent after final review)* |
 | Ops Console **Demo Fixture** source & `npm run verify` | Labelled `DEMO FIXTURE` data (`src/mocks/demoSnapshot.ts`); the default **Live Snapshot** source shows only real files from `evidence/` |
-| Evidence bundles (`bundles/*.json`) | Real public sources; every number in a note was checked against the linked page's raw HTML before submission |
+| Evidence bundles (`bundles/*.json`) | Real public sources; every figure in a note was checked against the linked source (raw HTML, JSON feed or PDF text) before submission; derived numbers (differences, durations) are computed from those figures |
 
 ## Honest limits
 

@@ -110,9 +110,11 @@ export interface SubmissionReceipt {
   marketShortTitle: string;
   direction: Direction;
   submittedAtUtc: string;
+  /** First poll that saw a terminal status (the API exposes no judge timestamp). */
   judgedAtUtc: string | null;
   latencyMs: number;
-  httpStatus: number;
+  /** HTTP status of the submit call when observed; null for SDK submits (the SDK does not expose it; OpenAPI documents 200/202). */
+  httpStatus: number | null;
   verdict: "accepted" | "duplicate" | "unverifiable" | "below_minimum" | "rejected" | "queued" | "manipulation";
   rationale: string;
   zeroPayReason: string | null;

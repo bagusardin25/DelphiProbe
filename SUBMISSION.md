@@ -19,14 +19,14 @@
 
 | # | Area | Title (`≤120` chars) | Char count | Proof (`submissionId` / trace) | Status |
 |---|---|---|---|---|---|
-| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 2020/4000 | `evidence/audit/sdk-diff.json` | Drafted (final review before sending) |
-| 2 | `markets` | `markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp` (96/120) | 1227/4000 | `evidence/markets/latest.json` | Drafted (final review before sending) |
-| 3 | `docs` | `DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms` (111/120) | 1913/4000 | `COMPETITION_DETAIL.md §6, §13` | Drafted (final review before sending) |
-| 4 | `keys` | `Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction` (99/120) | 1317/4000 | `COMPETITION_DETAIL.md §6–7 & DoraHacks Q&A` | Drafted (final review before sending) |
-| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 998/4000 | `RESEARCH.md §3 & evidence/markets/latest.json` | Drafted (final review before sending) |
-| 6 | `judging` | `Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum` (112/120) | 1693/4000 | `submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718` | Drafted (final review before sending) |
-| 7 | `api` | `SDK 2.6.2 waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget` (100/120) | 1624/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Drafted (final review before sending) |
-| 8 | `judging` | `duplicate verdicts return only "We already have this information." with no source or timestamp` (94/120) | 1325/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Drafted (final review before sending) |
+| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 2020/4000 | `evidence/audit/sdk-diff.json` | Ready (sent only after operator OK) |
+| 2 | `markets` | `markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp` (96/120) | 1337/4000 | `evidence/markets/latest.json` | Draft (sent only if the stale flag is reproduced live) |
+| 3 | `docs` | `DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms` (111/120) | 1913/4000 | `COMPETITION_DETAIL.md §6, §13` | Ready (sent only after operator OK) |
+| 4 | `keys` | `feedback.delphi.fyi refuses the Bearer header /v1 uses (401) and needs a second wallet; the SDK has no feedback call` (116/120) | 1213/4000 | `https://feedback.delphi.fyi/ (wallet rules) & node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js:36` | Ready (sent only after operator OK) |
+| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 1033/4000 | `RESEARCH.md §3 & evidence/markets/latest.json` | Ready (sent only after operator OK) |
+| 6 | `judging` | `Official dataSources return 403/492 to a basic fetch; receipts show no link status or quality behind below_minimum` (114/120) | 1688/4000 | `submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718` | Ready (sent only after operator OK) |
+| 7 | `api` | `SDK 2.6.2 waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget` (100/120) | 1595/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Ready (sent only after operator OK) |
+| 8 | `judging` | `duplicate verdicts return only "We already have this information." with no source or timestamp` (94/120) | 1325/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Ready (sent only after operator OK) |
 
 ## Inspiration / Problem
 
@@ -63,7 +63,7 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 ## Challenges we ran into
 
 - **Late entry:** we joined on Day 15/16 with 8 of 107 markets still open and cutoffs 2–14 hours away, so every submission had to be right the first time.
-- **Draft facts that did not survive checking:** our first bundle drafts contained details that were wrong or unsupported once checked against the sources (e.g. a 151-of-300 impeachment threshold that is really 150 of 299 sitting members, a 261-page motion that is reported as 269 pages, a Node.js release date off by two days versus `index.json`). Every note is now rebuilt only from text we found in the linked page's raw HTML.
+- **Draft facts that did not survive checking:** our first bundle drafts contained details that were wrong or unsupported once checked against the sources (e.g. a 151-of-300 impeachment threshold that is really 150 of 299 sitting members, a 261-page motion that is reported as 269 pages, a Node.js release date off by two days versus `index.json`). Every note is now rebuilt only from figures we found in the linked source (raw HTML, a JSON feed or PDF text); derived numbers such as differences and durations are computed from those figures.
 - **Official sources a basic fetcher cannot read:** `main.knesset.gov.il` returns HTTP 492 and several government portals return 403 or JavaScript shells, so the validator now blocks bundles whose every link fails and pushes us to deep permalinks that pass.
 - **Root-homepage links:** our early bundles cited homepages (`fide.com/`, `assembly.go.kr/en/main.do`); a new pre-flight gate rejects these.
 - **Access sync:** `/v1/limits` returned 404 for about 18 minutes after DoraHacks registration (09:33 → 09:51 UTC).
@@ -73,10 +73,10 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 ## Accomplishments we're proud of
 
 - **Qualified:** 11 judged submissions across 8 competition markets on 2026-12-10 (minimum is 10 across 3), zero opposing-side submissions, zero manipulation verdicts (`npm run cli -- status`, `evidence/qualification-summary.json`).
-- An 8-gate pre-flight validator that caught root-homepage links, a same-market duplicate bundle and 403-only sources before any slot was spent (`npm run verify`: 12/12).
+- An 8-gate pre-flight validator that blocks root-homepage links, same-market near-duplicate bundles, 403-only sources and passed cutoffs before a slot is spent (unit-tested in `npm run verify`: 12/12); all 11 final bundles pass it (`evidence/preflight/`).
 - Evidence notes where every number traces to a line in the linked page's raw HTML.
 - Eight reproducible Feedback Bounty reports built from machine-generated traces, three of them tied to live `submissionId`s (`evidence/audit/findings.json`).
-- Live results, stated plainly: 4/11 accepted (36.4%), 7/11 duplicate, **$0.00** judgment rewards so far; settlement rewards, if any, arrive after markets settle.
+- Live results, stated plainly: 4/11 accepted (36.4%), 7/11 duplicate, **$0.00** judgment rewards. All 4 accepted receipts also show `settlementUpTo: "0"` (quality under the settlement minimum), so this run earns $0 at settlement too.
 
 ## What we learned
 
@@ -86,7 +86,7 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 
 ## Honest scope
 
-- **Real:** All live evidence submissions on Delphi Mainnet (`/v1/submissions`), all `markets.json` / `openapi.json` / SDK diagnostics, and all feedback reports sent to `feedback.delphi.fyi`.
+- **Real:** All live evidence submissions on Delphi Mainnet (`/v1/submissions`), all `markets.json` / `openapi.json` / SDK diagnostics, and the feedback reports drafted for `feedback.delphi.fyi` (none sent yet; they go out only after the operator approves them).
 - **Mocked or fixture (labelled in the UI):** Local Ops Console ships with a clearly labelled `DEMO FIXTURE` snapshot (`src/mocks/demoSnapshot.ts`) so reviewers can test all 3 views and run `npm run verify` without a Mainnet API key.
 - **Done live:** 11 evidence submissions on Delphi Mainnet (`evidence/receipts/`).
 - **Not yet:** live feedback POSTs to `feedback.delphi.fyi` (sent after final review).

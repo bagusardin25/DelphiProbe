@@ -289,7 +289,7 @@ async function main(): Promise<void> {
           "DelphiProbe CLI commands:",
           "  npm run cli -- markets                  Fetch & rank live markets.json + detect stale cutoffs",
           "  npm run cli -- check [--accept-terms]   Verify API key, /v1/limits, /v1/terms",
-          "  npm run cli -- preflight [bundle.json]  Run 5-gate pre-flight validator on bundles",
+          "  npm run cli -- preflight [bundle.json]  Run 8-gate pre-flight validator on bundles",
           "  npm run cli -- submit <bundle> [--live] Submit via @gensyn-ai/gensyn-delphi-sdk (dry-run default)",
           "  npm run cli -- receipt <bundle> <id> [s] Recover/refresh one live receipt (optional wait seconds)",
           "  npm run cli -- refresh                  Re-poll every queued receipt",

@@ -7,7 +7,7 @@
     "submittedAtUtc": "2026-12-10T10:05:24.818Z",
     "judgedAtUtc": "2026-12-10T10:09:05.560Z",
     "latencyMs": 220742,
-    "httpStatus": 201,
+    "httpStatus": null,
     "verdict": "duplicate",
     "rationale": "We already have this information.",
     "zeroPayReason": null,

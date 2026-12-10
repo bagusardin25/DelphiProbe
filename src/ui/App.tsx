@@ -262,7 +262,7 @@ export function App(): ReactNode {
                   </span>
                 </div>
                 <div className="kpi-detail mono">
-                  vs 36% field avg · {snapshot.qualification.opposingSideCancellations} lock conflicts
+                  vs 36% field avg · ${snapshot.qualification.totalJudgmentUsdc.toFixed(2)} earned · max ${snapshot.qualification.totalMaxSettlementUsdc.toFixed(2)} settlement · {snapshot.qualification.opposingSideCancellations} lock conflicts
                 </div>
               </div>
 

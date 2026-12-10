@@ -59,7 +59,7 @@ export async function fetchOpsSnapshot(
   if (response && response.ok) {
     const contentType = response.headers.get("content-type") ?? "";
     if (contentType.includes("application/json")) {
-      return (await response.json()) as OpsSnapshot;
+      return withLiveCutoffs((await response.json()) as OpsSnapshot);
     }
   }
 
@@ -68,12 +68,29 @@ export async function fetchOpsSnapshot(
     headers: { Accept: "application/json" },
   });
   if (staticFallback.ok) {
-    return (await staticFallback.json()) as OpsSnapshot;
+    return withLiveCutoffs((await staticFallback.json()) as OpsSnapshot);
   }
 
   throw new Error(
     "Live snapshot unavailable. Run `npm run cli -- serve` locally or switch to Demo Fixture mode."
   );
+}
+
+/**
+ * A live snapshot is a frozen export: re-check every market's cutoff against the viewer's clock so a
+ * market whose evidenceCutoffAt has passed is never shown as actionable.
+ */
+function withLiveCutoffs(snap: OpsSnapshot): OpsSnapshot {
+  const now = Date.now();
+  return {
+    ...snap,
+    markets: snap.markets.map((m) => {
+      const cutoffMs = Date.parse(m.evidenceCutoffAt);
+      if (Number.isNaN(cutoffMs)) return m;
+      const hoursToCutoff = (cutoffMs - now) / 3_600_000;
+      return { ...m, hoursToCutoff, staleCutoffFlag: m.staleCutoffFlag || (m.evidenceOpen && cutoffMs <= now) };
+    }),
+  };
 }
 
 export function isDefaultMockMode(): boolean {

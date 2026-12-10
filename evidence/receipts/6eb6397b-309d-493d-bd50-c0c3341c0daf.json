@@ -7,7 +7,7 @@
     "submittedAtUtc": "2026-12-10T10:00:17.885Z",
     "judgedAtUtc": "2026-12-10T10:06:48.338Z",
     "latencyMs": 390453,
-    "httpStatus": 201,
+    "httpStatus": null,
     "verdict": "below_minimum",
     "rationale": "This information was reviewed against the market question.",
     "zeroPayReason": "below_minimum",

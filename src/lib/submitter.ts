@@ -151,7 +151,8 @@ function mapSubmissionToReceipt(
     submittedAtUtc,
     judgedAtUtc: sub.status === "judged" || sub.status === "rejected" ? new Date().toISOString() : null,
     latencyMs,
-    httpStatus: 201,
+    // The SDK resolves on 2xx without exposing the status (OpenAPI: 200 or 202), so it is not recorded.
+    httpStatus: null,
     verdict,
     rationale: m?.reason ?? `Submission status: ${sub.status}`,
     zeroPayReason: m?.zeroPayReason ?? null,

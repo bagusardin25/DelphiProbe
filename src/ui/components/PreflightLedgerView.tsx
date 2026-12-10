@@ -209,7 +209,7 @@ export function PreflightLedgerView({
 
                 <div className="receipt-foot mono">
                   <span>
-                    ID: {receipt.submissionId} · HTTP {receipt.httpStatus} ·{" "}
+                    ID: {receipt.submissionId} · HTTP {receipt.httpStatus ?? "2xx"} ·{" "}
                     {(receipt.latencyMs / 1000).toFixed(1)}s
                   </span>
                   <span style={{ color: "var(--ink-1)", fontWeight: 600 }}>

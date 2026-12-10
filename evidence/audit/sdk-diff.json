@@ -1,5 +1,5 @@
 {
-  "auditedAtUtc": "2026-12-10T10:11:35.771Z",
+  "auditedAtUtc": "2026-12-10T10:29:35.733Z",
   "sdkAudit": {
     "sdkVersion": "2.6.2",
     "missingLimitsFields": [
@@ -14,7 +14,7 @@
     "html403MisclassifiedAsServerError": true,
     "validatesThreeItemCapClientSide": false,
     "openApiPathCount": 7,
-    "openApiCheckedAtUtc": "2026-12-10T10:11:35.771Z"
+    "openApiCheckedAtUtc": "2026-12-10T10:29:35.733Z"
   },
   "openApiLimitsSchemaProps": [
     "submitsPerHour",
