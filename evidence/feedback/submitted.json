@@ -1,0 +1,40 @@
+{
+  "submittedAtUtc": "2026-12-10T10:36:58.854Z",
+  "submitted": [
+    {
+      "id": "audit-01-sdk-drift-and-waf",
+      "feedbackId": "362fe8ad-dda5-4e46-8ce3-ba97bb7f8ca8",
+      "createdAt": "2026-12-10T10:36:54.000Z"
+    },
+    {
+      "id": "audit-03-docs-and-gated-tos",
+      "feedbackId": "96c112a0-9835-4ef7-b0b0-44d19a2541d8",
+      "createdAt": "2026-12-10T10:36:55.000Z"
+    },
+    {
+      "id": "audit-04-auth-and-wallet-split",
+      "feedbackId": "39a584a0-0c94-4dfa-bde9-f55669b495e3",
+      "createdAt": "2026-12-10T10:36:55.000Z"
+    },
+    {
+      "id": "audit-05-markets-ui-pots-remaining",
+      "feedbackId": "43a116f5-5b32-42c0-9593-65ce336ec78d",
+      "createdAt": "2026-12-10T10:36:56.000Z"
+    },
+    {
+      "id": "audit-06-judging-dx-datasources-and-below-min",
+      "feedbackId": "6ab74074-8889-45d8-a237-1bdf3cd41359",
+      "createdAt": "2026-12-10T10:36:56.000Z"
+    },
+    {
+      "id": "audit-07-sdk-wait-retry-after",
+      "feedbackId": "8e43be13-fccc-4401-bcac-214b21b573d7",
+      "createdAt": "2026-12-10T10:36:56.000Z"
+    },
+    {
+      "id": "audit-08-duplicate-rationale",
+      "feedbackId": "c95d971b-1b41-4853-bbb6-a12ce9a07f75",
+      "createdAt": "2026-12-10T10:36:57.000Z"
+    }
+  ]
+}

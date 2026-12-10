@@ -467,6 +467,25 @@ export async function runProtocolAudit(
     ) + "\n",
     "utf8"
   );
+  // Reports already POSTed stay "submitted" across audit re-runs, so feedback --send never repeats them.
+  const sentPath = resolve(config.rootDir, "evidence", "feedback", "submitted.json");
+  if (existsSync(sentPath)) {
+    try {
+      const sent = JSON.parse(readFileSync(sentPath, "utf8")) as {
+        submitted?: Array<{ id: string; feedbackId: string; createdAt: string }>;
+      };
+      for (const s of sent.submitted ?? []) {
+        const f = findings.find((x) => x.id === s.id);
+        if (f) {
+          f.status = "submitted";
+          f.feedbackId = s.feedbackId;
+          f.submittedAtUtc = s.createdAt;
+        }
+      }
+    } catch {
+      // unreadable submitted.json: leave statuses as built
+    }
+  }
   const outputPath = resolve(auditDir, "findings.json");
   writeFileSync(outputPath, JSON.stringify({ auditedAtUtc, findings }, null, 2) + "\n", "utf8");
 

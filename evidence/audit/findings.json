@@ -1,5 +1,5 @@
 {
-  "auditedAtUtc": "2026-12-10T10:29:35.733Z",
+  "auditedAtUtc": "2026-12-10T10:36:58.856Z",
   "findings": [
     {
       "id": "audit-01-sdk-drift-and-waf",
@@ -9,7 +9,9 @@
       "text": "What I tried: Integrated @gensyn-ai/gensyn-delphi-sdk@2.6.2 (EvidenceClient) in TypeScript strictly following competition.delphi.fyi/skill.md (checking standing.tier, standing.restrictedReasons, duplicateRefundsLeft, key-recovery error codes, and Cloudflare HTML 403 WAF handling).\n\nWhat happened: Inspecting dist/client/evidence.d.ts and dist/client/evidence.js revealed four concrete DX defects: (1) EvidenceLimits (lines 50-60) is missing standing and duplicateRefundsLeft, causing TS2339 compile errors when following skill.md (live openapi.json limits schema exposes: submitsPerHour, submissionsPerMarket, submitsLeftThisHour, hourEndsAt, dailyCapLeft, dailyCapResetAt, duplicateRefundsLeft, duplicateRefundsResetAt, standing, requestId). (2) EvidenceErrorCode (line 106) omits no_delphi_account and not_open, despite skill.md explicitly instructing agents to branch on 403 no_delphi_account. (3) In request() (evidence.js lines 146-151), when Cloudflare returns a non-JSON HTML 403 WAF page, json is undefined and the SDK throws EvidenceApiError with code=\"server_error\" (status 403), masking WAF rejections as server errors and dropping content-type. (4) Constructor (line 36) sends no default User-Agent header even though skill.md warns clients without User-Agent get blocked, and submitEvidence() skips client-side 3-item/8000-char validation before uploading 10MB multipart payloads.\n\nWhat I expected: TypeScript definitions matching GET /v1/limits and key-recovery.md, a distinct waf_blocked/forbidden error code (or contentType field) for non-JSON 403 responses, a default User-Agent header, and pre-upload validation of the 3-item total limit.\n\nProposed fix: Add standing?: { tier: \"standard\" | \"restricted\"; restrictedReasons?: string[] } and duplicateRefundsLeft?: number to EvidenceLimits; add \"no_delphi_account\" | \"not_open\" | \"waf_blocked\" to EvidenceErrorCode; detect !contentType.includes(\"json\") on 403 in EvidenceClient.request(); and set a default User-Agent: @gensyn-ai/gensyn-delphi-sdk/2.6.2.",
       "reproCommand": "node -e \"const fs=require('fs'); console.log(fs.readFileSync('node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.d.ts','utf8').match(/export interface EvidenceLimits[\\s\\S]*?\\}/)[0])\"",
       "evidenceRef": "evidence/audit/sdk-diff.json",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "362fe8ad-dda5-4e46-8ce3-ba97bb7f8ca8",
+      "submittedAtUtc": "2026-12-10T10:36:54.000Z"
     },
     {
       "id": "audit-02-stale-cutoff-flag",
@@ -30,7 +32,9 @@
       "text": "What I tried: Audited official competition rules across DoraHacks Detail (dorahacks.io/hackathon/delphi-agent-competition2/detail), competition.delphi.fyi/skill.md, and the linked Competition Terms of Service before building our bundler.\n\nWhat happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says \"Each submission is a short note, links and up to 3 files on one market\", whereas skill.md and /v1/submissions enforce \"up to 3 items in total: the note, each link and each file count as 1\" — so an agent built from the DoraHacks wording (1 note + 1 link + 2 files) would exceed the skill.md limit; we did not send such a payload, so we cannot say which error the API returns. (2) DoraHacks Detail says the wallet \"is added to the competition within about 12 hours\" while skill.md quotes ~30 minutes (5-minute sync); in our case /v1/limits returned 404 after registering at 09:33 UTC and first answered 200 at 09:51:27 UTC, about 18 minutes later, so the DoraHacks figure overstates the wait by ~40x and can make entrants give up or re-register. (3) The DoraHacks \"Terms of Service\" link opens a Google Drive file titled \"Delphi Evidence Mining Pilot Terms.pdf\", while GET /v1/terms returns {\"version\":\"2026-11-18\",\"url\":\"https://delphi.fyi/tos\"} and POST /v1/terms/acceptance records acceptance of that version only. Entrants cannot tell whether accepting via the API also covers the Pilot Terms PDF that governs prize eligibility, or which document wins if they differ.\n\nWhat I expected: Identical item-limit and sync-time wording across DoraHacks and skill.md, and one canonical terms document (or GET /v1/terms listing every document that acceptance covers).\n\nProposed fix: Update DoraHacks Detail to \"up to 3 items total (note + links + files <= 3)\" and \"usually within 30 minutes\", and either link the DoraHacks ToS to delphi.fyi/tos or add the Pilot Terms URL/version to GET /v1/terms.",
       "reproCommand": "curl -s \"https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link\" | grep -o \"<title>[^<]*\"; curl -s https://delphi.fyi/v1/terms -H \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\"",
       "evidenceRef": "COMPETITION_DETAIL.md §6, §13",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "96c112a0-9835-4ef7-b0b0-44d19a2541d8",
+      "submittedAtUtc": "2026-12-10T10:36:55.000Z"
     },
     {
       "id": "audit-04-auth-and-wallet-split",
@@ -40,7 +44,9 @@
       "text": "What I tried: Used one DELPHI_API_ACCESS_KEY for both https://delphi.fyi/v1/* (SDK EvidenceClient) and https://feedback.delphi.fyi/v1/feedback on 2026-12-10.\n\nWhat happened: (1) The SDK sends \"Authorization: Bearer <key>\" to /v1 (dist/client/evidence.js line 36) and /v1 accepts it. The same valid key sent to GET https://feedback.delphi.fyi/v1/feedback?mine=1 returned HTTP 401 with \"Authorization: Bearer\" and HTTP 200 with \"x-api-key\" (2026-12-10T10:21Z). (2) The feedback page says body.wallet must be the \"Issued to wallet\", which can differ from the Delphi profile wallet, and a different wallet is refused with 403 wallet_mismatch. /v1 never asks for that address, so an agent must store a second wallet just for feedback. (3) @gensyn-ai/gensyn-delphi-sdk 2.6.2 has no feedback method, so every entrant hand-writes this call and meets (1) and (2) by trial and error.\n\nWhat I expected: One auth scheme for the same key on both hosts, and the wallet taken from the key instead of a second required field.\n\nProposed fix: Accept \"Authorization: Bearer\" alongside x-api-key on feedback.delphi.fyi, make body.wallet optional (resolve it from the key), and add client.submitFeedback() / listFeedback() to the SDK.",
       "reproCommand": "for h in \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\" \"x-api-key: $DELPHI_API_ACCESS_KEY\"; do curl -s -o /dev/null -w '%{http_code}\\n' -H \"$h\" \"https://feedback.delphi.fyi/v1/feedback?mine=1\"; done",
       "evidenceRef": "https://feedback.delphi.fyi/ (wallet rules) & node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js:36",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "39a584a0-0c94-4dfa-bde9-f55669b495e3",
+      "submittedAtUtc": "2026-12-10T10:36:55.000Z"
     },
     {
       "id": "audit-05-markets-ui-pots-remaining",
@@ -51,7 +57,9 @@
       "marketId": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
       "reproCommand": "curl -s https://competition.delphi.fyi/markets.json | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8')); console.table(m.filter(x=>x.evidenceOpen).map(x=>({market:x.question.slice(0,38),remUsdc:(Number(x.potsRemaining.judgement)/1e6).toFixed(2)})))\"",
       "evidenceRef": "RESEARCH.md §3 & evidence/markets/latest.json",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "43a116f5-5b32-42c0-9593-65ce336ec78d",
+      "submittedAtUtc": "2026-12-10T10:36:56.000Z"
     },
     {
       "id": "audit-06-judging-dx-datasources-and-below-min",
@@ -63,7 +71,9 @@
       "submissionId": "41531380-7f1c-442c-b2d4-d67dac2ca718",
       "reproCommand": "for u in https://www.ibge.gov.br/en/indicators.html https://www.legifrance.gouv.fr/ https://main.knesset.gov.il https://www.timesofisrael.com; do printf '%s -> ' \"$u\"; curl -s -L -o /dev/null -w '%{http_code}\\n' -A 'BasicFetcher/1.0' \"$u\"; done",
       "evidenceRef": "evidence/receipts/41531380-7f1c-442c-b2d4-d67dac2ca718.json & evidence/preflight/*.json",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "6ab74074-8889-45d8-a237-1bdf3cd41359",
+      "submittedAtUtc": "2026-12-10T10:36:56.000Z"
     },
     {
       "id": "audit-07-sdk-wait-retry-after",
@@ -74,7 +84,9 @@
       "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
       "reproCommand": "grep -n \"Date.now() + wait > deadline\" node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js",
       "evidenceRef": "evidence/receipts/21269bb8-46be-4ad0-b58c-4d62cf1afe99.json (pollTelemetry)",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "8e43be13-fccc-4401-bcac-214b21b573d7",
+      "submittedAtUtc": "2026-12-10T10:36:56.000Z"
     },
     {
       "id": "audit-08-duplicate-rationale",
@@ -85,7 +97,9 @@
       "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
       "reproCommand": "npm run cli -- refresh   # prints verdict + rationale for every saved receipt",
       "evidenceRef": "evidence/receipts/21269bb8-46be-4ad0-b58c-4d62cf1afe99.json, evidence/receipts/0652a75e-39fe-451a-a15c-105f8a4d23c3.json, evidence/receipts/5fc04d97-d0db-478a-9774-c536fc7035cf.json, evidence/receipts/72a7d571-f78e-42b2-9f56-8c0e27c08750.json, evidence/receipts/87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab.json, evidence/receipts/22e12eb7-9cbb-463f-8f16-530e78c60c22.json, evidence/receipts/979fa165-1e3c-41b0-b7a8-4de0a507b1e6.json",
-      "status": "approved"
+      "status": "submitted",
+      "feedbackId": "c95d971b-1b41-4853-bbb6-a12ce9a07f75",
+      "submittedAtUtc": "2026-12-10T10:36:57.000Z"
     }
   ]
 }

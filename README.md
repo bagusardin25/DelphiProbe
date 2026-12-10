@@ -10,11 +10,11 @@
 |---|---|---|
 | `@gensyn-ai/gensyn-delphi-sdk@2.6.2` (`EvidenceClient`) | Checks limits/terms/entry-state, submits ≤3-item evidence bundles with idempotency, polls receipts (`src/lib/submitter.ts`) | `evidence/audit/sdk-diff.json`, `npm run verify` (12/12 PASS incl. 3× E2E); **11 live Mainnet receipts** in `evidence/receipts/` |
 | `https://competition.delphi.fyi/markets.json` | Discovers open competition markets, computes pot velocity, detects stale `evidenceOpen` flags (`src/lib/markets.ts`) | `evidence/markets/latest.json` (8 live open markets), `evidence/preflight/*.json` (real basic-fetch probes per bundle) |
-| `https://feedback.delphi.fyi/v1/feedback` | Validates & submits reproducible engineering bug/DX/judging reports for the `5 × $250` Feedback Bounties (`src/lib/feedback.ts`) | `evidence/audit/findings.json` (8 drafted reports, 3 tied to live `submissionId`s); sent only after a final human review |
+| `https://feedback.delphi.fyi/v1/feedback` | Validates & submits reproducible engineering bug/DX/judging reports for the `5 × $250` Feedback Bounties (`src/lib/feedback.ts`) | `evidence/audit/findings.json` (8 reports, 3 tied to live `submissionId`s); **7 sent 2026-12-10 10:36 UTC** (`evidence/feedback/submitted.json`), 1 kept as draft until reproduced |
 
 ## Verify in 2 minutes
 
-1. Open [Live Ops Console](https://delphi-agent-competition2.vercel.app) (no signup or API key needed): it opens on the **Live Snapshot**: our real captured `markets.json`, per-bundle basic-fetch preflights, the 11 live Mainnet receipts and 8 drafted Feedback Bounty reports. Switch **Source → Demo Fixture** for a labelled offline demo.
+1. Open [Live Ops Console](https://delphi-agent-competition2.vercel.app) (no signup or API key needed): it opens on the **Live Snapshot**: our real captured `markets.json`, per-bundle basic-fetch preflights, the 11 live Mainnet receipts and the Feedback Bounty reports (7 sent, 1 draft). Switch **Source → Demo Fixture** for a labelled offline demo.
 2. Check live health endpoint: `https://delphi-agent-competition2.vercel.app/api/health` (`HTTP 200`).
 3. Locally: `npm install && npm run typecheck && npm run verify` (`12/12` tests passing, including 3 consecutive clean E2E runs from reset).
 4. Inspect machine-generated public evidence in `evidence/receipts/*.json` (live verdicts), `evidence/qualification-summary.json`, `evidence/preflight/*.json`, and `evidence/audit/findings.json`.
@@ -38,7 +38,7 @@ flowchart LR
 | Part | Status |
 |---|---|
 | Live Evidence API submissions (`/v1/submissions`) | **Real Mainnet, done 2026-12-10:** 11 judged across 8 markets — 4 accepted (`below_minimum`, $0, `settlementUpTo: "0"`), 7 `duplicate` (refunded), $0.00 judgment and $0 settlement ceiling — receipts in `evidence/receipts/` |
-| Live Feedback Bounty submissions (`/v1/feedback`) | Real execution — receipts in `evidence/feedback/` *(not yet: sent after final review)* |
+| Live Feedback Bounty submissions (`/v1/feedback`) | **Real, done 2026-12-10 10:36 UTC:** 7 reports accepted (`201`, feedback ids in `evidence/feedback/submitted.json`); `GET ?mine=1` lists all 7 (`evidence/feedback/mine.json`, wallet redacted) |
 | Ops Console **Demo Fixture** source & `npm run verify` | Labelled `DEMO FIXTURE` data (`src/mocks/demoSnapshot.ts`); the default **Live Snapshot** source shows only real files from `evidence/` |
 | Evidence bundles (`bundles/*.json`) | Real public sources; every figure in a note was checked against the linked source (raw HTML, JSON feed or PDF text) before submission; derived numbers (differences, durations) are computed from those figures |
 

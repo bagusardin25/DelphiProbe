@@ -63,6 +63,8 @@ export function App(): ReactNode {
   );
   const readyFindingsCount =
     snapshot?.findings.filter((f) => f.status !== "draft").length ?? 0;
+  const sentFindingsCount =
+    snapshot?.findings.filter((f) => f.status === "submitted").length ?? 0;
 
   return (
     <div className="app-shell">
@@ -269,9 +271,9 @@ export function App(): ReactNode {
               <div className="kpi-card">
                 <div className="kpi-label">Feedback Bounties (5 &times; $250)</div>
                 <div className="kpi-value mono">
-                  {readyFindingsCount}/{snapshot.findings.length}{" "}
+                  {sentFindingsCount > 0 ? sentFindingsCount : readyFindingsCount}/{snapshot.findings.length}{" "}
                   <span style={{ fontSize: "13px", fontWeight: 500, color: "var(--ink-2)" }}>
-                    ready
+                    {sentFindingsCount > 0 ? "sent (201)" : "ready"}
                   </span>
                 </div>
                 <div className="kpi-detail">

@@ -115,6 +115,13 @@ export async function submitApprovedFeedback(
   const submitted: Array<{ id: string; feedbackId: string; createdAt: string }> = [];
   const outDir = resolve(config.rootDir, "evidence", "feedback");
   mkdirSync(outDir, { recursive: true });
+  // Written after every 201 so a later failure never loses the record of reports already sent.
+  const persistSubmitted = () =>
+    writeFileSync(
+      resolve(outDir, "submitted.json"),
+      JSON.stringify({ submittedAtUtc: new Date().toISOString(), submitted }, null, 2) + "\n",
+      "utf8"
+    );
 
   for (const finding of approved) {
     const body = buildFeedbackRequestBody(finding, config.issuedWallet);
@@ -143,6 +150,7 @@ export async function submitApprovedFeedback(
     finding.status = "submitted";
     finding.feedbackId = parsed.id;
     finding.submittedAtUtc = parsed.createdAt;
+    persistSubmitted();
   }
 
   // Verify via GET ?mine=1
@@ -163,14 +171,13 @@ export async function submitApprovedFeedback(
         : submitted.length;
   }
 
-  writeFileSync(
-    resolve(outDir, "submitted.json"),
-    JSON.stringify({ submittedAtUtc: new Date().toISOString(), submitted }, null, 2) + "\n",
-    "utf8"
-  );
+  persistSubmitted();
+  // The list echoes the wallet each entry was filed under; keep it out of the committed evidence.
+  const redactWallet = (key: string, value: unknown) =>
+    /wallet/i.test(key) && typeof value === "string" ? `${value.slice(0, 6)}...${value.slice(-4)}` : value;
   writeFileSync(
     resolve(outDir, "mine.json"),
-    JSON.stringify({ fetchedAtUtc: new Date().toISOString(), data: mineData }, null, 2) + "\n",
+    JSON.stringify({ fetchedAtUtc: new Date().toISOString(), data: mineData }, redactWallet, 2) + "\n",
     "utf8"
   );
 

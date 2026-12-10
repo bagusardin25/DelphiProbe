@@ -241,16 +241,25 @@ async function main(): Promise<void> {
       const { findings } = JSON.parse(readFileSync(findingsPath, "utf8")) as {
         findings: import("../shared/types.js").AuditFinding[];
       };
-      const res = await submitApprovedFeedback(config, findings, { send });
-      console.log(`Feedback mode: ${res.mode.toUpperCase()} (${res.validated.length} reports)`);
-      console.table(res.validated);
-      if (send) {
-        console.log(`Submitted ${res.submitted.length} reports; GET ?mine=1 returned ${res.mineCount}.`);
+      const saveFindings = () =>
         writeFileSync(
           findingsPath,
           JSON.stringify({ auditedAtUtc: new Date().toISOString(), findings }, null, 2) + "\n",
           "utf8"
         );
+      let res: Awaited<ReturnType<typeof submitApprovedFeedback>>;
+      try {
+        res = await submitApprovedFeedback(config, findings, { send });
+      } catch (err) {
+        // Reports sent before the failure are already marked "submitted" in memory: keep that.
+        if (send) saveFindings();
+        throw err;
+      }
+      console.log(`Feedback mode: ${res.mode.toUpperCase()} (${res.validated.length} reports)`);
+      console.table(res.validated);
+      if (send) {
+        console.log(`Submitted ${res.submitted.length} reports; GET ?mine=1 returned ${res.mineCount}.`);
+        saveFindings();
       } else {
         console.log("Dry-run only. Re-run with --send after Gate G6 approval to POST to feedback.delphi.fyi.");
       }

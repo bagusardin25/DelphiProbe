@@ -19,14 +19,14 @@
 
 | # | Area | Title (`≤120` chars) | Char count | Proof (`submissionId` / trace) | Status |
 |---|---|---|---|---|---|
-| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 2020/4000 | `evidence/audit/sdk-diff.json` | Ready (sent only after operator OK) |
+| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 2020/4000 | `evidence/audit/sdk-diff.json` | Sent `201` · feedback id `362fe8ad` |
 | 2 | `markets` | `markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp` (96/120) | 1337/4000 | `evidence/markets/latest.json` | Draft (sent only if the stale flag is reproduced live) |
-| 3 | `docs` | `DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms` (111/120) | 1913/4000 | `COMPETITION_DETAIL.md §6, §13` | Ready (sent only after operator OK) |
-| 4 | `keys` | `feedback.delphi.fyi refuses the Bearer header /v1 uses (401) and needs a second wallet; the SDK has no feedback call` (116/120) | 1213/4000 | `https://feedback.delphi.fyi/ (wallet rules) & node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js:36` | Ready (sent only after operator OK) |
-| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 1033/4000 | `RESEARCH.md §3 & evidence/markets/latest.json` | Ready (sent only after operator OK) |
-| 6 | `judging` | `Official dataSources return 403/492 to a basic fetch; receipts show no link status or quality behind below_minimum` (114/120) | 1688/4000 | `submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718` | Ready (sent only after operator OK) |
-| 7 | `api` | `SDK 2.6.2 waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget` (100/120) | 1595/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Ready (sent only after operator OK) |
-| 8 | `judging` | `duplicate verdicts return only "We already have this information." with no source or timestamp` (94/120) | 1325/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Ready (sent only after operator OK) |
+| 3 | `docs` | `DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms` (111/120) | 1913/4000 | `COMPETITION_DETAIL.md §6, §13` | Sent `201` · feedback id `96c112a0` |
+| 4 | `keys` | `feedback.delphi.fyi refuses the Bearer header /v1 uses (401) and needs a second wallet; the SDK has no feedback call` (116/120) | 1213/4000 | `https://feedback.delphi.fyi/ (wallet rules) & node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js:36` | Sent `201` · feedback id `39a584a0` |
+| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 1033/4000 | `RESEARCH.md §3 & evidence/markets/latest.json` | Sent `201` · feedback id `43a116f5` |
+| 6 | `judging` | `Official dataSources return 403/492 to a basic fetch; receipts show no link status or quality behind below_minimum` (114/120) | 1688/4000 | `submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718` | Sent `201` · feedback id `6ab74074` |
+| 7 | `api` | `SDK 2.6.2 waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget` (100/120) | 1595/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Sent `201` · feedback id `8e43be13` |
+| 8 | `judging` | `duplicate verdicts return only "We already have this information." with no source or timestamp` (94/120) | 1325/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Sent `201` · feedback id `c95d971b` |
 
 ## Inspiration / Problem
 
@@ -86,10 +86,11 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 
 ## Honest scope
 
-- **Real:** All live evidence submissions on Delphi Mainnet (`/v1/submissions`), all `markets.json` / `openapi.json` / SDK diagnostics, and the feedback reports drafted for `feedback.delphi.fyi` (none sent yet; they go out only after the operator approves them).
+- **Real:** All live evidence submissions on Delphi Mainnet (`/v1/submissions`), all `markets.json` / `openapi.json` / SDK diagnostics, and 7 feedback reports sent to `feedback.delphi.fyi` on 2026-12-10 10:36 UTC after operator approval (`evidence/feedback/submitted.json`).
 - **Mocked or fixture (labelled in the UI):** Local Ops Console ships with a clearly labelled `DEMO FIXTURE` snapshot (`src/mocks/demoSnapshot.ts`) so reviewers can test all 3 views and run `npm run verify` without a Mainnet API key.
 - **Done live:** 11 evidence submissions on Delphi Mainnet (`evidence/receipts/`).
-- **Not yet:** live feedback POSTs to `feedback.delphi.fyi` (sent after final review).
+- **Done live:** 7 feedback POSTs to `feedback.delphi.fyi` (`201`; `GET ?mine=1` returns 7).
+- **Not yet:** report 2 (`markets.json` stale `evidenceOpen`) stays a draft until the stale flag is reproduced live.
 
 ## Prior work disclosure
 

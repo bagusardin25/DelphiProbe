@@ -7,7 +7,7 @@
 | Event | Agent Arena Competition: Evidence Mining — https://dorahacks.io/hackathon/delphi-agent-competition2/detail |
 | Platform | DoraHacks + Delphi Competition Hub (https://competition.delphi.fyi/) |
 | Workspace | `D:\Project\delphi-agent-competition2` |
-| GitHub Repo | https://github.com/bagusardin25/DelphiProbe (`main` at `3ead726`, pushed 2026-12-10 17:50 WIB) |
+| GitHub Repo | https://github.com/bagusardin25/DelphiProbe (`main` pushed 2026-12-10 ~17:40 WIB; see `git log`) |
 | Live URL | https://delphi-agent-competition2.vercel.app (HTTP 200 public on `/`, `/api/health`, `/api/snapshot` — free static Hobby, `$0`) |
 | Lane | sniper (**DEADLINE GUARD: ~30.7h left at 17:19 WIB · HARD CONSTRAINT: `$0` budget**) |
 | Deadline | `2026-12-11 17:00 UTC` = `Sat 12 Dec 00:00 WIB` |
@@ -34,12 +34,13 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 | P8 Testing | ✅ | `npm run typecheck && npm run verify` **12/12 PASS**; preflight 8 gates PASS on all 11 bundles; `BUGS.md` 0 open P0/P1 | 2026-12-10 17:15 |
 | P9 Deploy — G4 | ✅ | Redeployed with live snapshot default (`/`, `/api/health`, `/api/snapshot` 200) + pushed `c24c4fb` | 2026-12-10 17:18 |
 | P10 Score — G5 | ✅ | `SCORECARD.md` Iter 1 = 5.90; post-review fixes (gaps 2–4, report corrections) done, not re-scored | 2026-12-10 17:45 |
-| P11 Submission — G6 | 🛑 | Qualified (11/10 judged, 8/3 markets); 7 reports approved + 1 draft, **waiting on user OK for `feedback --send`** | 2026-12-10 17:45 |
+| P11 Submission — G6 | ✅ | Qualified (11/10 judged, 8/3 markets); **7 feedback reports sent (201) 17:36 WIB**, `?mine=1` = 7; audit-02 draft | 2026-12-10 17:40 |
 
 ## Now
 
-- Current phase: **P11 Gate G6** (Claude Code session, 2026-12-10).
-- Waiting on: user OK to `npm run cli -- feedback --send` (7 `approved` reports in `evidence/audit/findings.json`; audit-02 stays `draft` unless the read-only 12:00:40 UTC re-check reproduces a stale `evidenceOpen`, saved to `evidence/markets/cutoff-check-20261210T1200Z.*`).
+- Current phase: **P11 done — monitoring until close** (Claude Code session, 2026-12-10).
+- Waiting on: nothing blocking. Read-only re-check at 12:00:40 UTC (`evidence/markets/cutoff-check-20261210T1200Z.*`); if it reproduces a stale `evidenceOpen`, audit-02 becomes `approved` and sending it needs a new user OK.
+- Feedback sent 2026-12-10 10:36 UTC after user OK ("Ya, perbaiki + kirim"): ids in `evidence/feedback/submitted.json` (audit-01 `362fe8ad`, 03 `96c112a0`, 04 `39a584a0`, 05 `43a116f5`, 06 `6ab74074`, 07 `8e43be13`, 08 `c95d971b`). `.env` wallet prefix fixed (`Ox`→`0x`) by agent on user OK.
 - Live result (receipts in `evidence/receipts/`): 11 submitted 09:55–10:05 UTC, all judged.
   - duplicate (refunded, still counts as judged): Korea `21269bb8`, Knesset `0652a75e`, Brazil-Focus `5fc04d97`, FIDE `72a7d571`, Japan `87ae6bfc`, France `22e12eb7` + `979fa165`.
   - accepted, `below_minimum` ($0): Node.js `c48af4de` + `6eb6397b`, Brazil-ANEEL `705ec22d`, Delhi `41531380`.
@@ -47,7 +48,7 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 - Done: preflight 8 gates; all bundles fact-checked against raw HTML; own `pollSubmission` (SDK `waitForSubmission` throws at once on Retry-After 300 → Finding 7); `receipt`/`refresh` CLI; audit Findings 7 + 8 from live receipts; README/SUBMISSION honest live results; Vercel redeployed; committed + pushed `c24c4fb`.
 - Lesson: "known news" is presumed priced — every Wave A/B headline fact was `duplicate`; only niche primary data (index.json, ANEEL flag, CAQM feed) was accepted, and still below the pay minimum.
 - Next actions:
-  1. G6: user reviews the 8 reports → on OK, `feedback --send`, save 201 receipts, re-export snapshot, redeploy, commit + push.
+  1. After 12:00 UTC: read the cutoff re-check; if audit-02 is reproduced, ask the user before sending it.
   2. Optional (user OK): novel primary-source evidence on still-open markets (Delhi until 01:30 WIB, Node.js/France until 06:59 WIB) — 3 refunded duplicate slots left.
   3. Keep Vercel live through judging; add `HUB\LESSONS.md` entry after close.
 
@@ -60,7 +61,7 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 - Live Wave B: "Ya, submit Wave B" — 2026-12-10 ~17:03 WIB — live submit 07, 08, 11, 05, 06. Done 10:04–10:05 UTC.
 - Brazil #3: "Ya, kalau lolos cek" — only if a new fact supports YES; research said data leans NO → skipped.
 - Commit + push of live run: covered by the task instruction ("commit & push ke `origin main`") — pushed `c24c4fb` 2026-12-10 17:18 WIB.
-- `/v1/feedback` (`feedback --send`): NOT authorized — stop at G6.
+- `/v1/feedback` (`feedback --send`): "Ya, perbaiki + kirim" — 2026-12-10 ~17:35 WIB — fix `.env` wallet prefix + send the 7 approved reports. Done 10:36 UTC. Any further report (e.g. audit-02) needs a new OK.
 
 ## Decisions
 
