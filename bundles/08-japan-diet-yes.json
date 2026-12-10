@@ -1,0 +1,16 @@
+{
+  "id": "08-japan-diet-yes",
+  "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+  "marketShortTitle": "Japan Diet Session Extension",
+  "direction": "YES",
+  "primaryLanguage": "JA",
+  "sourceTier": "local_media",
+  "note": "Japanese parliamentary coverage as of December 2026 (Mainichi Shimbun, Sankei Shimbun, PolicyNews) reports that an extension of the 222nd extraordinary Diet session beyond its scheduled 2026-12-12 close is widely viewed as unavoidable ('kaiki encho fukahi'), with ruling-opposition talks centering on roughly a one-week extension. Deliberations in the House of Councillors have fallen behind schedule on both the consumption tax reduction bill (delayed by political funding scrutiny around Education Minister Yoshihiro Seki) and the House of Representatives electoral reform bill (reducing 31 proportional seats, passed by the Lower House on Dec 1), creating strong legislative pressure for a Lower House extension vote by Dec 11.",
+  "links": [
+    "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
+    "https://www.japantimes.co.jp"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-jp-diet-01",
+  "createdAtUtc": "2026-12-10T08:12:35.000Z"
+}

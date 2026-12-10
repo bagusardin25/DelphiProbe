@@ -1,0 +1,15 @@
+{
+  "id": "02-brazil-ipca-no-components",
+  "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+  "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+  "direction": "NO",
+  "primaryLanguage": "PT-BR",
+  "sourceTier": "official_registry",
+  "note": "IBGE's November 2026 mid-month IPCA-15 decomposition highlights a 0.13 percentage-point gap below the 0.35% full-month IPCA cutoff (0.22% actual vs 0.35% threshold). Transportes deflation (-0.71%, -0.14 p.p. contribution) and softer non-food services offset seasonal produce spikes (tomatoes +38.92%, onions +17.43%). Historically, full-month IPCA rarely jumps more than +0.13 p.p. above IPCA-15 within the second half of November without a mid-month regulated-fuel or electricity tariff flag hike, supporting a sub-0.35% print on Dec 11, 2026.",
+  "links": [
+    "https://www.ibge.gov.br/en/indicators.html"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-br-ipca-02",
+  "createdAtUtc": "2026-12-10T08:12:05.000Z"
+}

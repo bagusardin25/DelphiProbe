@@ -1,0 +1,256 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, extname, resolve } from "node:path";
+import {
+  EvidenceApiError,
+  TermsNotAcceptedError,
+  type EvidenceLimits,
+  type EvidenceTerms,
+  type Submission,
+} from "@gensyn-ai/gensyn-delphi-sdk";
+import type { EvidenceBundle, LimitsSummary, SubmissionReceipt } from "../shared/types.js";
+import { createEvidenceClient, type DelphiProbeConfig } from "./env.js";
+import { loadLocks, recordDirectionalLock } from "./locks.js";
+import { runPreflight } from "./preflight.js";
+
+/**
+ * Runtime response from GET /v1/limits includes `standing` and `duplicateRefundsLeft`
+ * per skill.md, even though @gensyn-ai/gensyn-delphi-sdk@2.6.2 omits them from
+ * its EvidenceLimits TypeScript interface (documented in Audit Finding #5!).
+ */
+type ExtendedEvidenceLimits = EvidenceLimits & {
+  standing?: {
+    tier?: "standard" | "restricted";
+    restrictedReasons?: string[];
+  };
+  duplicateRefundsLeft?: number;
+};
+
+const MIME_BY_EXT: Record<string, string> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".pdf": "application/pdf",
+  ".txt": "text/plain",
+  ".csv": "text/csv",
+  ".doc": "application/msword",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+};
+
+function baseUnitsToUsdc(raw: string | null | undefined): number {
+  const n = Number(raw ?? 0);
+  return Number.isFinite(n) ? Number((n / 1_000_000).toFixed(6)) : 0;
+}
+
+export function classifyKeyRecoveryError(err: unknown): string {
+  if (err instanceof TermsNotAcceptedError) {
+    return `403 terms_not_accepted — Read terms at ${err.terms.url} (version ${err.terms.version}) and confirm acceptance via \`npm run cli -- check --accept-terms\`.`;
+  }
+  if (err instanceof EvidenceApiError) {
+    if (err.status === 403 && err.message.includes("<html")) {
+      return `403 HTML WAF block (SDK misclassified as code='${err.code}') — Firewall refused upload (often SQL-like text in attachment). Put facts in note or link source instead.`;
+    }
+    if (err.status === 401) {
+      return `401 unauthorized — Check DELPHI_API_ACCESS_KEY in .env or follow https://competition.delphi.fyi/key-recovery.md.`;
+    }
+    if (err.status === 403 && err.code === "no_delphi_account") {
+      return `403 no_delphi_account — Key is active, but its wallet has no Delphi account yet. Sign in once at https://delphi.fyi with the same login method used on https://api-access.delphi.fyi, wait 1 min, retry.`;
+    }
+    if (err.status === 404) {
+      return `404 evidence access not active yet — Either not registered on DoraHacks with your Delphi profile wallet, or registered within the last 30 min (sync runs every 5 min). Retry every 2 min.`;
+    }
+    return `HTTP ${err.status} (${err.code}): ${err.message}`;
+  }
+  return err instanceof Error ? err.message : String(err);
+}
+
+export async function checkAccountStatus(
+  config: DelphiProbeConfig,
+  opts: { acceptTerms?: boolean; fetchFn?: typeof fetch } = {}
+): Promise<{
+  limits: LimitsSummary;
+  rawLimits: ExtendedEvidenceLimits;
+  rawTerms: EvidenceTerms;
+}> {
+  const client = createEvidenceClient(config, opts.fetchFn);
+  const limitsRes = await client.getLimits();
+  const rawLimits = limitsRes.data as ExtendedEvidenceLimits;
+
+  let termsRes = await client.getTerms();
+  if (!termsRes.data.acceptedAt && opts.acceptTerms) {
+    await client.acceptTerms(termsRes.data.version);
+    termsRes = await client.getTerms();
+  }
+
+  const limits: LimitsSummary = {
+    hourlyRemaining: rawLimits.submitsLeftThisHour,
+    hourlyLimit: rawLimits.submitsPerHour,
+    resetAtUtc: rawLimits.hourEndsAt,
+    tier: rawLimits.standing?.tier ?? (rawLimits.submissionsPerMarket <= 1 ? "restricted" : "standard"),
+    restrictedReasons: rawLimits.standing?.restrictedReasons ?? [],
+    duplicateRefundsLeft: rawLimits.duplicateRefundsLeft ?? 10,
+    termsAccepted: Boolean(termsRes.data.acceptedAt),
+    termsVersion: termsRes.data.version ?? null,
+  };
+
+  const outDir = resolve(config.rootDir, "evidence");
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(
+    resolve(outDir, "limits-latest.json"),
+    JSON.stringify(
+      {
+        checkedAtUtc: new Date().toISOString(),
+        limits,
+        rawLimits,
+        rawTerms: termsRes.data,
+        meta: limitsRes.meta,
+      },
+      null,
+      2
+    ) + "\n",
+    "utf8"
+  );
+
+  return { limits, rawLimits, rawTerms: termsRes.data };
+}
+
+function mapSubmissionToReceipt(
+  bundle: EvidenceBundle,
+  sub: Submission,
+  submittedAtUtc: string,
+  latencyMs: number
+): SubmissionReceipt {
+  const m =
+    sub.markets.find(
+      (item) => item.marketAddress.toLowerCase() === bundle.marketAddress.toLowerCase()
+    ) ?? sub.markets[0];
+
+  const rawVerdict = (m?.verdict ?? sub.status ?? "queued").toLowerCase();
+  let verdict: SubmissionReceipt["verdict"] = "queued";
+  if (rawVerdict === "accepted" && m?.zeroPayReason === "below_minimum") {
+    verdict = "below_minimum";
+  } else if (
+    rawVerdict === "accepted" ||
+    rawVerdict === "duplicate" ||
+    rawVerdict === "unverifiable" ||
+    rawVerdict === "manipulation"
+  ) {
+    verdict = rawVerdict;
+  }
+
+  return {
+    submissionId: sub.id,
+    marketAddress: bundle.marketAddress,
+    marketShortTitle: bundle.marketShortTitle,
+    direction: bundle.direction,
+    submittedAtUtc,
+    judgedAtUtc: sub.status === "judged" || sub.status === "rejected" ? new Date().toISOString() : null,
+    latencyMs,
+    httpStatus: 201,
+    verdict,
+    rationale: m?.reason ?? `Submission status: ${sub.status}`,
+    zeroPayReason: m?.zeroPayReason ?? null,
+    judgmentRewardUsdc: baseUnitsToUsdc(m?.bounty?.amount),
+    maxSettlementUsdc: baseUnitsToUsdc(m?.settlementUpTo),
+    isFixture: false,
+  };
+}
+
+export async function submitEvidenceBundle(
+  config: DelphiProbeConfig,
+  bundle: EvidenceBundle,
+  opts: {
+    live?: boolean;
+    skipNetworkFetch?: boolean;
+    fetchFn?: typeof fetch;
+    waitTimeoutMs?: number;
+  } = {}
+): Promise<{
+  mode: "dry-run" | "live";
+  preflightPassed: boolean;
+  receipt?: SubmissionReceipt;
+  receiptPath?: string;
+}> {
+  const locks = loadLocks(config.rootDir);
+  const preflight = await runPreflight(bundle, {
+    rootDir: config.rootDir,
+    locks,
+    skipNetworkFetch: opts.skipNetworkFetch,
+    fetchFn: opts.fetchFn,
+    saveReport: true,
+  });
+
+  if (!preflight.passed) {
+    throw new Error(`Pre-flight BLOCKED bundle ${bundle.id}: ${preflight.recommendation}`);
+  }
+
+  if (!opts.live) {
+    return { mode: "dry-run", preflightPassed: true };
+  }
+
+  const client = createEvidenceClient(config, opts.fetchFn);
+  const entryStateRes = await client.getEntryState(bundle.marketAddress);
+  if (!entryStateRes.data.canSubmit) {
+    throw new Error(
+      `Market ${bundle.marketAddress} entry-state refused submission: ${entryStateRes.data.reason ?? "canSubmit=false"}`
+    );
+  }
+
+  const blobs: Blob[] = [];
+  for (const rel of bundle.files ?? []) {
+    const abs = resolve(config.rootDir, rel);
+    const bytes = readFileSync(abs);
+    const mime = MIME_BY_EXT[extname(abs).toLowerCase()] ?? "application/octet-stream";
+    const file = new File([bytes], basename(abs), { type: mime });
+    blobs.push(file);
+  }
+
+  const startMs = Date.now();
+  const submittedAtUtc = new Date(startMs).toISOString();
+  const submitRes = await client.submitEvidence({
+    note: bundle.note,
+    links: bundle.links,
+    files: blobs.length > 0 ? blobs : undefined,
+    marketAddress: bundle.marketAddress,
+    idempotencyKey: bundle.idempotencyKey,
+  });
+
+  // Immediately lock direction locally once Delphi accepts the submission ID
+  recordDirectionalLock(config.rootDir, bundle.marketAddress, bundle.direction, submitRes.data.id);
+
+  let finalSubmission = submitRes.data;
+  if (finalSubmission.status === "queued" || finalSubmission.status === "judging") {
+    const waited = await client.waitForSubmission(finalSubmission.id, {
+      timeoutMs: opts.waitTimeoutMs ?? 300_000,
+    });
+    finalSubmission = waited.data;
+  }
+
+  const latencyMs = Date.now() - startMs;
+  const receipt = mapSubmissionToReceipt(bundle, finalSubmission, submittedAtUtc, latencyMs);
+
+  const receiptsDir = resolve(config.rootDir, "evidence", "receipts");
+  mkdirSync(receiptsDir, { recursive: true });
+  const receiptPath = resolve(receiptsDir, `${receipt.submissionId}.json`);
+  writeFileSync(
+    receiptPath,
+    JSON.stringify(
+      {
+        receipt,
+        entryStateBefore: entryStateRes.data,
+        submitMeta: submitRes.meta,
+        rawSubmission: finalSubmission,
+      },
+      null,
+      2
+    ) + "\n",
+    "utf8"
+  );
+
+  return {
+    mode: "live",
+    preflightPassed: true,
+    receipt,
+    receiptPath,
+  };
+}

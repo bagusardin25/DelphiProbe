@@ -1,0 +1,16 @@
+{
+  "id": "10-knesset-eisenkot-yes",
+  "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+  "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
+  "direction": "YES",
+  "primaryLanguage": "HE",
+  "sourceTier": "legislative_record",
+  "note": "The Israeli Knesset plenum is scheduled to convene at 17:30 local time on Thursday, 2026-12-10 (15:30 UTC, 20.5 hours before the Dec 11 12:00 UTC deadline) for the confidence vote on Israel's 38th government led by Prime Minister-designate Gadi Eisenkot (Yashar party). Eisenkot formally announced coalition formation after signing a breakthrough coalition agreement with United Torah Judaism (UTJ), breaking UTJ's longstanding alliance with Benjamin Netanyahu, alongside expected support from coalition partners and Ra'am toward the required simple majority.",
+  "links": [
+    "https://main.knesset.gov.il",
+    "https://www.timesofisrael.com"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-il-knesset-01",
+  "createdAtUtc": "2026-12-10T08:12:45.000Z"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "service": "delphi-probe-static-ops-console",
+  "exportedAtUtc": "2026-12-10T08:31:18.482Z",
+  "marketsCached": 8,
+  "preflightsLogged": 10,
+  "receiptsLogged": 0,
+  "auditFindingsReady": 6
+}

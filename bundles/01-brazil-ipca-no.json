@@ -1,0 +1,16 @@
+{
+  "id": "01-brazil-ipca-no",
+  "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+  "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+  "direction": "NO",
+  "primaryLanguage": "PT-BR",
+  "sourceTier": "official_registry",
+  "note": "Official IBGE IPCA-15 preview for November 2026 (published ahead of IBGE's Dec 11, 2026 full IPCA release) recorded a monthly rise of 0.22%, decelerating by 0.10 percentage points from October 2026's 0.32% reading and coming in below market consensus medians. Year-to-date 2026 IPCA-15 stands at 4.38% and 12-month accumulation at 4.64%. While Alimentacao e Bebidas rose 1.51% (+0.33 p.p. impact, driven by food at home +2.02%, tomatoes +38.92%, onions +17.43%, meats +3.65%), Transportes contracted -0.71% (-0.14 p.p. impact) on sharp airfare declines, pulling headline monthly inflation significantly below the 0.35% threshold.",
+  "links": [
+    "https://www.ibge.gov.br/en/statistics/economic/prices-and-costs/17129-extended-national-consumer-price-index.html",
+    "https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/2185-news-agency/releases-en"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-br-ipca-01",
+  "createdAtUtc": "2026-12-10T08:12:00.000Z"
+}

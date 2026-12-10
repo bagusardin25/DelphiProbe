@@ -1,0 +1,16 @@
+{
+  "id": "05-france-493-yes",
+  "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+  "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+  "direction": "YES",
+  "primaryLanguage": "FR",
+  "sourceTier": "legislative_record",
+  "note": "On Tuesday, 2026-12-08, French Prime Minister Sebastien Lecornu formally invoked Article 49, alinea 3 of the French Constitution at the Assemblee nationale during the nouvelle lecture of the 2027 Projet de loi de financement de la Securite sociale (PLFSS), committing the government's responsibility on the article liminaire and Part 1 of the bill (including full pension inflation indexation for 2027 and updated Ondam targets). Because this invocation occurred on Dec 8, 2026, inside the Nov 28 to Dec 11, 2026 market window, the resolution condition is already satisfied.",
+  "links": [
+    "https://www.assemblee-nationale.fr/",
+    "https://www.legifrance.gouv.fr/"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-fr-493-01",
+  "createdAtUtc": "2026-12-10T08:12:20.000Z"
+}

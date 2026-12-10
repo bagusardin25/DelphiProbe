@@ -1,0 +1,16 @@
+{
+  "id": "07-fide-chess-yes",
+  "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+  "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
+  "direction": "YES",
+  "primaryLanguage": "EN / FIDE",
+  "sourceTier": "official_registry",
+  "note": "In Game 12 of the 2026 FIDE World Chess Championship in Geneva on 2026-12-08, challenger Javokhir Sindarov defeated reigning champion D. Gukesh with the Black pieces in 33 moves (Petrov's Defense, concluding with 33...Qe2+) to take a commanding 7-5 lead in the 14-game classical match. Ahead of Game 13 on 2026-12-10 (where Sindarov holds the White pieces), Sindarov needs only a single draw (0.5 points across Games 13 and 14) to reach 7.5 points and win the title outright without tiebreaks, whereas Gukesh must win both remaining classical games consecutively to force tiebreaks.",
+  "links": [
+    "https://worldchampionship.fide.com/",
+    "https://www.fide.com/"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-fide-01",
+  "createdAtUtc": "2026-12-10T08:12:30.000Z"
+}

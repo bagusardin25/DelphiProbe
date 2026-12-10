@@ -1,0 +1,65 @@
+{
+  "bundleId": "09-skorea-impeachment-yes",
+  "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+  "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T08:15:09.250Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 710,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "710/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "pass",
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x99b2f78a... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://www.assembly.go.kr/en/main.do",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 3234,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://en.yna.co.kr",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html;charset=UTF-8",
+      "latencyMs": 1326,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    }
+  ],
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-kr-imp-01."
+}

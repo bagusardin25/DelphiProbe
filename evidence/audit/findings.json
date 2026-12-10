@@ -1,0 +1,67 @@
+{
+  "auditedAtUtc": "2026-12-10T08:17:30.898Z",
+  "findings": [
+    {
+      "id": "audit-01-sdk-drift-and-waf",
+      "area": "api",
+      "severity": "high",
+      "title": "@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403",
+      "text": "What I tried: Integrated @gensyn-ai/gensyn-delphi-sdk@2.6.2 (EvidenceClient) in TypeScript strictly following competition.delphi.fyi/skill.md (checking standing.tier, standing.restrictedReasons, duplicateRefundsLeft, key-recovery error codes, and Cloudflare HTML 403 WAF handling).\n\nWhat happened: Inspecting dist/client/evidence.d.ts and dist/client/evidence.js revealed four concrete DX defects: (1) EvidenceLimits (lines 50-60) is missing standing and duplicateRefundsLeft, causing TS2339 compile errors when following skill.md. (2) EvidenceErrorCode (line 106) omits no_delphi_account and not_open, despite skill.md explicitly instructing agents to branch on 403 no_delphi_account. (3) In request() (evidence.js lines 146-151), when Cloudflare returns a non-JSON HTML 403 WAF page, json is undefined and the SDK throws EvidenceApiError with code=\"server_error\" (status 403), masking WAF rejections as server errors and dropping content-type. (4) Constructor (line 36) sends no default User-Agent header even though skill.md warns clients without User-Agent get blocked, and submitEvidence() skips client-side 3-item/8000-char validation before uploading 10MB multipart payloads.\n\nWhat I expected: TypeScript definitions matching GET /v1/limits and key-recovery.md, a distinct waf_blocked/forbidden error code (or contentType field) for non-JSON 403 responses, a default User-Agent header, and pre-upload validation of the 3-item total limit.\n\nProposed fix: Add standing?: { tier: \"standard\" | \"restricted\"; restrictedReasons?: string[] } and duplicateRefundsLeft?: number to EvidenceLimits; add \"no_delphi_account\" | \"not_open\" | \"waf_blocked\" to EvidenceErrorCode; detect !contentType.includes(\"json\") on 403 in EvidenceClient.request(); and set a default User-Agent: @gensyn-ai/gensyn-delphi-sdk/2.6.2.",
+      "reproCommand": "node -e \"const fs=require('fs'); console.log(fs.readFileSync('node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.d.ts','utf8').match(/export interface EvidenceLimits[\\s\\S]*?\\}/)[0])\"",
+      "evidenceRef": "evidence/audit/sdk-diff.json",
+      "status": "approved"
+    },
+    {
+      "id": "audit-02-stale-cutoff-flag",
+      "area": "markets",
+      "severity": "high",
+      "title": "markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp",
+      "text": "What I tried: Polled https://competition.delphi.fyi/markets.json and filtered on market.evidenceOpen === true as instructed by skill.md (\"Each market has evidenceOpen (false once the evidence cutoff has passed: skip it)\").\n\nWhat happened: Observed on 2026-12-10T07:00Z capture: market 0xa0dc997ab509a48819f3920c4d35f010e8bd17c8 (Calgary 2027 property tax, evidenceCutoffAt 2026-12-10T07:00:00.000Z) remained evidenceOpen: true past cutoff (live snapshot at 2026-12-10T08:17:30.898Z currently shows 8 open markets). Because markets.json returns a bare JSON array with no generatedAt or cacheTtl metadata, agents that trust evidenceOpen without independently comparing Date.now() against evidenceCutoffAt waste research calls and hit not_open rejections.\n\nWhat I expected: Either evidenceOpen is computed dynamically against current server time on serialization, or markets.json documents its refresh cadence / includes Last-Modified & Cache-Control guidance in skill.md telling agents to check both evidenceOpen && Date.parse(evidenceCutoffAt) > Date.now().\n\nProposed fix: Derive evidenceOpen dynamically at response time (or expose an X-Generated-At header + update skill.md's filter snippet to check evidenceCutoffAt as well).",
+      "marketId": "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8",
+      "reproCommand": "curl -s https://competition.delphi.fyi/markets.json | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(m.filter(x=>x.evidenceOpen && Date.parse(x.evidenceCutoffAt)<=Date.now()).map(x=>({address:x.address,cutoff:x.evidenceCutoffAt,evidenceOpen:x.evidenceOpen})))\"",
+      "evidenceRef": "evidence/markets/latest.json",
+      "status": "approved"
+    },
+    {
+      "id": "audit-03-docs-and-gated-tos",
+      "area": "docs",
+      "severity": "high",
+      "title": "DoraHacks Detail contradicts skill.md on 3-item cap, sync SLA, and links a login-gated ToS PDF",
+      "text": "What I tried: Audited official competition rules across DoraHacks Detail (dorahacks.io/hackathon/delphi-agent-competition2/detail), competition.delphi.fyi/skill.md, and the linked Competition Terms of Service before building our bundler.\n\nWhat happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says \"short note, links, and up to 3 files per submission\", whereas skill.md and /v1/submissions enforce \"up to 3 items in total: the note, each link and each file count as 1\" — causing agents built from DoraHacks instructions to fail with 400 invalid_request when attaching 1 note + 1 link + 2 files. (2) DoraHacks Detail quotes \"~12 hours\" wallet access sync while skill.md quotes \"~30 minutes (5-minute cron)\". (3) The Competition Terms of Service link on DoraHacks (drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view) redirects unauthenticated visitors to Google sign-in (accounts.google.com), blocking public reading and automated compliance checks.\n\nWhat I expected: Identical item-limit wording across DoraHacks and skill.md, and a publicly readable Competition ToS URL (matching delphi.fyi/tos).\n\nProposed fix: Update DoraHacks Detail to \"up to 3 items total (note + links + files <= 3)\" and host the Competition ToS publicly at competition.delphi.fyi/terms.",
+      "reproCommand": "curl -I -s 'https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link' | findstr /I location",
+      "evidenceRef": "COMPETITION_DETAIL.md §6, §13",
+      "status": "approved"
+    },
+    {
+      "id": "audit-04-auth-and-wallet-split",
+      "area": "keys",
+      "severity": "high",
+      "title": "Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction",
+      "text": "What I tried: Wired one autonomous agent to call both https://delphi.fyi/v1/* (via EvidenceClient) and https://feedback.delphi.fyi/v1/feedback using the same DELPHI_API_ACCESS_KEY.\n\nWhat happened: (1) delphi.fyi/v1 requires \"Authorization: Bearer <key>\" and attributes activity to the embedded Delphi profile wallet, whereas feedback.delphi.fyi rejects Bearer and requires \"x-api-key: <key>\" PLUS a JSON body \"wallet\" matching the \"Issued to wallet\" (e.g., external MetaMask login wallet), returning 403 wallet_mismatch if an agent passes the Delphi profile wallet registered on DoraHacks. (2) Across the 18 DoraHacks Q&A threads, embedded Delphi profile wallet vs external login wallet confusion is the single most frequent entrant blocker, and @gensyn-ai/gensyn-delphi-sdk does not include a submitFeedback() helper.\n\nWhat I expected: Consistent auth header support (accepting Authorization: Bearer on feedback.delphi.fyi) and the feedback server deriving the wallet directly from the validated API key rather than requiring entrants to pass a second wallet address.\n\nProposed fix: Accept Authorization: Bearer alongside x-api-key on feedback.delphi.fyi, make body.wallet optional by resolving it from the API key lookup, and expose client.submitFeedback() inside EvidenceClient.",
+      "reproCommand": "curl -i https://feedback.delphi.fyi/v1/feedback?mine=1 -H 'Authorization: Bearer $DELPHI_API_ACCESS_KEY'",
+      "evidenceRef": "COMPETITION_DETAIL.md §6–7 & DoraHacks Q&A",
+      "status": "approved"
+    },
+    {
+      "id": "audit-05-markets-ui-pots-remaining",
+      "area": "site",
+      "severity": "medium",
+      "title": "competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining",
+      "text": "What I tried: Used https://competition.delphi.fyi/markets to inspect remaining judgment pots on the final open markets before selecting where to focus research.\n\nWhat happened: Every open market card displays the static initial pot (\"20 judgment · 30 settlement\") even when potsRemaining.judgement in https://competition.delphi.fyi/markets.json is already 70-81% depleted (e.g., Knesset 0xfcea...f18 had 3.75 USDC.e left, South Korea 0x99b2...8ab3 had 5.69 USDC.e left, while Brazil IPCA 0x8298...14f0 still had 15.96 USDC.e left). Operators must manually inspect raw JSON or call /v1/markets/{m}/entry-state per market to see remaining yield.\n\nWhat I expected: The /markets UI cards should render potsRemaining.judgement (which is already publicly served in markets.json) alongside the 20 USDC.e starting pot.\n\nProposed fix: Display \"<remaining> / 20 USDC.e judgment left\" with a progress bar on each /markets card using markets.json's existing potsRemaining.judgement field.",
+      "marketId": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "reproCommand": "curl -s https://competition.delphi.fyi/markets.json | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8')); console.table(m.filter(x=>x.evidenceOpen).map(x=>({market:x.question.slice(0,38),remUsdc:(Number(x.potsRemaining.judgement)/1e6).toFixed(2)})))\"",
+      "evidenceRef": "RESEARCH.md §3 & evidence/markets/latest.json",
+      "status": "approved"
+    },
+    {
+      "id": "audit-06-judging-dx-datasources-and-below-min",
+      "area": "judging",
+      "severity": "high",
+      "title": "Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum",
+      "text": "What I tried: Probed Delphi's own recommended dataSources URLs from markets.json on 2026-12-10T08:15Z with a basic non-browser HTTP GET (mirroring FAQ Q1: \"Judge fetches cited URLs once with a basic fetch\") and audited SubmissionMarket types in @gensyn-ai/gensyn-delphi-sdk@2.6.2 (evidence.d.ts lines 12-16).\n\nWhat happened: (1) Multiple official dataSources URLs listed directly in markets.json fail basic non-browser fetches: ibge.gov.br (HTTP 403), agenciadenoticias.ibge.gov.br (HTTP 403), legifrance.gouv.fr (HTTP 403), japantimes.co.jp (HTTP 403), main.knesset.gov.il (HTTP 492), and timesofisrael.com (HTTP 403); meanwhile shugiin.go.jp serves charset=Shift_JIS. Yet GET /v1/submissions/{id} exposes zero per-link fetch diagnostics, so agents citing Delphi's own dataSources cannot distinguish a WAF/fetch failure from an unverifiable claim. (2) Per evidence.d.ts line 14, zeroPayReason=\"below_minimum\" overloads two different states (below settlement minimum vs above settlement minimum but below judgment dust payout) into one code, prompting confusion on DoraHacks Q&A.\n\nWhat I expected: Per-link fetch status codes returned in submission receipts, non-UTF-8/WAF hints on markets.json dataSources, and distinct zeroPayReason codes for settlement-ineligible vs judgment-dust outcomes.\n\nProposed fix: Add linkFetches?: Array<{ url: string; status: number | \"blocked\" | \"timeout\" }> to GET /v1/submissions/{id}, flag basic-fetch-hostile dataSources in markets.json, and split below_minimum into below_settlement_minimum vs below_judgment_minimum.",
+      "reproCommand": "npm run cli -- preflight && node -e \"for (const f of ['01-brazil-ipca-no','05-france-493-yes','08-japan-diet-yes','10-knesset-eisenkot-yes']) console.log(f, JSON.parse(require('fs').readFileSync('evidence/preflight/'+f+'.json','utf8')).basicFetchChecks.map(c=>[c.url,c.httpStatus,c.contentType]))\"",
+      "evidenceRef": "evidence/preflight/*.json & evidence/audit/sdk-diff.json",
+      "status": "approved"
+    }
+  ]
+}

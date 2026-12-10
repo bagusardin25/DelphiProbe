@@ -1,0 +1,65 @@
+{
+  "bundleId": "07-fide-chess-yes",
+  "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+  "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T08:15:04.005Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 582,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "582/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "pass",
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x36f7937d... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://worldchampionship.fide.com/",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=utf-8",
+      "latencyMs": 267,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.fide.com/",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 2661,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    }
+  ],
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fide-01."
+}

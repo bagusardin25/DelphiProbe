@@ -1,0 +1,15 @@
+{
+  "fetchedAtUtc": "2026-12-10T08:17:30.898Z",
+  "url": "https://delphi.fyi/v1/openapi.json",
+  "pathCount": 7,
+  "paths": [
+    "/submissions",
+    "/submissions/{id}",
+    "/submissions/{id}/retry",
+    "/markets/{market}/entry-state",
+    "/limits",
+    "/terms",
+    "/terms/acceptance"
+  ],
+  "limitsSchemaProps": []
+}

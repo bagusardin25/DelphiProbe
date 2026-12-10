@@ -1,0 +1,65 @@
+{
+  "bundleId": "08-japan-diet-yes",
+  "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+  "marketShortTitle": "Japan Diet Session Extension",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T08:15:04.688Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 730,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "730/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "warn",
+      "detail": "1/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (730 chars)."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0xfee878bd... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=Shift_JIS",
+      "latencyMs": 468,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.japantimes.co.jp",
+      "httpStatus": 403,
+      "reachable": false,
+      "jsWallSuspected": true,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 201,
+      "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+    }
+  ],
+  "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-jp-diet-01."
+}

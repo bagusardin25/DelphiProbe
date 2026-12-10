@@ -1,0 +1,16 @@
+{
+  "id": "04-nodejs-v2615-yes",
+  "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+  "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
+  "direction": "YES",
+  "primaryLanguage": "EN / GitHub",
+  "sourceTier": "technical_release",
+  "note": "In addition to v26.14.0 (2026-11-30), the Node.js Release Working Group published Node.js v26.15.0 ('Lithium' LTS) on 2026-12-09 as a security release patching high-severity vulnerabilities across http2, tls, crypto, and net (including CVE-2026-143941 and CVE-2026-143942). Both v26.14.0 and v26.15.0 appear in the official release index prior to Dec 11, 2026, confirming resolution to YES.",
+  "links": [
+    "https://github.com/nodejs/node/releases",
+    "https://nodejs.org/dist/index.json"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-nodejs-02",
+  "createdAtUtc": "2026-12-10T08:12:15.000Z"
+}

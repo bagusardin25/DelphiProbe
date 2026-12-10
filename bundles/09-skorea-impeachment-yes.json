@@ -1,0 +1,16 @@
+{
+  "id": "09-skorea-impeachment-yes",
+  "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+  "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
+  "direction": "YES",
+  "primaryLanguage": "KO",
+  "sourceTier": "legislative_record",
+  "note": "On 2026-12-09, South Korea's ruling Democratic Party of Korea (DPK) and four allied parties jointly submitted a 261-page impeachment motion citing six grounds against Supreme Court Chief Justice Jo Hee-de and formally reported it to the National Assembly plenary session. Under the National Assembly Act, the secret-ballot vote must occur between 24 and 72 hours after plenary reporting (afternoon of Dec 10 through Dec 12). National Assembly Speaker Cho Jeong-sik scheduled the plenary vote for the afternoon of 2026-12-10, well before the Dec 11 12:00 UTC deadline, and the DPK controls enough seats independently to pass the simple-majority impeachment threshold despite People Power Party hallway protests.",
+  "links": [
+    "https://www.assembly.go.kr/en/main.do",
+    "https://en.yna.co.kr"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-kr-imp-01",
+  "createdAtUtc": "2026-12-10T08:12:40.000Z"
+}

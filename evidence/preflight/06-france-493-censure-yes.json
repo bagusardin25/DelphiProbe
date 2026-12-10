@@ -1,0 +1,56 @@
+{
+  "bundleId": "06-france-493-censure-yes",
+  "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+  "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T08:14:58.618Z",
+  "passed": true,
+  "itemCount": 2,
+  "maxItems": 3,
+  "noteChars": 612,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 1 links + 0 files = 2/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "612/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "pass",
+      "detail": "1/1 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://www.assemblee-nationale.fr/",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 404,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    }
+  ],
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-02."
+}

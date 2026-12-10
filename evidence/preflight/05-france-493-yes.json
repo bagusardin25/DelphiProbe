@@ -1,0 +1,65 @@
+{
+  "bundleId": "05-france-493-yes",
+  "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+  "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T08:14:58.016Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 574,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "574/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "warn",
+      "detail": "1/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (574 chars)."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://www.assemblee-nationale.fr/",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 1145,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/",
+      "httpStatus": 403,
+      "reachable": false,
+      "jsWallSuspected": true,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 698,
+      "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+    }
+  ],
+  "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-01."
+}

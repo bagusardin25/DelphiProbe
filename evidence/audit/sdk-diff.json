@@ -1,0 +1,21 @@
+{
+  "auditedAtUtc": "2026-12-10T08:17:30.898Z",
+  "sdkAudit": {
+    "sdkVersion": "2.6.2",
+    "missingLimitsFields": [
+      "standing",
+      "duplicateRefundsLeft"
+    ],
+    "missingErrorCodes": [
+      "no_delphi_account",
+      "not_open"
+    ],
+    "setsDefaultUserAgent": false,
+    "html403MisclassifiedAsServerError": true,
+    "validatesThreeItemCapClientSide": false,
+    "openApiPathCount": 7,
+    "openApiCheckedAtUtc": "2026-12-10T08:17:30.898Z"
+  },
+  "staleMarketsEvidence": [],
+  "driveToSRedirectUrl": null
+}

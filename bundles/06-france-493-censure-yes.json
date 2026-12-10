@@ -1,0 +1,15 @@
+{
+  "id": "06-france-493-censure-yes",
+  "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+  "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+  "direction": "YES",
+  "primaryLanguage": "FR",
+  "sourceTier": "legislative_record",
+  "note": "Official Assemblee nationale parliamentary records confirm that following PM Sebastien Lecornu's 2026-12-08 invocation of Article 49.3 on the 2027 PLFSS, two motions de censure were formally filed on Dec 8, 2026: (1) at 16:45 CET by Mathilde Panot, Cyrielle Chatelain, Stephane Peu, and 115 deputies (LFI, Ecologistes, GDR), and (2) at 19:45 CET by Boris Vallaud and 59 deputies (Socialistes et apparentes), with public debate and vote scheduled for Friday, 2026-12-11 at 09:00 CET. Motions de censure under Art. 49.3 can only be triggered after a formal 49.3 engagement, independently verifying the YES outcome.",
+  "links": [
+    "https://www.assemblee-nationale.fr/"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-fr-493-02",
+  "createdAtUtc": "2026-12-10T08:12:25.000Z"
+}
