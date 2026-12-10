@@ -12,6 +12,7 @@
 | Delphi Profile Wallet | 42 chars (`0x...`) | 42/42 | Registered on DoraHacks (kept out of the public repo) |
 | Repository URL | Optional | Public | https://github.com/bagusardin25/DelphiProbe |
 | Live demo URL | Optional | Live | https://delphi-agent-competition2.vercel.app |
+| DoraHacks Build | Optional | Submitted | https://dorahacks.io/build/53957 (submitted 2026-12-10, "Under Review", track Evidence Mining Agents) |
 | Video URL | Not required | N/A | Not required by competition rules |
 | Built with (tags) | — | — | `Delphi`, `Gensyn`, `@gensyn-ai/gensyn-delphi-sdk`, `TypeScript`, `Node.js 22`, `React`, `Vite` |
 
@@ -47,9 +48,9 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 
 | Primitive | What runs | Proof link |
 |---|---|---|
-| `@gensyn-ai/gensyn-delphi-sdk@^2.4.1` (`EvidenceClient`) | `getLimits`, `getTerms`, `acceptTerms`, `getEntryState`, `submitEvidence`, `waitForSubmission`, `listSubmissions` | `evidence/receipts/` — 11 live Mainnet receipts (2026-12-10) |
+| `@gensyn-ai/gensyn-delphi-sdk@^2.4.1` (`EvidenceClient`) | `getLimits`, `getTerms`, `acceptTerms`, `getEntryState`, `submitEvidence`, `getSubmission` (own `pollSubmission` loop instead of `waitForSubmission`, see report #7) | `evidence/receipts/` — 11 live Mainnet receipts (2026-12-10) |
 | `https://competition.delphi.fyi/markets.json` | Dynamic market discovery + stale-cutoff discrepancy detection | `evidence/markets/latest.json` (captured 2026-12-10) |
-| `https://feedback.delphi.fyi/v1/feedback` | Reproducible engineering feedback submissions (`5 × $250` Feedback Bounties) | `evidence/feedback/mine.json` *(not yet: written after the reports are sent)* |
+| `https://feedback.delphi.fyi/v1/feedback` | Reproducible engineering feedback submissions (`5 × $250` Feedback Bounties) | `evidence/feedback/submitted.json` (7 × `201`) and `evidence/feedback/mine.json` (`GET ?mine=1` = 7, wallet redacted) |
 
 ## Criterion → evidence → verify by
 
@@ -57,7 +58,7 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 |---|---|---|
 | Forecast-Moving Info Value | 11 live `submissionId` receipts (4 accepted, $0.00 so far) in `evidence/receipts/` | `npm run cli -- status` / `npm run cli -- refresh` |
 | Verification, Novelty & Anti-Dup | Pre-flight reports + live acceptance rate (`evidence/preflight/`) | `npm run verify` |
-| Feedback Bounty Quality | 8 reproducible reports (sent after final review; `201` receipts + `GET ?mine=1` then saved) | `evidence/audit/findings.json` |
+| Feedback Bounty Quality | 7 reproducible reports sent (`201`) + 1 draft | `evidence/audit/findings.json`, `evidence/feedback/submitted.json` |
 | Rule Compliance & Qualification | `≥10` judged submissions across `≥3` markets, `0` opposing-side locks, `0` manipulation | `evidence/qualification-summary.json` |
 
 ## Challenges we ran into
@@ -74,7 +75,7 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 
 - **Qualified:** 11 judged submissions across 8 competition markets on 2026-12-10 (minimum is 10 across 3), zero opposing-side submissions, zero manipulation verdicts (`npm run cli -- status`, `evidence/qualification-summary.json`).
 - An 8-gate pre-flight validator that blocks root-homepage links, same-market near-duplicate bundles, 403-only sources and passed cutoffs before a slot is spent (unit-tested in `npm run verify`: 12/12); all 11 final bundles pass it (`evidence/preflight/`).
-- Evidence notes where every number traces to a line in the linked page's raw HTML.
+- Evidence notes whose figures trace to the linked source (raw HTML, a JSON feed or PDF text).
 - Eight reproducible Feedback Bounty reports built from machine-generated traces, three of them tied to live `submissionId`s (`evidence/audit/findings.json`).
 - Live results, stated plainly: 4/11 accepted (36.4%), 7/11 duplicate, **$0.00** judgment rewards. All 4 accepted receipts also show `settlementUpTo: "0"` (quality under the settlement minimum), so this run earns $0 at settlement too.
 

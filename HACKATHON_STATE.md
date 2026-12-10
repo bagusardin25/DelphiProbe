@@ -34,7 +34,7 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 | P8 Testing | ✅ | `npm run typecheck && npm run verify` **12/12 PASS**; preflight 8 gates PASS on all 11 bundles; `BUGS.md` 0 open P0/P1 | 2026-12-10 17:15 |
 | P9 Deploy — G4 | ✅ | Redeployed with live snapshot default (`/`, `/api/health`, `/api/snapshot` 200) + pushed `c24c4fb` | 2026-12-10 17:18 |
 | P10 Score — G5 | ✅ | `SCORECARD.md` Iter 1 = 5.90; post-review fixes (gaps 2–4, report corrections) done, not re-scored | 2026-12-10 17:45 |
-| P11 Submission — G6 | ✅ | Qualified (11/10 judged, 8/3 markets); **7 feedback reports sent (201) 17:36 WIB**, `?mine=1` = 7; audit-02 draft | 2026-12-10 17:40 |
+| P11 Submission — G6 | ✅ | Qualified (11/10 judged, 8/3 markets); **7 feedback reports sent (201) 17:36 WIB**, `?mine=1` = 7; audit-02 draft; DoraHacks Build https://dorahacks.io/build/53957 submitted (Under Review) | 2026-12-10 17:40 |
 
 ## Now
 
@@ -61,6 +61,7 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 - Live Wave B: "Ya, submit Wave B" — 2026-12-10 ~17:03 WIB — live submit 07, 08, 11, 05, 06. Done 10:04–10:05 UTC.
 - Brazil #3: "Ya, kalau lolos cek" — only if a new fact supports YES; research said data leans NO → skipped.
 - Commit + push of live run: covered by the task instruction ("commit & push ke `origin main`") — pushed `c24c4fb` 2026-12-10 17:18 WIB.
+- DoraHacks Build: "loh sekalian aja submit ke dorahack" — 2026-12-10 ~18:00 WIB — created BUIDL + agreed DoraHacks Terms of Use / Participant Agreement + Submit for Review. User filled Contact Info themselves. Result: https://dorahacks.io/build/53957 (Under Review).
 - `/v1/feedback` (`feedback --send`): "Ya, perbaiki + kirim" — 2026-12-10 ~17:35 WIB — fix `.env` wallet prefix + send the 7 approved reports. Done 10:36 UTC. Any further report (e.g. audit-02) needs a new OK.
 
 ## Decisions

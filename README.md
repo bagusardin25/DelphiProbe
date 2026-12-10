@@ -14,6 +14,8 @@
 
 ## Verify in 2 minutes
 
+DoraHacks Build: https://dorahacks.io/build/53957
+
 1. Open [Live Ops Console](https://delphi-agent-competition2.vercel.app) (no signup or API key needed): it opens on the **Live Snapshot**: our real captured `markets.json`, per-bundle basic-fetch preflights, the 11 live Mainnet receipts and the Feedback Bounty reports (7 sent, 1 draft). Switch **Source → Demo Fixture** for a labelled offline demo.
 2. Check live health endpoint: `https://delphi-agent-competition2.vercel.app/api/health` (`HTTP 200`).
 3. Locally: `npm install && npm run typecheck && npm run verify` (`12/12` tests passing, including 3 consecutive clean E2E runs from reset).
