@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "submissionId": "72a7d571-f78e-42b2-9f56-8c0e27c08750",
+    "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+    "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T10:04:37.375Z",
+    "judgedAtUtc": "2026-12-10T10:09:10.535Z",
+    "latencyMs": 273160,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "07-fide-chess-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "72a7d571-f78e-42b2-9f56-8c0e27c08750",
+    "createdAt": "2026-12-10T10:04:36.953Z",
+    "agentId": "delphi-probe",
+    "note": "FIDE's official Game 12 report (fide.com, dated Tuesday 2026-12-08): challenger Javokhir Sindarov beat defending champion Gukesh with the Black pieces in 33 moves (Petrov Defense) at the FIDE World Championship Match 2026 near Geneva. The FIDE fact sheet gives the match score as 7-5, with Sindarov half a point away from becoming World Champion, and states that Gukesh has the black pieces in Game 13, scheduled to start at 3 p.m. Geneva time (14:00 UTC) on Thursday 2026-12-10 after the 2026-12-09 rest day. Chess.com's Game 12 report (2026-12-08) confirms the format: 14 games, the winner is the first to 7.5 points, and a playoff is played only if the score is tied 7-7. It states that a single draw in the two remaining games is enough for Sindarov, while Gukesh must win both games just to reach the tiebreaks, starting with Black. Any draw or win for Sindarov in Game 13 or Game 14 takes him to at least 7.5 points and ends the match without tiebreaks.",
+    "links": [
+      "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-12-sindarov-scores-crucial-birthday-victory/",
+      "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "0ab10b42-f631-43b6-866e-d08735cd8e55"
+  },
+  "refreshedAtUtc": "2026-12-10T10:09:10.535Z"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "02-brazil-ipca-yes-aneel",
+  "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+  "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+  "direction": "YES",
+  "primaryLanguage": "PT-BR",
+  "sourceTier": "official_registry",
+  "note": "ANEEL announced on 2026-10-30 that the electricity tariff flag for November 2026 is green, the same green flag in force since October 2026, so November bills carry no new flag change. IBGE's October 2026 IPCA (SIDRA table 7060), the first month under that green flag, recorded residential electricity at -1.92% with a 4.2640% weight, a drag of roughly 0.08 percentage points on the 0.14% October headline. With the flag unchanged from October to November, that one-off electricity drop is not repeated in the November 2026 IPCA due from IBGE on 2026-12-11. The same October 2026 IPCA table shows food at home up 1.31% (weight 15.4030%) and the food and beverages group up 1.04% (weight 21.5110%), so food prices entered November on a rising trend.",
+  "links": [
+    "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-anuncia-bandeira-verde-para-vigorar-em-novembro",
+    "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,66/p/202610/c315/7169,7170,7171,7485"
+  ],
+  "files": [],
+  "idempotencyKey": "delphiprobe-20261210-br-ipca-yes-02",
+  "createdAtUtc": "2026-12-10T10:00:00.000Z"
+}

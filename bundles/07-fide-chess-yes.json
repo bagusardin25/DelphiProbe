@@ -5,12 +5,12 @@
   "direction": "YES",
   "primaryLanguage": "EN / FIDE",
   "sourceTier": "official_registry",
-  "note": "In Game 12 of the 2026 FIDE World Chess Championship in Geneva on 2026-12-08, challenger Javokhir Sindarov defeated reigning champion D. Gukesh with the Black pieces in 33 moves (Petrov's Defense, concluding with 33...Qe2+) to take a commanding 7-5 lead in the 14-game classical match. Ahead of Game 13 on 2026-12-10 (where Sindarov holds the White pieces), Sindarov needs only a single draw (0.5 points across Games 13 and 14) to reach 7.5 points and win the title outright without tiebreaks, whereas Gukesh must win both remaining classical games consecutively to force tiebreaks.",
+  "note": "FIDE's official Game 12 report (fide.com, dated Tuesday 2026-12-08): challenger Javokhir Sindarov beat defending champion Gukesh with the Black pieces in 33 moves (Petrov Defense) at the FIDE World Championship Match 2026 near Geneva. The FIDE fact sheet gives the match score as 7-5, with Sindarov half a point away from becoming World Champion, and states that Gukesh has the black pieces in Game 13, scheduled to start at 3 p.m. Geneva time (14:00 UTC) on Thursday 2026-12-10 after the 2026-12-09 rest day. Chess.com's Game 12 report (2026-12-08) confirms the format: 14 games, the winner is the first to 7.5 points, and a playoff is played only if the score is tied 7-7. It states that a single draw in the two remaining games is enough for Sindarov, while Gukesh must win both games just to reach the tiebreaks, starting with Black. Any draw or win for Sindarov in Game 13 or Game 14 takes him to at least 7.5 points and ends the match without tiebreaks.",
   "links": [
-    "https://worldchampionship.fide.com/",
-    "https://www.fide.com/"
+    "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-12-sindarov-scores-crucial-birthday-victory/",
+    "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12"
   ],
   "files": [],
-  "idempotencyKey": "delphiprobe-20261210-fide-01",
-  "createdAtUtc": "2026-12-10T08:12:30.000Z"
+  "idempotencyKey": "delphiprobe-20261210-fide-02",
+  "createdAtUtc": "2026-12-10T10:05:00.000Z"
 }

@@ -3,11 +3,11 @@
   "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
   "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
   "direction": "YES",
-  "checkedAtUtc": "2026-12-10T08:14:54.060Z",
+  "checkedAtUtc": "2026-12-10T09:59:27.523Z",
   "passed": true,
   "itemCount": 3,
   "maxItems": 3,
-  "noteChars": 497,
+  "noteChars": 653,
   "maxNoteChars": 8000,
   "gates": [
     {
@@ -20,13 +20,31 @@
       "key": "note_length",
       "label": "Note Length (<= 8,000 chars)",
       "status": "pass",
-      "detail": "497/8,000 chars; dated primary facts detected."
+      "detail": "653/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
     },
     {
       "key": "basic_fetch",
       "label": "Non-Browser Basic Fetch",
       "status": "pass",
       "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "Max similarity 2% vs 04-nodejs-v2615-yes; no shared links."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "841 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
     },
     {
       "key": "directional_lock",
@@ -48,18 +66,18 @@
       "reachable": true,
       "jsWallSuspected": false,
       "contentType": "application/json",
-      "latencyMs": 345,
+      "latencyMs": 403,
       "note": "HTTP 200 readable by basic non-browser fetcher."
     },
     {
-      "url": "https://nodejs.org/en/download/releases",
+      "url": "https://nodejs.org/en/blog/release/v26.14.0",
       "httpStatus": 200,
       "reachable": true,
       "jsWallSuspected": false,
       "contentType": "text/html; charset=utf-8",
-      "latencyMs": 367,
+      "latencyMs": 396,
       "note": "HTTP 200 readable by basic non-browser fetcher."
     }
   ],
-  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-01."
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-01b."
 }

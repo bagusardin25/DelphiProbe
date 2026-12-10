@@ -3,11 +3,11 @@
   "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
   "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
   "direction": "YES",
-  "checkedAtUtc": "2026-12-10T08:15:09.250Z",
+  "checkedAtUtc": "2026-12-10T09:55:29.563Z",
   "passed": true,
   "itemCount": 3,
   "maxItems": 3,
-  "noteChars": 710,
+  "noteChars": 969,
   "maxNoteChars": 8000,
   "gates": [
     {
@@ -20,13 +20,31 @@
       "key": "note_length",
       "label": "Note Length (<= 8,000 chars)",
       "status": "pass",
-      "detail": "710/8,000 chars; dated primary facts detected."
+      "detail": "969/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
     },
     {
       "key": "basic_fetch",
       "label": "Non-Browser Basic Fetch",
       "status": "pass",
       "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "No other local bundle targets this market."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "125 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
     },
     {
       "key": "directional_lock",
@@ -43,23 +61,23 @@
   ],
   "basicFetchChecks": [
     {
-      "url": "https://www.assembly.go.kr/en/main.do",
-      "httpStatus": 200,
-      "reachable": true,
-      "jsWallSuspected": false,
-      "contentType": "text/html; charset=UTF-8",
-      "latencyMs": 3234,
-      "note": "HTTP 200 readable by basic non-browser fetcher."
-    },
-    {
-      "url": "https://en.yna.co.kr",
+      "url": "https://www.koreaherald.com/article/10966022",
       "httpStatus": 200,
       "reachable": true,
       "jsWallSuspected": false,
       "contentType": "text/html;charset=UTF-8",
-      "latencyMs": 1326,
+      "latencyMs": 1019,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.koreajoongangdaily.com/korea/supreme-court-chief-justice-jo-heede-impeached-in-historic-first/13017697",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 218,
       "note": "HTTP 200 readable by basic non-browser fetcher."
     }
   ],
-  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-kr-imp-01."
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-kr-imp-02."
 }

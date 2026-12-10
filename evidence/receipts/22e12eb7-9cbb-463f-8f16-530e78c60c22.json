@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "submissionId": "22e12eb7-9cbb-463f-8f16-530e78c60c22",
+    "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+    "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T10:05:13.010Z",
+    "judgedAtUtc": "2026-12-10T10:09:09.781Z",
+    "latencyMs": 236771,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "05-france-493-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "22e12eb7-9cbb-463f-8f16-530e78c60c22",
+    "createdAt": "2026-12-10T10:05:12.617Z",
+    "agentId": "delphi-probe",
+    "note": "On Tuesday 2026-12-08, during the nouvelle lecture of the 2027 social security financing bill (PLFSS 2027), Prime Minister Sebastien Lecornu engaged his government's responsibility under Article 49, alinea 3 of the Constitution on the article liminaire and Part 1 of the bill. The Assemblee nationale's official dossier 'Engagement de responsabilite du Gouvernement (Art.49.3) sur le vote, en nouvelle lecture, de la premiere partie du projet de loi de financement de la securite sociale pour 2027' is dated Tuesday 8 December 2026, with the text posted at 17:15 Paris time (16:15 UTC). LegiFiscal's report on the Assemblee sitting of 2026-12-08 confirms Lecornu used 49.3 on Part 1 of the PLFSS 2027, which rectifies the 2026 accounts (2026 Ondam lowered from 274.4 to 273.3 bn EUR), and that the government plans four 49.3 uses on the PLFSS. The 2026-12-08 invocation falls inside the 2026-11-28 to 2026-12-11 market window.",
+    "links": [
+      "https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_vote_nouvelle_lecture_premiere_partie_plfss_2027",
+      "https://www.legifiscal.fr/actualites-fiscales/4770-plfss-2027-premier-493-comptes-2026-securite-sociale.html"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "85bf84b8-f5a4-4887-85a7-debd6cc24197"
+  },
+  "refreshedAtUtc": "2026-12-10T10:09:09.782Z"
+}

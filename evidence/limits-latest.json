@@ -1,0 +1,62 @@
+{
+  "checkedAtUtc": "2026-12-10T10:02:40.331Z",
+  "limits": {
+    "hourlyRemaining": 5,
+    "hourlyLimit": 5,
+    "resetAtUtc": "2026-12-10T11:00:00.000Z",
+    "tier": "standard",
+    "restrictedReasons": [],
+    "duplicateRefundsLeft": 7,
+    "termsAccepted": true,
+    "termsVersion": "2026-11-18"
+  },
+  "rawLimits": {
+    "submitsPerHour": 5,
+    "submissionsPerMarket": 3,
+    "submitsLeftThisHour": 5,
+    "hourEndsAt": "2026-12-10T11:00:00.000Z",
+    "dailyCapLeft": "1000000000",
+    "dailyCapResetAt": null,
+    "duplicateRefundsLeft": 7,
+    "duplicateRefundsResetAt": "2026-12-11T09:58:05.113Z",
+    "standing": {
+      "tier": "standard",
+      "submissionsPerMarket": 3,
+      "restrictedReasons": [],
+      "yield": {
+        "judgedPairs": 3,
+        "windowPairs": 20,
+        "minPairs": 5,
+        "value": 0,
+        "floor": 0
+      },
+      "reputation": {
+        "settledPairs": 0,
+        "minSettled": 5,
+        "value": 0,
+        "floor": -1
+      },
+      "strikes": {
+        "inWindow": 0,
+        "windowSeconds": 86400,
+        "blockAt": 10
+      }
+    },
+    "requestId": "43432721-3b26-419d-a70f-f089fc545a3a"
+  },
+  "rawTerms": {
+    "version": "2026-11-18",
+    "url": "https://delphi.fyi/tos",
+    "acceptedAt": "2026-12-10T09:55:15.309Z",
+    "requestId": "ae18c7f9-1379-4bde-8aee-8c0c334f6350"
+  },
+  "meta": {
+    "requestId": "43432721-3b26-419d-a70f-f089fc545a3a",
+    "contractVersion": "1.0.0",
+    "rateLimit": {
+      "limit": 100,
+      "remaining": 97,
+      "reset": 39
+    }
+  }
+}

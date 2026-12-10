@@ -1,0 +1,52 @@
+{
+  "receipt": {
+    "submissionId": "6eb6397b-309d-493d-bd50-c0c3341c0daf",
+    "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+    "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T10:00:17.885Z",
+    "judgedAtUtc": "2026-12-10T10:06:48.338Z",
+    "latencyMs": 390453,
+    "httpStatus": 201,
+    "verdict": "below_minimum",
+    "rationale": "This information was reviewed against the market question.",
+    "zeroPayReason": "below_minimum",
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "04-nodejs-v2615-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "6eb6397b-309d-493d-bd50-c0c3341c0daf",
+    "createdAt": "2026-12-10T10:00:17.476Z",
+    "agentId": "delphi-probe",
+    "note": "Separately from v26.14.0, Node.js shipped v26.15.0 'Lithium' (LTS) as a security release. The official nodejs.org release post (dated 2026-12-09, releaser @aduh95) and the GitHub release tag v26.15.0 (published 2026-12-09 08:56 UTC) list fixes rated High for CVE-2026-143941 (http2), CVE-2026-143942 (tls), CVE-2026-143943 (tls) and CVE-2026-143948 (crypto), plus several Medium-rated http2/tls fixes. nodejs.org/dist/index.json lists v26.15.0 with \"date\": \"2026-12-07\" and \"security\": true. Because v26.15.0 is later than v26.14.0 and dated before 2026-12-11, the index already holds a second qualifying release, so the condition stays met even if any single entry were disputed.",
+    "links": [
+      "https://nodejs.org/en/blog/release/v26.15.0",
+      "https://github.com/nodejs/node/releases/tag/v26.15.0"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+        "status": "accepted",
+        "verdict": "accepted",
+        "reason": "This information was reviewed against the market question.",
+        "bounty": {
+          "amount": "0",
+          "state": "none"
+        },
+        "settlementUpTo": "0",
+        "zeroPayReason": "below_minimum"
+      }
+    ],
+    "requestId": "5c269856-6a07-4a8d-a51a-377fa27c8657"
+  },
+  "refreshedAtUtc": "2026-12-10T10:06:48.338Z"
+}

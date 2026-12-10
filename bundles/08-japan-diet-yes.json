@@ -5,12 +5,12 @@
   "direction": "YES",
   "primaryLanguage": "JA",
   "sourceTier": "local_media",
-  "note": "Japanese parliamentary coverage as of December 2026 (Mainichi Shimbun, Sankei Shimbun, PolicyNews) reports that an extension of the 222nd extraordinary Diet session beyond its scheduled 2026-12-12 close is widely viewed as unavoidable ('kaiki encho fukahi'), with ruling-opposition talks centering on roughly a one-week extension. Deliberations in the House of Councillors have fallen behind schedule on both the consumption tax reduction bill (delayed by political funding scrutiny around Education Minister Yoshihiro Seki) and the House of Representatives electoral reform bill (reducing 31 proportional seats, passed by the Lower House on Dec 1), creating strong legislative pressure for a Lower House extension vote by Dec 11.",
+  "note": "Kyodo News (2026-12-10 18:02 JST, published by Minami-Nippon Shimbun 373news.com) reports that the government and ruling parties have entered final adjustments to extend the extraordinary Diet session, whose term ends on 2026-12-12. Kyodo notes that Friday 2026-12-11 is the last weekday of the session and that the bill cutting House of Representatives seats has not even begun deliberation in the House of Councillors, making its enactment by 2026-12-12 extremely difficult. Jiji Press (2026-12-10 17:54 JST) reports that deliberation on the consumption tax cut bill was delayed by the political fundraising party issue involving Education Minister Yoshihiro Seki, that Upper House deliberation on the seat-reduction bill is not in sight, and that, with the government and ruling parties aiming to pass both bills, an extension of the session by about one week has become highly likely. Because 2026-12-12 is a Saturday, the extension vote would fall on the last weekday, Friday 2026-12-11 JST, inside the market window ending 2026-12-11 23:59 JST.",
   "links": [
-    "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
-    "https://www.japantimes.co.jp"
+    "https://www.jiji.com/jc/article?k=2026121000623&g=pol",
+    "https://373news.com/news/national/detail/2026121001002670"
   ],
   "files": [],
-  "idempotencyKey": "delphiprobe-20261210-jp-diet-01",
-  "createdAtUtc": "2026-12-10T08:12:35.000Z"
+  "idempotencyKey": "delphiprobe-20261210-jp-diet-02",
+  "createdAtUtc": "2026-12-10T10:05:00.000Z"
 }

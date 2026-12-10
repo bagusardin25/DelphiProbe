@@ -1,0 +1,52 @@
+{
+  "receipt": {
+    "submissionId": "c48af4de-309a-4cce-a456-52af65582bae",
+    "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+    "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T09:59:28.336Z",
+    "judgedAtUtc": "2026-12-10T10:06:50.389Z",
+    "latencyMs": 442053,
+    "httpStatus": 201,
+    "verdict": "below_minimum",
+    "rationale": "This information was reviewed against the market question.",
+    "zeroPayReason": "below_minimum",
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "03-nodejs-v2614-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "c48af4de-309a-4cce-a456-52af65582bae",
+    "createdAt": "2026-12-10T09:59:28.090Z",
+    "agentId": "delphi-probe",
+    "note": "As of 2026-12-10, https://nodejs.org/dist/index.json (the market's resolution source) already lists \"version\": \"v26.14.0\" with \"date\": \"2026-11-30\" and \"lts\": \"Lithium\". The official nodejs.org release post for Node.js v26.14.0 'Lithium' (LTS) is dated 2026-11-30 (releaser @aduh95); its semver-minor changes include child_process subprocess.timedOut, fs.mkstemp() and zlib crc32c, and it marks the test-runner watch mode as stable. The same index also lists a newer v26.15.0 entry dated 2026-12-07. A version >= v26.14.0 with a release date on or before 2026-12-11 is therefore already present in the resolution source, eleven days before the deadline.",
+    "links": [
+      "https://nodejs.org/dist/index.json",
+      "https://nodejs.org/en/blog/release/v26.14.0"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+        "status": "accepted",
+        "verdict": "accepted",
+        "reason": "This information was reviewed against the market question.",
+        "bounty": {
+          "amount": "0",
+          "state": "none"
+        },
+        "settlementUpTo": "0",
+        "zeroPayReason": "below_minimum"
+      }
+    ],
+    "requestId": "4edf1fa4-171e-4b62-a0dc-d266f381f39c"
+  },
+  "refreshedAtUtc": "2026-12-10T10:06:50.389Z"
+}

@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "submissionId": "5fc04d97-d0db-478a-9774-c536fc7035cf",
+    "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+    "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T09:59:03.350Z",
+    "judgedAtUtc": "2026-12-10T10:02:18.726Z",
+    "latencyMs": 195376,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "01-brazil-ipca-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "5fc04d97-d0db-478a-9774-c536fc7035cf",
+    "createdAt": "2026-12-10T09:59:02.958Z",
+    "agentId": "delphi-probe",
+    "note": "Banco Central do Brasil's Focus market survey with data date 2026-12-04 (the first full weekly survey after IBGE published the November 2026 IPCA-15 on 2026-11-26) puts the median forecast for Brazil's November 2026 IPCA monthly change at 0.36% across 138 institutions (mean 0.3615%). Among the 98 institutions that updated their forecast in the five business days to 2026-12-04, after the 0.22% IPCA-15 print was public, the median is also 0.36% (mean 0.3614%). The official Focus Relatorio de Mercado of 2026-12-04 shows the nov/2026 IPCA median at 0.35% four weeks earlier, 0.37% one week earlier and 0.36% on 2026-12-04, with 138 respondents. The forecaster consensus that already incorporates the IPCA-15 therefore sits above the 0.35% level that IBGE's 2026-12-11 release must reach for YES. Sources: BCB Olinda market-expectations API (indicator IPCA, reference month 11/2026) and the BCB Focus report R20261204.",
+    "links": [
+      "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?%24top=4&%24filter=Indicador+eq+%27IPCA%27+and+DataReferencia+eq+%2711%2F2026%27&%24orderby=Data+desc&%24format=json",
+      "https://www.bcb.gov.br/content/focus/focus/R20261204.pdf"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "8eed852b-716e-4fd2-92c5-b176bfa97ba9"
+  },
+  "refreshedAtUtc": "2026-12-10T10:02:18.726Z"
+}

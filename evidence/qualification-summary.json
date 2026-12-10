@@ -1,0 +1,15 @@
+{
+  "generatedAtUtc": "2026-12-10T10:14:45.779Z",
+  "qualification": {
+    "judgedSubmissions": 11,
+    "minSubmissions": 10,
+    "distinctMarkets": 8,
+    "minMarkets": 3,
+    "qualified": true,
+    "acceptedCount": 4,
+    "acceptanceRatePct": 36.4,
+    "totalJudgmentUsdc": 0,
+    "totalMaxSettlementUsdc": 0,
+    "opposingSideCancellations": 0
+  }
+}

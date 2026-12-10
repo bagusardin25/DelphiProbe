@@ -3,11 +3,11 @@
   "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
   "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
   "direction": "YES",
-  "checkedAtUtc": "2026-12-10T08:15:10.627Z",
+  "checkedAtUtc": "2026-12-10T09:58:47.580Z",
   "passed": true,
   "itemCount": 3,
   "maxItems": 3,
-  "noteChars": 559,
+  "noteChars": 1126,
   "maxNoteChars": 8000,
   "gates": [
     {
@@ -20,13 +20,31 @@
       "key": "note_length",
       "label": "Note Length (<= 8,000 chars)",
       "status": "pass",
-      "detail": "559/8,000 chars; dated primary facts detected."
+      "detail": "1126/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
     },
     {
       "key": "basic_fetch",
       "label": "Non-Browser Basic Fetch",
-      "status": "warn",
-      "detail": "2/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (559 chars)."
+      "status": "pass",
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "No other local bundle targets this market."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "121 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
     },
     {
       "key": "directional_lock",
@@ -43,23 +61,23 @@
   ],
   "basicFetchChecks": [
     {
-      "url": "https://main.knesset.gov.il",
-      "httpStatus": 492,
-      "reachable": false,
+      "url": "https://www.jfeed.com/news-israel/eisenkot-government-knesset-confidence-vote",
+      "httpStatus": 200,
+      "reachable": true,
       "jsWallSuspected": false,
       "contentType": "text/html",
-      "latencyMs": 424,
-      "note": "HTTP 492 — excerpt key dated facts in note or attach PDF/screenshot."
+      "latencyMs": 741,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
     },
     {
-      "url": "https://www.timesofisrael.com",
-      "httpStatus": 403,
-      "reachable": false,
-      "jsWallSuspected": true,
-      "contentType": "text/html; charset=UTF-8",
-      "latencyMs": 951,
-      "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+      "url": "https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=utf-8",
+      "latencyMs": 1013,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
     }
   ],
-  "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-il-knesset-01."
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-il-knesset-02."
 }

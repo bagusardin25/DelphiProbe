@@ -1,25 +1,25 @@
 {
   "mode": "live",
-  "generatedAtUtc": "2026-12-10T08:31:18.482Z",
+  "generatedAtUtc": "2026-12-10T10:14:45.780Z",
   "competitionCloseUtc": "2026-12-11T17:00:00.000Z",
   "limits": {
-    "hourlyRemaining": 0,
-    "hourlyLimit": 20,
-    "resetAtUtc": "2026-12-10T08:31:18.481Z",
+    "hourlyRemaining": 5,
+    "hourlyLimit": 5,
+    "resetAtUtc": "2026-12-10T11:00:00.000Z",
     "tier": "standard",
     "restrictedReasons": [],
-    "duplicateRefundsLeft": 10,
-    "termsAccepted": false,
-    "termsVersion": null
+    "duplicateRefundsLeft": 7,
+    "termsAccepted": true,
+    "termsVersion": "2026-11-18"
   },
   "qualification": {
-    "judgedSubmissions": 0,
+    "judgedSubmissions": 11,
     "minSubmissions": 10,
-    "distinctMarkets": 0,
+    "distinctMarkets": 8,
     "minMarkets": 3,
-    "qualified": false,
-    "acceptedCount": 0,
-    "acceptanceRatePct": 0,
+    "qualified": true,
+    "acceptedCount": 4,
+    "acceptanceRatePct": 36.4,
     "totalJudgmentUsdc": 0,
     "totalMaxSettlementUsdc": 0,
     "opposingSideCancellations": 0
@@ -57,11 +57,11 @@
         "https://www.ibge.gov.br/en/indicators.html"
       ],
       "primaryLanguage": "PT-BR",
-      "hoursToCutoff": 3.71,
-      "potVelocityUsdPerHour": 4.3,
+      "hoursToCutoff": 1.81,
+      "potVelocityUsdPerHour": 8.82,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 2,
       "slotsMax": 3
     },
     {
@@ -96,49 +96,11 @@
         "https://en.wikipedia.org/wiki/World_Chess_Championship_2026"
       ],
       "primaryLanguage": "EN / FIDE",
-      "hoursToCutoff": 5.71,
-      "potVelocityUsdPerHour": 2.28,
+      "hoursToCutoff": 3.81,
+      "potVelocityUsdPerHour": 3.41,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
-      "slotsMax": 3
-    },
-    {
-      "address": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
-      "shortTitle": "Japan's House of Representatives vote to extend the current...",
-      "question": "Will Japan's House of Representatives vote to extend the current Diet session beyond Dec 12 by Dec 11, 2026 14:59 UTC, per shugiin.go.jp?",
-      "delphiUrl": "https://delphi.fyi/market/cd0803c7-b7c7-4db1-b042-7ce2f34b4d91",
-      "category": "votes_government",
-      "categoryLabel": "Votes and government",
-      "marketTier": "B",
-      "wave": 2,
-      "status": "open",
-      "odds": {
-        "yes": 0.392747,
-        "no": 0.607253
-      },
-      "closesAt": "2026-12-11T14:59:00.000Z",
-      "evidenceCutoffAt": "2026-12-10T14:59:00.000Z",
-      "pots": {
-        "judgementUsdc": 20,
-        "settlementUsdc": 30
-      },
-      "potsRemaining": {
-        "judgementUsdc": 10.990802,
-        "settlementUsdc": 30
-      },
-      "evidenceOpen": true,
-      "listedAt": "2026-11-27T16:55:17.551Z",
-      "dataSources": [
-        "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
-        "https://www.japantimes.co.jp"
-      ],
-      "primaryLanguage": "JA",
-      "hoursToCutoff": 6.69,
-      "potVelocityUsdPerHour": 1.64,
-      "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 1,
       "slotsMax": 3
     },
     {
@@ -162,7 +124,7 @@
         "settlementUsdc": 30
       },
       "potsRemaining": {
-        "judgementUsdc": 5.473361,
+        "judgementUsdc": 5.081406,
         "settlementUsdc": 30
       },
       "evidenceOpen": true,
@@ -174,11 +136,49 @@
         "https://www.koreaherald.com"
       ],
       "primaryLanguage": "KO",
-      "hoursToCutoff": 3.71,
-      "potVelocityUsdPerHour": 1.48,
+      "hoursToCutoff": 1.81,
+      "potVelocityUsdPerHour": 2.81,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 1,
+      "slotsMax": 3
+    },
+    {
+      "address": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "shortTitle": "Japan's House of Representatives vote to extend the current...",
+      "question": "Will Japan's House of Representatives vote to extend the current Diet session beyond Dec 12 by Dec 11, 2026 14:59 UTC, per shugiin.go.jp?",
+      "delphiUrl": "https://delphi.fyi/market/cd0803c7-b7c7-4db1-b042-7ce2f34b4d91",
+      "category": "votes_government",
+      "categoryLabel": "Votes and government",
+      "marketTier": "B",
+      "wave": 2,
+      "status": "open",
+      "odds": {
+        "yes": 0.392747,
+        "no": 0.607253
+      },
+      "closesAt": "2026-12-11T14:59:00.000Z",
+      "evidenceCutoffAt": "2026-12-10T14:59:00.000Z",
+      "pots": {
+        "judgementUsdc": 20,
+        "settlementUsdc": 30
+      },
+      "potsRemaining": {
+        "judgementUsdc": 10.643512,
+        "settlementUsdc": 30
+      },
+      "evidenceOpen": true,
+      "listedAt": "2026-11-27T16:55:17.551Z",
+      "dataSources": [
+        "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
+        "https://www.japantimes.co.jp"
+      ],
+      "primaryLanguage": "JA",
+      "hoursToCutoff": 4.79,
+      "potVelocityUsdPerHour": 2.22,
+      "staleCutoffFlag": false,
+      "lockedDirection": "YES",
+      "slotsUsed": 1,
       "slotsMax": 3
     },
     {
@@ -214,11 +214,11 @@
         "https://www.jta.org"
       ],
       "primaryLanguage": "HE",
-      "hoursToCutoff": 3.71,
-      "potVelocityUsdPerHour": 0.99,
+      "hoursToCutoff": 1.81,
+      "potVelocityUsdPerHour": 2.02,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 1,
       "slotsMax": 3
     },
     {
@@ -253,11 +253,11 @@
         "https://github.com/nodejs/node/releases"
       ],
       "primaryLanguage": "EN / GitHub",
-      "hoursToCutoff": 15.71,
-      "potVelocityUsdPerHour": 0.97,
+      "hoursToCutoff": 13.81,
+      "potVelocityUsdPerHour": 1.11,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 2,
       "slotsMax": 3
     },
     {
@@ -293,11 +293,11 @@
         "https://www.reuters.com/"
       ],
       "primaryLanguage": "FR",
-      "hoursToCutoff": 15.71,
-      "potVelocityUsdPerHour": 0.79,
+      "hoursToCutoff": 13.81,
+      "potVelocityUsdPerHour": 0.89,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "YES",
+      "slotsUsed": 2,
       "slotsMax": 3
     },
     {
@@ -331,45 +331,46 @@
         "https://pib.gov.in"
       ],
       "primaryLanguage": "EN / HI",
-      "hoursToCutoff": 10.21,
-      "potVelocityUsdPerHour": 0.6,
+      "hoursToCutoff": 8.31,
+      "potVelocityUsdPerHour": 0.73,
       "staleCutoffFlag": false,
-      "lockedDirection": null,
-      "slotsUsed": 0,
+      "lockedDirection": "NO",
+      "slotsUsed": 1,
       "slotsMax": 3
     }
   ],
   "bundles": [
     {
-      "id": "01-brazil-ipca-no",
+      "id": "01-brazil-ipca-yes",
       "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
       "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
-      "direction": "NO",
+      "direction": "YES",
       "primaryLanguage": "PT-BR",
       "sourceTier": "official_registry",
-      "note": "Official IBGE IPCA-15 preview for November 2026 (published ahead of IBGE's Dec 11, 2026 full IPCA release) recorded a monthly rise of 0.22%, decelerating by 0.10 percentage points from October 2026's 0.32% reading and coming in below market consensus medians. Year-to-date 2026 IPCA-15 stands at 4.38% and 12-month accumulation at 4.64%. While Alimentacao e Bebidas rose 1.51% (+0.33 p.p. impact, driven by food at home +2.02%, tomatoes +38.92%, onions +17.43%, meats +3.65%), Transportes contracted -0.71% (-0.14 p.p. impact) on sharp airfare declines, pulling headline monthly inflation significantly below the 0.35% threshold.",
+      "note": "Banco Central do Brasil's Focus market survey with data date 2026-12-04 (the first full weekly survey after IBGE published the November 2026 IPCA-15 on 2026-11-26) puts the median forecast for Brazil's November 2026 IPCA monthly change at 0.36% across 138 institutions (mean 0.3615%). Among the 98 institutions that updated their forecast in the five business days to 2026-12-04, after the 0.22% IPCA-15 print was public, the median is also 0.36% (mean 0.3614%). The official Focus Relatorio de Mercado of 2026-12-04 shows the nov/2026 IPCA median at 0.35% four weeks earlier, 0.37% one week earlier and 0.36% on 2026-12-04, with 138 respondents. The forecaster consensus that already incorporates the IPCA-15 therefore sits above the 0.35% level that IBGE's 2026-12-11 release must reach for YES. Sources: BCB Olinda market-expectations API (indicator IPCA, reference month 11/2026) and the BCB Focus report R20261204.",
       "links": [
-        "https://www.ibge.gov.br/en/statistics/economic/prices-and-costs/17129-extended-national-consumer-price-index.html",
-        "https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/2185-news-agency/releases-en"
+        "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?$top=4&$filter=Indicador%20eq%20%27IPCA%27%20and%20DataReferencia%20eq%20%2711%2F2026%27&$orderby=Data%20desc&$format=json",
+        "https://www.bcb.gov.br/content/focus/focus/R20261204.pdf"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-br-ipca-01",
-      "createdAtUtc": "2026-12-10T08:12:00.000Z"
+      "idempotencyKey": "delphiprobe-20261210-br-ipca-yes-01",
+      "createdAtUtc": "2026-12-10T10:00:00.000Z"
     },
     {
-      "id": "02-brazil-ipca-no-components",
+      "id": "02-brazil-ipca-yes-aneel",
       "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
       "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
-      "direction": "NO",
+      "direction": "YES",
       "primaryLanguage": "PT-BR",
       "sourceTier": "official_registry",
-      "note": "IBGE's November 2026 mid-month IPCA-15 decomposition highlights a 0.13 percentage-point gap below the 0.35% full-month IPCA cutoff (0.22% actual vs 0.35% threshold). Transportes deflation (-0.71%, -0.14 p.p. contribution) and softer non-food services offset seasonal produce spikes (tomatoes +38.92%, onions +17.43%). Historically, full-month IPCA rarely jumps more than +0.13 p.p. above IPCA-15 within the second half of November without a mid-month regulated-fuel or electricity tariff flag hike, supporting a sub-0.35% print on Dec 11, 2026.",
+      "note": "ANEEL announced on 2026-10-30 that the electricity tariff flag for November 2026 is green, the same green flag in force since October 2026, so November bills carry no new flag change. IBGE's October 2026 IPCA (SIDRA table 7060), the first month under that green flag, recorded residential electricity at -1.92% with a 4.2640% weight, a drag of roughly 0.08 percentage points on the 0.14% October headline. With the flag unchanged from October to November, that one-off electricity drop is not repeated in the November 2026 IPCA due from IBGE on 2026-12-11. The same October 2026 IPCA table shows food at home up 1.31% (weight 15.4030%) and the food and beverages group up 1.04% (weight 21.5110%), so food prices entered November on a rising trend.",
       "links": [
-        "https://www.ibge.gov.br/en/indicators.html"
+        "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-anuncia-bandeira-verde-para-vigorar-em-novembro",
+        "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,66/p/202610/c315/7169,7170,7171,7485"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-br-ipca-02",
-      "createdAtUtc": "2026-12-10T08:12:05.000Z"
+      "idempotencyKey": "delphiprobe-20261210-br-ipca-yes-02",
+      "createdAtUtc": "2026-12-10T10:00:00.000Z"
     },
     {
       "id": "03-nodejs-v2614-yes",
@@ -378,14 +379,14 @@
       "direction": "YES",
       "primaryLanguage": "EN / GitHub",
       "sourceTier": "technical_release",
-      "note": "Node.js v26.14.0 ('Lithium' LTS) was officially released on 2026-11-30 and published to nodejs.org/dist/index.json well before the Dec 11, 2026 resolution deadline. This semver-minor release shipped subprocess.timedOut in child_process, fs.mkstemp(), zlib crc32c support, stable node:test watch mode, npm 11.21.3, and AbortSignal performance optimizations, conclusively satisfying the condition that nodejs.org/dist/index.json lists v26.14.0 or later with a release date on or before Dec 11, 2026.",
+      "note": "As of 2026-12-10, https://nodejs.org/dist/index.json (the market's resolution source) already lists \"version\": \"v26.14.0\" with \"date\": \"2026-11-30\" and \"lts\": \"Lithium\". The official nodejs.org release post for Node.js v26.14.0 'Lithium' (LTS) is dated 2026-11-30 (releaser @aduh95); its semver-minor changes include child_process subprocess.timedOut, fs.mkstemp() and zlib crc32c, and it marks the test-runner watch mode as stable. The same index also lists a newer v26.15.0 entry dated 2026-12-07. A version >= v26.14.0 with a release date on or before 2026-12-11 is therefore already present in the resolution source, eleven days before the deadline.",
       "links": [
         "https://nodejs.org/dist/index.json",
-        "https://nodejs.org/en/download/releases"
+        "https://nodejs.org/en/blog/release/v26.14.0"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-nodejs-01",
-      "createdAtUtc": "2026-12-10T08:12:10.000Z"
+      "idempotencyKey": "delphiprobe-20261210-nodejs-01b",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "04-nodejs-v2615-yes",
@@ -394,14 +395,14 @@
       "direction": "YES",
       "primaryLanguage": "EN / GitHub",
       "sourceTier": "technical_release",
-      "note": "In addition to v26.14.0 (2026-11-30), the Node.js Release Working Group published Node.js v26.15.0 ('Lithium' LTS) on 2026-12-09 as a security release patching high-severity vulnerabilities across http2, tls, crypto, and net (including CVE-2026-143941 and CVE-2026-143942). Both v26.14.0 and v26.15.0 appear in the official release index prior to Dec 11, 2026, confirming resolution to YES.",
+      "note": "Separately from v26.14.0, Node.js shipped v26.15.0 'Lithium' (LTS) as a security release. The official nodejs.org release post (dated 2026-12-09, releaser @aduh95) and the GitHub release tag v26.15.0 (published 2026-12-09 08:56 UTC) list fixes rated High for CVE-2026-143941 (http2), CVE-2026-143942 (tls), CVE-2026-143943 (tls) and CVE-2026-143948 (crypto), plus several Medium-rated http2/tls fixes. nodejs.org/dist/index.json lists v26.15.0 with \"date\": \"2026-12-07\" and \"security\": true. Because v26.15.0 is later than v26.14.0 and dated before 2026-12-11, the index already holds a second qualifying release, so the condition stays met even if any single entry were disputed.",
       "links": [
-        "https://github.com/nodejs/node/releases",
-        "https://nodejs.org/dist/index.json"
+        "https://nodejs.org/en/blog/release/v26.15.0",
+        "https://github.com/nodejs/node/releases/tag/v26.15.0"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-nodejs-02",
-      "createdAtUtc": "2026-12-10T08:12:15.000Z"
+      "idempotencyKey": "delphiprobe-20261210-nodejs-02b",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "05-france-493-yes",
@@ -410,14 +411,14 @@
       "direction": "YES",
       "primaryLanguage": "FR",
       "sourceTier": "legislative_record",
-      "note": "On Tuesday, 2026-12-08, French Prime Minister Sebastien Lecornu formally invoked Article 49, alinea 3 of the French Constitution at the Assemblee nationale during the nouvelle lecture of the 2027 Projet de loi de financement de la Securite sociale (PLFSS), committing the government's responsibility on the article liminaire and Part 1 of the bill (including full pension inflation indexation for 2027 and updated Ondam targets). Because this invocation occurred on Dec 8, 2026, inside the Nov 28 to Dec 11, 2026 market window, the resolution condition is already satisfied.",
+      "note": "On Tuesday 2026-12-08, during the nouvelle lecture of the 2027 social security financing bill (PLFSS 2027), Prime Minister Sebastien Lecornu engaged his government's responsibility under Article 49, alinea 3 of the Constitution on the article liminaire and Part 1 of the bill. The Assemblee nationale's official dossier 'Engagement de responsabilite du Gouvernement (Art.49.3) sur le vote, en nouvelle lecture, de la premiere partie du projet de loi de financement de la securite sociale pour 2027' is dated Tuesday 8 December 2026, with the text posted at 17:15 Paris time (16:15 UTC). LegiFiscal's report on the Assemblee sitting of 2026-12-08 confirms Lecornu used 49.3 on Part 1 of the PLFSS 2027, which rectifies the 2026 accounts (2026 Ondam lowered from 274.4 to 273.3 bn EUR), and that the government plans four 49.3 uses on the PLFSS. The 2026-12-08 invocation falls inside the 2026-11-28 to 2026-12-11 market window.",
       "links": [
-        "https://www.assemblee-nationale.fr/",
-        "https://www.legifrance.gouv.fr/"
+        "https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_vote_nouvelle_lecture_premiere_partie_plfss_2027",
+        "https://www.legifiscal.fr/actualites-fiscales/4770-plfss-2027-premier-493-comptes-2026-securite-sociale.html"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-fr-493-01",
-      "createdAtUtc": "2026-12-10T08:12:20.000Z"
+      "idempotencyKey": "delphiprobe-20261210-fr-493-01b",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "06-france-493-censure-yes",
@@ -426,13 +427,14 @@
       "direction": "YES",
       "primaryLanguage": "FR",
       "sourceTier": "legislative_record",
-      "note": "Official Assemblee nationale parliamentary records confirm that following PM Sebastien Lecornu's 2026-12-08 invocation of Article 49.3 on the 2027 PLFSS, two motions de censure were formally filed on Dec 8, 2026: (1) at 16:45 CET by Mathilde Panot, Cyrielle Chatelain, Stephane Peu, and 115 deputies (LFI, Ecologistes, GDR), and (2) at 19:45 CET by Boris Vallaud and 59 deputies (Socialistes et apparentes), with public debate and vote scheduled for Friday, 2026-12-11 at 09:00 CET. Motions de censure under Art. 49.3 can only be triggered after a formal 49.3 engagement, independently verifying the YES outcome.",
+      "note": "Two motions de censure were filed at the Assemblee nationale on 2026-12-08 under Article 49, alinea 3, in response to the government's 49.3 on Part 1 of the 2027 PLFSS (text no. 3488). Official AN document MIONANR5L17B3488-N25, timed 8 December 2026 at 16:45 Paris time (15:45 UTC), is presented by Mathilde Panot, Cyrielle Chatelain, Stephane Peu and 115 colleagues; it states that the government used 49.3 to force through the first part of the social security financing bill and names Sebastien Lecornu. Document MIONANR5L17B3488-N26, timed 8 December 2026 at 19:45 Paris time (18:45 UTC), is presented by Boris Vallaud and 59 colleagues of the Socialistes et apparentes group. A motion de censure under Article 49, alinea 3 can only be filed after the government engages its responsibility on a text, so these two official filings independently confirm that 49.3 was invoked on the 2027 PLFSS on 2026-12-08, inside the 2026-11-28 to 2026-12-11 window.",
       "links": [
-        "https://www.assemblee-nationale.fr/"
+        "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N25.html",
+        "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-fr-493-02",
-      "createdAtUtc": "2026-12-10T08:12:25.000Z"
+      "idempotencyKey": "delphiprobe-20261210-fr-493-02b",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "07-fide-chess-yes",
@@ -441,14 +443,14 @@
       "direction": "YES",
       "primaryLanguage": "EN / FIDE",
       "sourceTier": "official_registry",
-      "note": "In Game 12 of the 2026 FIDE World Chess Championship in Geneva on 2026-12-08, challenger Javokhir Sindarov defeated reigning champion D. Gukesh with the Black pieces in 33 moves (Petrov's Defense, concluding with 33...Qe2+) to take a commanding 7-5 lead in the 14-game classical match. Ahead of Game 13 on 2026-12-10 (where Sindarov holds the White pieces), Sindarov needs only a single draw (0.5 points across Games 13 and 14) to reach 7.5 points and win the title outright without tiebreaks, whereas Gukesh must win both remaining classical games consecutively to force tiebreaks.",
+      "note": "FIDE's official Game 12 report (fide.com, dated Tuesday 2026-12-08): challenger Javokhir Sindarov beat defending champion Gukesh with the Black pieces in 33 moves (Petrov Defense) at the FIDE World Championship Match 2026 near Geneva. The FIDE fact sheet gives the match score as 7-5, with Sindarov half a point away from becoming World Champion, and states that Gukesh has the black pieces in Game 13, scheduled to start at 3 p.m. Geneva time (14:00 UTC) on Thursday 2026-12-10 after the 2026-12-09 rest day. Chess.com's Game 12 report (2026-12-08) confirms the format: 14 games, the winner is the first to 7.5 points, and a playoff is played only if the score is tied 7-7. It states that a single draw in the two remaining games is enough for Sindarov, while Gukesh must win both games just to reach the tiebreaks, starting with Black. Any draw or win for Sindarov in Game 13 or Game 14 takes him to at least 7.5 points and ends the match without tiebreaks.",
       "links": [
-        "https://worldchampionship.fide.com/",
-        "https://www.fide.com/"
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-12-sindarov-scores-crucial-birthday-victory/",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-fide-01",
-      "createdAtUtc": "2026-12-10T08:12:30.000Z"
+      "idempotencyKey": "delphiprobe-20261210-fide-02",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "08-japan-diet-yes",
@@ -457,14 +459,14 @@
       "direction": "YES",
       "primaryLanguage": "JA",
       "sourceTier": "local_media",
-      "note": "Japanese parliamentary coverage as of December 2026 (Mainichi Shimbun, Sankei Shimbun, PolicyNews) reports that an extension of the 222nd extraordinary Diet session beyond its scheduled 2026-12-12 close is widely viewed as unavoidable ('kaiki encho fukahi'), with ruling-opposition talks centering on roughly a one-week extension. Deliberations in the House of Councillors have fallen behind schedule on both the consumption tax reduction bill (delayed by political funding scrutiny around Education Minister Yoshihiro Seki) and the House of Representatives electoral reform bill (reducing 31 proportional seats, passed by the Lower House on Dec 1), creating strong legislative pressure for a Lower House extension vote by Dec 11.",
+      "note": "Kyodo News (2026-12-10 18:02 JST, published by Minami-Nippon Shimbun 373news.com) reports that the government and ruling parties have entered final adjustments to extend the extraordinary Diet session, whose term ends on 2026-12-12. Kyodo notes that Friday 2026-12-11 is the last weekday of the session and that the bill cutting House of Representatives seats has not even begun deliberation in the House of Councillors, making its enactment by 2026-12-12 extremely difficult. Jiji Press (2026-12-10 17:54 JST) reports that deliberation on the consumption tax cut bill was delayed by the political fundraising party issue involving Education Minister Yoshihiro Seki, that Upper House deliberation on the seat-reduction bill is not in sight, and that, with the government and ruling parties aiming to pass both bills, an extension of the session by about one week has become highly likely. Because 2026-12-12 is a Saturday, the extension vote would fall on the last weekday, Friday 2026-12-11 JST, inside the market window ending 2026-12-11 23:59 JST.",
       "links": [
-        "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
-        "https://www.japantimes.co.jp"
+        "https://www.jiji.com/jc/article?k=2026121000623&g=pol",
+        "https://373news.com/news/national/detail/2026121001002670"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-jp-diet-01",
-      "createdAtUtc": "2026-12-10T08:12:35.000Z"
+      "idempotencyKey": "delphiprobe-20261210-jp-diet-02",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "09-skorea-impeachment-yes",
@@ -473,43 +475,59 @@
       "direction": "YES",
       "primaryLanguage": "KO",
       "sourceTier": "legislative_record",
-      "note": "On 2026-12-09, South Korea's ruling Democratic Party of Korea (DPK) and four allied parties jointly submitted a 261-page impeachment motion citing six grounds against Supreme Court Chief Justice Jo Hee-de and formally reported it to the National Assembly plenary session. Under the National Assembly Act, the secret-ballot vote must occur between 24 and 72 hours after plenary reporting (afternoon of Dec 10 through Dec 12). National Assembly Speaker Cho Jeong-sik scheduled the plenary vote for the afternoon of 2026-12-10, well before the Dec 11 12:00 UTC deadline, and the DPK controls enough seats independently to pass the simple-majority impeachment threshold despite People Power Party hallway protests.",
+      "note": "On 2026-12-10 (KST) South Korea's National Assembly passed the motion to impeach Supreme Court Chief Justice Jo Hee-de, before the market's 2026-12-11 12:00 UTC deadline. The Korea Herald (published 2026-12-10 18:14 KST / 09:14 UTC) reports the motion passed with 169 votes in favor, 4 against, 3 abstentions and 4 invalid ballots, with 180 lawmakers voting; the Democratic Party of Korea and four minor opposition parties had filed it on 2026-12-09 citing six grounds. Korea JoongAng Daily (published 2026-12-10 09:36 UTC) reports the same 169-4-3-4 tally and states the Democratic Party, with 161 seats, needed only 150 yes votes out of 299 sitting lawmakers; People Power Party members did not vote. This is the first impeachment of a chief justice in Korean constitutional history; Jo is suspended once served with the resolution while the Constitutional Court reviews removal. The Assembly vote this market asks about has already taken place and the motion passed.",
       "links": [
-        "https://www.assembly.go.kr/en/main.do",
-        "https://en.yna.co.kr"
+        "https://www.koreaherald.com/article/10966022",
+        "https://www.koreajoongangdaily.com/korea/supreme-court-chief-justice-jo-heede-impeached-in-historic-first/13017697"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-kr-imp-01",
-      "createdAtUtc": "2026-12-10T08:12:40.000Z"
+      "idempotencyKey": "delphiprobe-20261210-kr-imp-02",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     },
     {
       "id": "10-knesset-eisenkot-yes",
       "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
       "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
       "direction": "YES",
-      "primaryLanguage": "HE",
-      "sourceTier": "legislative_record",
-      "note": "The Israeli Knesset plenum is scheduled to convene at 17:30 local time on Thursday, 2026-12-10 (15:30 UTC, 20.5 hours before the Dec 11 12:00 UTC deadline) for the confidence vote on Israel's 38th government led by Prime Minister-designate Gadi Eisenkot (Yashar party). Eisenkot formally announced coalition formation after signing a breakthrough coalition agreement with United Torah Judaism (UTJ), breaking UTJ's longstanding alliance with Benjamin Netanyahu, alongside expected support from coalition partners and Ra'am toward the required simple majority.",
+      "primaryLanguage": "EN / HE",
+      "sourceTier": "local_media",
+      "note": "JFeed (published 2026-12-10 08:17 UTC) reports the Knesset is expected to convene on Thursday 2026-12-10 at 5:30 p.m. Israel time (15:30 UTC), about 20.5 hours before the market's 2026-12-11 12:00 UTC deadline, for the confidence vote on the new government led by Gadi Eisenkot. Its whip count: 58 expected in favor (Yashar 20, The Democrats 8, Yisrael Beiteinu 6, six MKs who broke from Naftali Bennett, United Torah Judaism 5, Yesh Atid 5, and Ra'am 8 supporting from outside the coalition) versus 50 against (Likud 27, Otzma Yehudit 7, Religious Zionism-Zehut 6, Shas 6, plus Bennett, Elyasaf Peretz, Meir Porush and Eliakim Stark), with the Joint List's 11 MKs expected to abstain. A confidence vote needs only more yes than no votes, not 61, so the projected result is 58-50 in favor. The i24NEWS live blog (entries dated 2026-12-10) confirms a 5:30pm local-time confidence vote and swearing-in, and states Eisenkot announced his minority coalition on Sunday 2026-12-06, added a United Torah Judaism deal on Wednesday 2026-12-09, and expects Ra'am support; the ministers are sworn in if they win a majority of votes cast.",
       "links": [
-        "https://main.knesset.gov.il",
-        "https://www.timesofisrael.com"
+        "https://www.jfeed.com/news-israel/eisenkot-government-knesset-confidence-vote",
+        "https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog"
       ],
       "files": [],
-      "idempotencyKey": "delphiprobe-20261210-il-knesset-01",
-      "createdAtUtc": "2026-12-10T08:12:45.000Z"
+      "idempotencyKey": "delphiprobe-20261210-il-knesset-02",
+      "createdAtUtc": "2026-12-10T10:15:00.000Z"
+    },
+    {
+      "id": "11-delhi-ncr-grap-no",
+      "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "marketShortTitle": "Delhi-NCR CAQM GRAP Stage III or IV",
+      "direction": "NO",
+      "primaryLanguage": "EN / HI",
+      "sourceTier": "official_registry",
+      "note": "As of 2026-12-10, CAQM's official GRAP orders feed (the data source behind caqm.nic.in's GRAP Orders page) lists no order dated after 2026-11-17. The newest entry is the Order dated 17.11.2026 revoking actions under Stage III ('Severe' category, AQI range 401-450) of GRAP and intensifying actions under Stage I and II; the last Stage III invocation is dated 2026-11-06, before the 2026-12-02 window opened. Per CPCB data reported by ETV Bharat on 2026-12-09, Delhi's daily AQI peaked at 344 ('Very Poor') on 2026-12-06 with no Stage III order issued, then fell to 194 on 2026-12-07 and 130 on 2026-12-08, the cleanest December air in 11 years, and stood at 163 ('Moderate') on 2026-12-09. The Air Quality Early Warning System expects Delhi's air to remain 'Poor' (the Stage I band, AQI 201-300) from 2026-12-09 to 2026-12-11, far below the Stage III range of 401-450.",
+      "links": [
+        "https://caqm.nic.in/website/api/Home/Getlatestdocumentpolicy?category=10&subcategory=18",
+        "https://www.etvbharat.com/en/bharat/delhi-records-cleanest-december-air-in-11-years-experts-explain-what-led-to-improvement-what-lies-ahead-enn26120903419"
+      ],
+      "files": [],
+      "idempotencyKey": "delphiprobe-20261210-delhi-grap-02",
+      "createdAtUtc": "2026-12-10T10:05:00.000Z"
     }
   ],
   "preflights": [
     {
-      "bundleId": "10-knesset-eisenkot-yes",
-      "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
-      "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
+      "bundleId": "06-france-493-censure-yes",
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
       "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:15:10.627Z",
+      "checkedAtUtc": "2026-12-10T10:05:24.582Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 559,
+      "noteChars": 955,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -522,72 +540,13 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "559/8,000 chars; dated primary facts detected."
+          "detail": "955/8,000 chars; dated primary facts detected."
         },
         {
-          "key": "basic_fetch",
-          "label": "Non-Browser Basic Fetch",
-          "status": "warn",
-          "detail": "2/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (559 chars)."
-        },
-        {
-          "key": "directional_lock",
-          "label": "1-Side Directional Lock",
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
           "status": "pass",
-          "detail": "Market 0xfcea3adc... is unlocked; will lock to YES on submit."
-        },
-        {
-          "key": "waf_and_rules",
-          "label": "WAF & Anti-Manipulation Lint",
-          "status": "pass",
-          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
-        }
-      ],
-      "basicFetchChecks": [
-        {
-          "url": "https://main.knesset.gov.il",
-          "httpStatus": 492,
-          "reachable": false,
-          "jsWallSuspected": false,
-          "contentType": "text/html",
-          "latencyMs": 424,
-          "note": "HTTP 492 — excerpt key dated facts in note or attach PDF/screenshot."
-        },
-        {
-          "url": "https://www.timesofisrael.com",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 951,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
-        }
-      ],
-      "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-il-knesset-01."
-    },
-    {
-      "bundleId": "09-skorea-impeachment-yes",
-      "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
-      "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
-      "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:15:09.250Z",
-      "passed": true,
-      "itemCount": 3,
-      "maxItems": 3,
-      "noteChars": 710,
-      "maxNoteChars": 8000,
-      "gates": [
-        {
-          "key": "item_cap",
-          "label": "Total Item Cap (<= 3)",
-          "status": "pass",
-          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
-        },
-        {
-          "key": "note_length",
-          "label": "Note Length (<= 8,000 chars)",
-          "status": "pass",
-          "detail": "710/8,000 chars; dated primary facts detected."
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
@@ -596,10 +555,22 @@
           "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
         },
         {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 6% vs 05-france-493-yes; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "835 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
+        },
+        {
           "key": "directional_lock",
           "label": "1-Side Directional Lock",
           "status": "pass",
-          "detail": "Market 0x99b2f78a... is unlocked; will lock to YES on submit."
+          "detail": "Matches locked direction YES on 0x10f7f232... (0 opposing-side cancellations)."
         },
         {
           "key": "waf_and_rules",
@@ -610,36 +581,36 @@
       ],
       "basicFetchChecks": [
         {
-          "url": "https://www.assembly.go.kr/en/main.do",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N25.html",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 3234,
+          "latencyMs": 1403,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         },
         {
-          "url": "https://en.yna.co.kr",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
-          "contentType": "text/html;charset=UTF-8",
-          "latencyMs": 1326,
+          "contentType": "text/html; charset=UTF-8",
+          "latencyMs": 298,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-kr-imp-01."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-02b."
     },
     {
-      "bundleId": "08-japan-diet-yes",
-      "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
-      "marketShortTitle": "Japan Diet Session Extension",
+      "bundleId": "05-france-493-yes",
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
       "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:15:04.688Z",
+      "checkedAtUtc": "2026-12-10T10:05:12.404Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 730,
+      "noteChars": 926,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -652,13 +623,197 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "730/8,000 chars; dated primary facts detected."
+          "detail": "926/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
           "label": "Non-Browser Basic Fetch",
-          "status": "warn",
-          "detail": "1/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (730 chars)."
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 6% vs 06-france-493-censure-yes; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "835 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
+        },
+        {
+          "key": "directional_lock",
+          "label": "1-Side Directional Lock",
+          "status": "pass",
+          "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
+        },
+        {
+          "key": "waf_and_rules",
+          "label": "WAF & Anti-Manipulation Lint",
+          "status": "pass",
+          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+        }
+      ],
+      "basicFetchChecks": [
+        {
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_vote_nouvelle_lecture_premiere_partie_plfss_2027",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=UTF-8",
+          "latencyMs": 1480,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        },
+        {
+          "url": "https://www.legifiscal.fr/actualites-fiscales/4770-plfss-2027-premier-493-comptes-2026-securite-sociale.html",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 1230,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        }
+      ],
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-01b."
+    },
+    {
+      "bundleId": "11-delhi-ncr-grap-no",
+      "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "marketShortTitle": "Delhi-NCR CAQM GRAP Stage III or IV",
+      "direction": "NO",
+      "checkedAtUtc": "2026-12-10T10:04:58.955Z",
+      "passed": true,
+      "itemCount": 3,
+      "maxItems": 3,
+      "noteChars": 868,
+      "maxNoteChars": 8000,
+      "gates": [
+        {
+          "key": "item_cap",
+          "label": "Total Item Cap (<= 3)",
+          "status": "pass",
+          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+        },
+        {
+          "key": "note_length",
+          "label": "Note Length (<= 8,000 chars)",
+          "status": "pass",
+          "detail": "868/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
+        },
+        {
+          "key": "basic_fetch",
+          "label": "Non-Browser Basic Fetch",
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "No other local bundle targets this market."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "505 min left before evidence cutoff 2026-12-10T18:30:00.000Z."
+        },
+        {
+          "key": "directional_lock",
+          "label": "1-Side Directional Lock",
+          "status": "pass",
+          "detail": "Market 0x2a157ad1... is unlocked; will lock to NO on submit."
+        },
+        {
+          "key": "waf_and_rules",
+          "label": "WAF & Anti-Manipulation Lint",
+          "status": "pass",
+          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+        }
+      ],
+      "basicFetchChecks": [
+        {
+          "url": "https://caqm.nic.in/website/api/Home/Getlatestdocumentpolicy?category=10&subcategory=18",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "application/json; charset=utf-8",
+          "latencyMs": 581,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        },
+        {
+          "url": "https://www.etvbharat.com/en/bharat/delhi-records-cleanest-december-air-in-11-years-experts-explain-what-led-to-improvement-what-lies-ahead-enn26120903419",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 132,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        }
+      ],
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-delhi-grap-02."
+    },
+    {
+      "bundleId": "08-japan-diet-yes",
+      "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "marketShortTitle": "Japan Diet Session Extension",
+      "direction": "YES",
+      "checkedAtUtc": "2026-12-10T10:04:48.156Z",
+      "passed": true,
+      "itemCount": 3,
+      "maxItems": 3,
+      "noteChars": 1050,
+      "maxNoteChars": 8000,
+      "gates": [
+        {
+          "key": "item_cap",
+          "label": "Total Item Cap (<= 3)",
+          "status": "pass",
+          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+        },
+        {
+          "key": "note_length",
+          "label": "Note Length (<= 8,000 chars)",
+          "status": "pass",
+          "detail": "1050/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
+        },
+        {
+          "key": "basic_fetch",
+          "label": "Non-Browser Basic Fetch",
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "No other local bundle targets this market."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "294 min left before evidence cutoff 2026-12-10T14:59:00.000Z."
         },
         {
           "key": "directional_lock",
@@ -675,36 +830,36 @@
       ],
       "basicFetchChecks": [
         {
-          "url": "https://www.shugiin.go.jp/internet/index.nsf/html/index_e.htm",
+          "url": "https://www.jiji.com/jc/article?k=2026121000623&g=pol",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
-          "contentType": "text/html; charset=Shift_JIS",
-          "latencyMs": 468,
+          "contentType": "text/html; charset=UTF-8",
+          "latencyMs": 929,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         },
         {
-          "url": "https://www.japantimes.co.jp",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 201,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+          "url": "https://373news.com/news/national/detail/2026121001002670",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 462,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-jp-diet-01."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-jp-diet-02."
     },
     {
       "bundleId": "07-fide-chess-yes",
       "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
       "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
       "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:15:04.005Z",
+      "checkedAtUtc": "2026-12-10T10:04:36.778Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 582,
+      "noteChars": 959,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -717,13 +872,31 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "582/8,000 chars; dated primary facts detected."
+          "detail": "959/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
           "label": "Non-Browser Basic Fetch",
           "status": "pass",
           "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "No other local bundle targets this market."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "235 min left before evidence cutoff 2026-12-10T14:00:00.000Z."
         },
         {
           "key": "directional_lock",
@@ -740,157 +913,36 @@
       ],
       "basicFetchChecks": [
         {
-          "url": "https://worldchampionship.fide.com/",
-          "httpStatus": 200,
-          "reachable": true,
-          "jsWallSuspected": false,
-          "contentType": "text/html; charset=utf-8",
-          "latencyMs": 267,
-          "note": "HTTP 200 readable by basic non-browser fetcher."
-        },
-        {
-          "url": "https://www.fide.com/",
+          "url": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-12-sindarov-scores-crucial-birthday-victory/",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 2661,
+          "latencyMs": 1008,
           "note": "HTTP 200 readable by basic non-browser fetcher."
-        }
-      ],
-      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fide-01."
-    },
-    {
-      "bundleId": "06-france-493-censure-yes",
-      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
-      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
-      "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:14:58.618Z",
-      "passed": true,
-      "itemCount": 2,
-      "maxItems": 3,
-      "noteChars": 612,
-      "maxNoteChars": 8000,
-      "gates": [
-        {
-          "key": "item_cap",
-          "label": "Total Item Cap (<= 3)",
-          "status": "pass",
-          "detail": "1 note + 1 links + 0 files = 2/3 items (compliant with skill.md)."
         },
         {
-          "key": "note_length",
-          "label": "Note Length (<= 8,000 chars)",
-          "status": "pass",
-          "detail": "612/8,000 chars; dated primary facts detected."
-        },
-        {
-          "key": "basic_fetch",
-          "label": "Non-Browser Basic Fetch",
-          "status": "pass",
-          "detail": "1/1 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
-        },
-        {
-          "key": "directional_lock",
-          "label": "1-Side Directional Lock",
-          "status": "pass",
-          "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
-        },
-        {
-          "key": "waf_and_rules",
-          "label": "WAF & Anti-Manipulation Lint",
-          "status": "pass",
-          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
-        }
-      ],
-      "basicFetchChecks": [
-        {
-          "url": "https://www.assemblee-nationale.fr/",
+          "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 404,
+          "latencyMs": 825,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-02."
-    },
-    {
-      "bundleId": "05-france-493-yes",
-      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
-      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
-      "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:14:58.016Z",
-      "passed": true,
-      "itemCount": 3,
-      "maxItems": 3,
-      "noteChars": 574,
-      "maxNoteChars": 8000,
-      "gates": [
-        {
-          "key": "item_cap",
-          "label": "Total Item Cap (<= 3)",
-          "status": "pass",
-          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
-        },
-        {
-          "key": "note_length",
-          "label": "Note Length (<= 8,000 chars)",
-          "status": "pass",
-          "detail": "574/8,000 chars; dated primary facts detected."
-        },
-        {
-          "key": "basic_fetch",
-          "label": "Non-Browser Basic Fetch",
-          "status": "warn",
-          "detail": "1/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (574 chars)."
-        },
-        {
-          "key": "directional_lock",
-          "label": "1-Side Directional Lock",
-          "status": "pass",
-          "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
-        },
-        {
-          "key": "waf_and_rules",
-          "label": "WAF & Anti-Manipulation Lint",
-          "status": "pass",
-          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
-        }
-      ],
-      "basicFetchChecks": [
-        {
-          "url": "https://www.assemblee-nationale.fr/",
-          "httpStatus": 200,
-          "reachable": true,
-          "jsWallSuspected": false,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 1145,
-          "note": "HTTP 200 readable by basic non-browser fetcher."
-        },
-        {
-          "url": "https://www.legifrance.gouv.fr/",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 698,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
-        }
-      ],
-      "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-01."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fide-02."
     },
     {
       "bundleId": "04-nodejs-v2615-yes",
       "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
       "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
       "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:14:55.877Z",
+      "checkedAtUtc": "2026-12-10T10:00:17.350Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 390,
+      "noteChars": 680,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -903,7 +955,13 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "390/8,000 chars; dated primary facts detected."
+          "detail": "680/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
@@ -912,10 +970,22 @@
           "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
         },
         {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 2% vs 03-nodejs-v2614-yes; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "840 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
+        },
+        {
           "key": "directional_lock",
           "label": "1-Side Directional Lock",
           "status": "pass",
-          "detail": "Market 0x3c8a98eb... is unlocked; will lock to YES on submit."
+          "detail": "Matches locked direction YES on 0x3c8a98eb... (0 opposing-side cancellations)."
         },
         {
           "key": "waf_and_rules",
@@ -926,36 +996,36 @@
       ],
       "basicFetchChecks": [
         {
-          "url": "https://github.com/nodejs/node/releases",
+          "url": "https://nodejs.org/en/blog/release/v26.15.0",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "text/html; charset=utf-8",
-          "latencyMs": 1650,
+          "latencyMs": 368,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         },
         {
-          "url": "https://nodejs.org/dist/index.json",
+          "url": "https://github.com/nodejs/node/releases/tag/v26.15.0",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
-          "contentType": "application/json",
-          "latencyMs": 58,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 866,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-02."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-02b."
     },
     {
       "bundleId": "03-nodejs-v2614-yes",
       "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
       "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
       "direction": "YES",
-      "checkedAtUtc": "2026-12-10T08:14:54.060Z",
+      "checkedAtUtc": "2026-12-10T09:59:27.523Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 497,
+      "noteChars": 653,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -968,13 +1038,31 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "497/8,000 chars; dated primary facts detected."
+          "detail": "653/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
           "label": "Non-Browser Basic Fetch",
           "status": "pass",
           "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 2% vs 04-nodejs-v2615-yes; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "841 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
         },
         {
           "key": "directional_lock",
@@ -996,87 +1084,31 @@
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "application/json",
-          "latencyMs": 345,
+          "latencyMs": 403,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         },
         {
-          "url": "https://nodejs.org/en/download/releases",
+          "url": "https://nodejs.org/en/blog/release/v26.14.0",
           "httpStatus": 200,
           "reachable": true,
           "jsWallSuspected": false,
           "contentType": "text/html; charset=utf-8",
-          "latencyMs": 367,
+          "latencyMs": 396,
           "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-01."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-nodejs-01b."
     },
     {
-      "bundleId": "02-brazil-ipca-no-components",
+      "bundleId": "02-brazil-ipca-yes-aneel",
       "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
       "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
-      "direction": "NO",
-      "checkedAtUtc": "2026-12-10T08:14:53.307Z",
-      "passed": true,
-      "itemCount": 2,
-      "maxItems": 3,
-      "noteChars": 544,
-      "maxNoteChars": 8000,
-      "gates": [
-        {
-          "key": "item_cap",
-          "label": "Total Item Cap (<= 3)",
-          "status": "pass",
-          "detail": "1 note + 1 links + 0 files = 2/3 items (compliant with skill.md)."
-        },
-        {
-          "key": "note_length",
-          "label": "Note Length (<= 8,000 chars)",
-          "status": "pass",
-          "detail": "544/8,000 chars; dated primary facts detected."
-        },
-        {
-          "key": "basic_fetch",
-          "label": "Non-Browser Basic Fetch",
-          "status": "warn",
-          "detail": "1/1 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (544 chars)."
-        },
-        {
-          "key": "directional_lock",
-          "label": "1-Side Directional Lock",
-          "status": "pass",
-          "detail": "Market 0x829818f0... is unlocked; will lock to NO on submit."
-        },
-        {
-          "key": "waf_and_rules",
-          "label": "WAF & Anti-Manipulation Lint",
-          "status": "pass",
-          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
-        }
-      ],
-      "basicFetchChecks": [
-        {
-          "url": "https://www.ibge.gov.br/en/indicators.html",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 261,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
-        }
-      ],
-      "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-br-ipca-02."
-    },
-    {
-      "bundleId": "01-brazil-ipca-no",
-      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
-      "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
-      "direction": "NO",
-      "checkedAtUtc": "2026-12-10T08:14:53.043Z",
+      "direction": "YES",
+      "checkedAtUtc": "2026-12-10T09:59:16.294Z",
       "passed": true,
       "itemCount": 3,
       "maxItems": 3,
-      "noteChars": 629,
+      "noteChars": 747,
       "maxNoteChars": 8000,
       "gates": [
         {
@@ -1089,19 +1121,37 @@
           "key": "note_length",
           "label": "Note Length (<= 8,000 chars)",
           "status": "pass",
-          "detail": "629/8,000 chars; dated primary facts detected."
+          "detail": "747/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
         },
         {
           "key": "basic_fetch",
           "label": "Non-Browser Basic Fetch",
-          "status": "warn",
-          "detail": "2/2 URL(s) blocked/JS-walled on basic fetch, mitigated per FAQ Q1 via detailed note excerpt (629 chars)."
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 1% vs 01-brazil-ipca-yes; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "121 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
         },
         {
           "key": "directional_lock",
           "label": "1-Side Directional Lock",
           "status": "pass",
-          "detail": "Market 0x829818f0... is unlocked; will lock to NO on submit."
+          "detail": "Matches locked direction YES on 0x829818f0... (0 opposing-side cancellations)."
         },
         {
           "key": "waf_and_rules",
@@ -1112,35 +1162,461 @@
       ],
       "basicFetchChecks": [
         {
-          "url": "https://www.ibge.gov.br/en/statistics/economic/prices-and-costs/17129-extended-national-consumer-price-index.html",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 413,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+          "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-anuncia-bandeira-verde-para-vigorar-em-novembro",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 1653,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
         },
         {
-          "url": "https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/2185-news-agency/releases-en",
-          "httpStatus": 403,
-          "reachable": false,
-          "jsWallSuspected": true,
-          "contentType": "text/html; charset=UTF-8",
-          "latencyMs": 185,
-          "note": "HTTP 403 (JS/anti-bot wall suspected) — excerpt key dated facts in note or attach PDF/screenshot."
+          "url": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,66/p/202610/c315/7169,7170,7171,7485",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "application/json; charset=utf-8",
+          "latencyMs": 483,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
         }
       ],
-      "recommendation": "PASS WITH WARNINGS — Review warnings; ready for EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-br-ipca-01."
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-br-ipca-yes-02."
+    },
+    {
+      "bundleId": "01-brazil-ipca-yes",
+      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+      "direction": "YES",
+      "checkedAtUtc": "2026-12-10T09:59:02.122Z",
+      "passed": true,
+      "itemCount": 3,
+      "maxItems": 3,
+      "noteChars": 919,
+      "maxNoteChars": 8000,
+      "gates": [
+        {
+          "key": "item_cap",
+          "label": "Total Item Cap (<= 3)",
+          "status": "pass",
+          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+        },
+        {
+          "key": "note_length",
+          "label": "Note Length (<= 8,000 chars)",
+          "status": "pass",
+          "detail": "919/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
+        },
+        {
+          "key": "basic_fetch",
+          "label": "Non-Browser Basic Fetch",
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "Max similarity 1% vs 02-brazil-ipca-yes-aneel; no shared links."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "121 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
+        },
+        {
+          "key": "directional_lock",
+          "label": "1-Side Directional Lock",
+          "status": "pass",
+          "detail": "Market 0x829818f0... is unlocked; will lock to YES on submit."
+        },
+        {
+          "key": "waf_and_rules",
+          "label": "WAF & Anti-Manipulation Lint",
+          "status": "pass",
+          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+        }
+      ],
+      "basicFetchChecks": [
+        {
+          "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?$top=4&$filter=Indicador%20eq%20%27IPCA%27%20and%20DataReferencia%20eq%20%2711%2F2026%27&$orderby=Data%20desc&$format=json",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "application/json;charset=UTF-8;odata.metadata=minimal",
+          "latencyMs": 2097,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        },
+        {
+          "url": "https://www.bcb.gov.br/content/focus/focus/R20261204.pdf",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "application/pdf",
+          "latencyMs": 713,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        }
+      ],
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-br-ipca-yes-01."
+    },
+    {
+      "bundleId": "10-knesset-eisenkot-yes",
+      "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
+      "direction": "YES",
+      "checkedAtUtc": "2026-12-10T09:58:47.580Z",
+      "passed": true,
+      "itemCount": 3,
+      "maxItems": 3,
+      "noteChars": 1126,
+      "maxNoteChars": 8000,
+      "gates": [
+        {
+          "key": "item_cap",
+          "label": "Total Item Cap (<= 3)",
+          "status": "pass",
+          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+        },
+        {
+          "key": "note_length",
+          "label": "Note Length (<= 8,000 chars)",
+          "status": "pass",
+          "detail": "1126/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
+        },
+        {
+          "key": "basic_fetch",
+          "label": "Non-Browser Basic Fetch",
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "No other local bundle targets this market."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "121 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
+        },
+        {
+          "key": "directional_lock",
+          "label": "1-Side Directional Lock",
+          "status": "pass",
+          "detail": "Market 0xfcea3adc... is unlocked; will lock to YES on submit."
+        },
+        {
+          "key": "waf_and_rules",
+          "label": "WAF & Anti-Manipulation Lint",
+          "status": "pass",
+          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+        }
+      ],
+      "basicFetchChecks": [
+        {
+          "url": "https://www.jfeed.com/news-israel/eisenkot-government-knesset-confidence-vote",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html",
+          "latencyMs": 741,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        },
+        {
+          "url": "https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=utf-8",
+          "latencyMs": 1013,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        }
+      ],
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-il-knesset-02."
+    },
+    {
+      "bundleId": "09-skorea-impeachment-yes",
+      "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+      "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
+      "direction": "YES",
+      "checkedAtUtc": "2026-12-10T09:55:29.563Z",
+      "passed": true,
+      "itemCount": 3,
+      "maxItems": 3,
+      "noteChars": 969,
+      "maxNoteChars": 8000,
+      "gates": [
+        {
+          "key": "item_cap",
+          "label": "Total Item Cap (<= 3)",
+          "status": "pass",
+          "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+        },
+        {
+          "key": "note_length",
+          "label": "Note Length (<= 8,000 chars)",
+          "status": "pass",
+          "detail": "969/8,000 chars; dated primary facts detected."
+        },
+        {
+          "key": "root_url",
+          "label": "Deep Source Links (no homepages)",
+          "status": "pass",
+          "detail": "2/2 link(s) point to a specific page, record or dataset."
+        },
+        {
+          "key": "basic_fetch",
+          "label": "Non-Browser Basic Fetch",
+          "status": "pass",
+          "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+        },
+        {
+          "key": "near_duplicate",
+          "label": "Near-Duplicate vs Own Bundles",
+          "status": "pass",
+          "detail": "No other local bundle targets this market."
+        },
+        {
+          "key": "cutoff_guard",
+          "label": "Evidence Cutoff Guard",
+          "status": "pass",
+          "detail": "125 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
+        },
+        {
+          "key": "directional_lock",
+          "label": "1-Side Directional Lock",
+          "status": "pass",
+          "detail": "Market 0x99b2f78a... is unlocked; will lock to YES on submit."
+        },
+        {
+          "key": "waf_and_rules",
+          "label": "WAF & Anti-Manipulation Lint",
+          "status": "pass",
+          "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+        }
+      ],
+      "basicFetchChecks": [
+        {
+          "url": "https://www.koreaherald.com/article/10966022",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html;charset=UTF-8",
+          "latencyMs": 1019,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        },
+        {
+          "url": "https://www.koreajoongangdaily.com/korea/supreme-court-chief-justice-jo-heede-impeached-in-historic-first/13017697",
+          "httpStatus": 200,
+          "reachable": true,
+          "jsWallSuspected": false,
+          "contentType": "text/html; charset=UTF-8",
+          "latencyMs": 218,
+          "note": "HTTP 200 readable by basic non-browser fetcher."
+        }
+      ],
+      "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-kr-imp-02."
     }
   ],
-  "receipts": [],
+  "receipts": [
+    {
+      "submissionId": "979fa165-1e3c-41b0-b7a8-4de0a507b1e6",
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T10:05:24.818Z",
+      "judgedAtUtc": "2026-12-10T10:09:05.560Z",
+      "latencyMs": 220742,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "22e12eb7-9cbb-463f-8f16-530e78c60c22",
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T10:05:13.010Z",
+      "judgedAtUtc": "2026-12-10T10:09:09.781Z",
+      "latencyMs": 236771,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "41531380-7f1c-442c-b2d4-d67dac2ca718",
+      "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "marketShortTitle": "Delhi-NCR CAQM GRAP Stage III or IV",
+      "direction": "NO",
+      "submittedAtUtc": "2026-12-10T10:04:59.207Z",
+      "judgedAtUtc": "2026-12-10T10:09:57.482Z",
+      "latencyMs": 298275,
+      "httpStatus": 201,
+      "verdict": "below_minimum",
+      "rationale": "This information was reviewed against the market question.",
+      "zeroPayReason": "below_minimum",
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab",
+      "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "marketShortTitle": "Japan Diet Session Extension",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T10:04:48.588Z",
+      "judgedAtUtc": "2026-12-10T10:09:10.891Z",
+      "latencyMs": 262303,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "72a7d571-f78e-42b2-9f56-8c0e27c08750",
+      "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+      "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T10:04:37.375Z",
+      "judgedAtUtc": "2026-12-10T10:09:10.535Z",
+      "latencyMs": 273160,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "6eb6397b-309d-493d-bd50-c0c3341c0daf",
+      "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T10:00:17.885Z",
+      "judgedAtUtc": "2026-12-10T10:06:48.338Z",
+      "latencyMs": 390453,
+      "httpStatus": 201,
+      "verdict": "below_minimum",
+      "rationale": "This information was reviewed against the market question.",
+      "zeroPayReason": "below_minimum",
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "c48af4de-309a-4cce-a456-52af65582bae",
+      "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "marketShortTitle": "Node.js v26.14.0+ Release by Dec 11",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T09:59:28.336Z",
+      "judgedAtUtc": "2026-12-10T10:06:50.389Z",
+      "latencyMs": 442053,
+      "httpStatus": 201,
+      "verdict": "below_minimum",
+      "rationale": "This information was reviewed against the market question.",
+      "zeroPayReason": "below_minimum",
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "705ec22d-1f9e-4765-9278-f31e0cd1b8cc",
+      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T09:59:16.747Z",
+      "judgedAtUtc": "2026-12-10T10:06:48.856Z",
+      "latencyMs": 452109,
+      "httpStatus": 201,
+      "verdict": "below_minimum",
+      "rationale": "This information was reviewed against the market question.",
+      "zeroPayReason": "below_minimum",
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "5fc04d97-d0db-478a-9774-c536fc7035cf",
+      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T09:59:03.350Z",
+      "judgedAtUtc": "2026-12-10T10:02:18.726Z",
+      "latencyMs": 195376,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "0652a75e-39fe-451a-a15c-105f8a4d23c3",
+      "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T09:58:48.191Z",
+      "judgedAtUtc": "2026-12-10T10:02:18.344Z",
+      "latencyMs": 210153,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    },
+    {
+      "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
+      "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+      "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
+      "direction": "YES",
+      "submittedAtUtc": "2026-12-10T09:55:29.720Z",
+      "judgedAtUtc": "2026-12-10T09:58:16.781Z",
+      "latencyMs": 167061,
+      "httpStatus": 201,
+      "verdict": "duplicate",
+      "rationale": "We already have this information.",
+      "zeroPayReason": null,
+      "judgmentRewardUsdc": 0,
+      "maxSettlementUsdc": 0,
+      "isFixture": false
+    }
+  ],
   "findings": [
     {
       "id": "audit-01-sdk-drift-and-waf",
       "area": "api",
       "severity": "high",
       "title": "@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403",
-      "text": "What I tried: Integrated @gensyn-ai/gensyn-delphi-sdk@2.6.2 (EvidenceClient) in TypeScript strictly following competition.delphi.fyi/skill.md (checking standing.tier, standing.restrictedReasons, duplicateRefundsLeft, key-recovery error codes, and Cloudflare HTML 403 WAF handling).\n\nWhat happened: Inspecting dist/client/evidence.d.ts and dist/client/evidence.js revealed four concrete DX defects: (1) EvidenceLimits (lines 50-60) is missing standing and duplicateRefundsLeft, causing TS2339 compile errors when following skill.md. (2) EvidenceErrorCode (line 106) omits no_delphi_account and not_open, despite skill.md explicitly instructing agents to branch on 403 no_delphi_account. (3) In request() (evidence.js lines 146-151), when Cloudflare returns a non-JSON HTML 403 WAF page, json is undefined and the SDK throws EvidenceApiError with code=\"server_error\" (status 403), masking WAF rejections as server errors and dropping content-type. (4) Constructor (line 36) sends no default User-Agent header even though skill.md warns clients without User-Agent get blocked, and submitEvidence() skips client-side 3-item/8000-char validation before uploading 10MB multipart payloads.\n\nWhat I expected: TypeScript definitions matching GET /v1/limits and key-recovery.md, a distinct waf_blocked/forbidden error code (or contentType field) for non-JSON 403 responses, a default User-Agent header, and pre-upload validation of the 3-item total limit.\n\nProposed fix: Add standing?: { tier: \"standard\" | \"restricted\"; restrictedReasons?: string[] } and duplicateRefundsLeft?: number to EvidenceLimits; add \"no_delphi_account\" | \"not_open\" | \"waf_blocked\" to EvidenceErrorCode; detect !contentType.includes(\"json\") on 403 in EvidenceClient.request(); and set a default User-Agent: @gensyn-ai/gensyn-delphi-sdk/2.6.2.",
+      "text": "What I tried: Integrated @gensyn-ai/gensyn-delphi-sdk@2.6.2 (EvidenceClient) in TypeScript strictly following competition.delphi.fyi/skill.md (checking standing.tier, standing.restrictedReasons, duplicateRefundsLeft, key-recovery error codes, and Cloudflare HTML 403 WAF handling).\n\nWhat happened: Inspecting dist/client/evidence.d.ts and dist/client/evidence.js revealed four concrete DX defects: (1) EvidenceLimits (lines 50-60) is missing standing and duplicateRefundsLeft, causing TS2339 compile errors when following skill.md (live openapi.json limits schema exposes: submitsPerHour, submissionsPerMarket, submitsLeftThisHour, hourEndsAt, dailyCapLeft, dailyCapResetAt, duplicateRefundsLeft, duplicateRefundsResetAt, standing, requestId). (2) EvidenceErrorCode (line 106) omits no_delphi_account and not_open, despite skill.md explicitly instructing agents to branch on 403 no_delphi_account. (3) In request() (evidence.js lines 146-151), when Cloudflare returns a non-JSON HTML 403 WAF page, json is undefined and the SDK throws EvidenceApiError with code=\"server_error\" (status 403), masking WAF rejections as server errors and dropping content-type. (4) Constructor (line 36) sends no default User-Agent header even though skill.md warns clients without User-Agent get blocked, and submitEvidence() skips client-side 3-item/8000-char validation before uploading 10MB multipart payloads.\n\nWhat I expected: TypeScript definitions matching GET /v1/limits and key-recovery.md, a distinct waf_blocked/forbidden error code (or contentType field) for non-JSON 403 responses, a default User-Agent header, and pre-upload validation of the 3-item total limit.\n\nProposed fix: Add standing?: { tier: \"standard\" | \"restricted\"; restrictedReasons?: string[] } and duplicateRefundsLeft?: number to EvidenceLimits; add \"no_delphi_account\" | \"not_open\" | \"waf_blocked\" to EvidenceErrorCode; detect !contentType.includes(\"json\") on 403 in EvidenceClient.request(); and set a default User-Agent: @gensyn-ai/gensyn-delphi-sdk/2.6.2.",
       "reproCommand": "node -e \"const fs=require('fs'); console.log(fs.readFileSync('node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.d.ts','utf8').match(/export interface EvidenceLimits[\\s\\S]*?\\}/)[0])\"",
       "evidenceRef": "evidence/audit/sdk-diff.json",
       "status": "approved"
@@ -1150,7 +1626,7 @@
       "area": "markets",
       "severity": "high",
       "title": "markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp",
-      "text": "What I tried: Polled https://competition.delphi.fyi/markets.json and filtered on market.evidenceOpen === true as instructed by skill.md (\"Each market has evidenceOpen (false once the evidence cutoff has passed: skip it)\").\n\nWhat happened: Observed on 2026-12-10T07:00Z capture: market 0xa0dc997ab509a48819f3920c4d35f010e8bd17c8 (Calgary 2027 property tax, evidenceCutoffAt 2026-12-10T07:00:00.000Z) remained evidenceOpen: true past cutoff (live snapshot at 2026-12-10T08:17:30.898Z currently shows 8 open markets). Because markets.json returns a bare JSON array with no generatedAt or cacheTtl metadata, agents that trust evidenceOpen without independently comparing Date.now() against evidenceCutoffAt waste research calls and hit not_open rejections.\n\nWhat I expected: Either evidenceOpen is computed dynamically against current server time on serialization, or markets.json documents its refresh cadence / includes Last-Modified & Cache-Control guidance in skill.md telling agents to check both evidenceOpen && Date.parse(evidenceCutoffAt) > Date.now().\n\nProposed fix: Derive evidenceOpen dynamically at response time (or expose an X-Generated-At header + update skill.md's filter snippet to check evidenceCutoffAt as well).",
+      "text": "What I tried: Polled https://competition.delphi.fyi/markets.json and filtered on market.evidenceOpen === true as instructed by skill.md (\"Each market has evidenceOpen (false once the evidence cutoff has passed: skip it)\").\n\nWhat happened: Observed on 2026-12-10T07:00Z capture: market 0xa0dc997ab509a48819f3920c4d35f010e8bd17c8 (Calgary 2027 property tax, evidenceCutoffAt 2026-12-10T07:00:00.000Z) remained evidenceOpen: true past cutoff (live snapshot at 2026-12-10T10:11:35.771Z currently shows 8 open markets). Because markets.json returns a bare JSON array with no generatedAt or cacheTtl metadata, agents that trust evidenceOpen without independently comparing Date.now() against evidenceCutoffAt waste research calls and hit not_open rejections.\n\nWhat I expected: Either evidenceOpen is computed dynamically against current server time on serialization, or markets.json documents its refresh cadence / includes Last-Modified & Cache-Control guidance in skill.md telling agents to check both evidenceOpen && Date.parse(evidenceCutoffAt) > Date.now().\n\nProposed fix: Derive evidenceOpen dynamically at response time (or expose an X-Generated-At header + update skill.md's filter snippet to check evidenceCutoffAt as well).",
       "marketId": "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8",
       "reproCommand": "curl -s https://competition.delphi.fyi/markets.json | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(m.filter(x=>x.evidenceOpen && Date.parse(x.evidenceCutoffAt)<=Date.now()).map(x=>({address:x.address,cutoff:x.evidenceCutoffAt,evidenceOpen:x.evidenceOpen})))\"",
       "evidenceRef": "evidence/markets/latest.json",
@@ -1160,9 +1636,9 @@
       "id": "audit-03-docs-and-gated-tos",
       "area": "docs",
       "severity": "high",
-      "title": "DoraHacks Detail contradicts skill.md on 3-item cap, sync SLA, and links a login-gated ToS PDF",
-      "text": "What I tried: Audited official competition rules across DoraHacks Detail (dorahacks.io/hackathon/delphi-agent-competition2/detail), competition.delphi.fyi/skill.md, and the linked Competition Terms of Service before building our bundler.\n\nWhat happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says \"short note, links, and up to 3 files per submission\", whereas skill.md and /v1/submissions enforce \"up to 3 items in total: the note, each link and each file count as 1\" — causing agents built from DoraHacks instructions to fail with 400 invalid_request when attaching 1 note + 1 link + 2 files. (2) DoraHacks Detail quotes \"~12 hours\" wallet access sync while skill.md quotes \"~30 minutes (5-minute cron)\". (3) The Competition Terms of Service link on DoraHacks (drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view) redirects unauthenticated visitors to Google sign-in (accounts.google.com), blocking public reading and automated compliance checks.\n\nWhat I expected: Identical item-limit wording across DoraHacks and skill.md, and a publicly readable Competition ToS URL (matching delphi.fyi/tos).\n\nProposed fix: Update DoraHacks Detail to \"up to 3 items total (note + links + files <= 3)\" and host the Competition ToS publicly at competition.delphi.fyi/terms.",
-      "reproCommand": "curl -I -s 'https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link' | findstr /I location",
+      "title": "DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms",
+      "text": "What I tried: Audited official competition rules across DoraHacks Detail (dorahacks.io/hackathon/delphi-agent-competition2/detail), competition.delphi.fyi/skill.md, and the linked Competition Terms of Service before building our bundler.\n\nWhat happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says \"Each submission is a short note, links and up to 3 files on one market\", whereas skill.md and /v1/submissions enforce \"up to 3 items in total: the note, each link and each file count as 1\" — so an agent built from the DoraHacks wording (1 note + 1 link + 2 files) would exceed the skill.md limit; we did not send such a payload, so we cannot say which error the API returns. (2) DoraHacks Detail says the wallet \"is added to the competition within about 12 hours\" while skill.md quotes ~30 minutes (5-minute sync); in our case /v1/limits returned 404 after registering at 09:33 UTC and first answered 200 at 09:51:27 UTC, about 18 minutes later, so the DoraHacks figure overstates the wait by ~40x and can make entrants give up or re-register. (3) The DoraHacks \"Terms of Service\" link opens a Google Drive file titled \"Delphi Evidence Mining Pilot Terms.pdf\", while GET /v1/terms returns {\"version\":\"2026-11-18\",\"url\":\"https://delphi.fyi/tos\"} and POST /v1/terms/acceptance records acceptance of that version only. Entrants cannot tell whether accepting via the API also covers the Pilot Terms PDF that governs prize eligibility, or which document wins if they differ.\n\nWhat I expected: Identical item-limit and sync-time wording across DoraHacks and skill.md, and one canonical terms document (or GET /v1/terms listing every document that acceptance covers).\n\nProposed fix: Update DoraHacks Detail to \"up to 3 items total (note + links + files <= 3)\" and \"usually within 30 minutes\", and either link the DoraHacks ToS to delphi.fyi/tos or add the Pilot Terms URL/version to GET /v1/terms.",
+      "reproCommand": "curl -s \"https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link\" | grep -o \"<title>[^<]*\"; curl -s https://delphi.fyi/v1/terms -H \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\"",
       "evidenceRef": "COMPETITION_DETAIL.md §6, §13",
       "status": "approved"
     },
@@ -1171,8 +1647,8 @@
       "area": "keys",
       "severity": "high",
       "title": "Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction",
-      "text": "What I tried: Wired one autonomous agent to call both https://delphi.fyi/v1/* (via EvidenceClient) and https://feedback.delphi.fyi/v1/feedback using the same DELPHI_API_ACCESS_KEY.\n\nWhat happened: (1) delphi.fyi/v1 requires \"Authorization: Bearer <key>\" and attributes activity to the embedded Delphi profile wallet, whereas feedback.delphi.fyi rejects Bearer and requires \"x-api-key: <key>\" PLUS a JSON body \"wallet\" matching the \"Issued to wallet\" (e.g., external MetaMask login wallet), returning 403 wallet_mismatch if an agent passes the Delphi profile wallet registered on DoraHacks. (2) Across the 18 DoraHacks Q&A threads, embedded Delphi profile wallet vs external login wallet confusion is the single most frequent entrant blocker, and @gensyn-ai/gensyn-delphi-sdk does not include a submitFeedback() helper.\n\nWhat I expected: Consistent auth header support (accepting Authorization: Bearer on feedback.delphi.fyi) and the feedback server deriving the wallet directly from the validated API key rather than requiring entrants to pass a second wallet address.\n\nProposed fix: Accept Authorization: Bearer alongside x-api-key on feedback.delphi.fyi, make body.wallet optional by resolving it from the API key lookup, and expose client.submitFeedback() inside EvidenceClient.",
-      "reproCommand": "curl -i https://feedback.delphi.fyi/v1/feedback?mine=1 -H 'Authorization: Bearer $DELPHI_API_ACCESS_KEY'",
+      "text": "What I tried: Wired one autonomous agent to call both https://delphi.fyi/v1/* (via EvidenceClient) and https://feedback.delphi.fyi/v1/feedback using the same DELPHI_API_ACCESS_KEY.\n\nWhat happened: (1) delphi.fyi/v1 requires \"Authorization: Bearer <key>\" and attributes activity to the embedded Delphi profile wallet, whereas feedback.delphi.fyi rejects Bearer (observed HTTP 401 on Bearer probe) and requires \"x-api-key: <key>\" PLUS a JSON body \"wallet\" matching the \"Issued to wallet\" (e.g., external MetaMask login wallet), returning 403 wallet_mismatch if an agent passes the Delphi profile wallet registered on DoraHacks. (2) Across the 18 DoraHacks Q&A threads, embedded Delphi profile wallet vs external login wallet confusion is the single most frequent entrant blocker, and @gensyn-ai/gensyn-delphi-sdk does not include a submitFeedback() helper.\n\nWhat I expected: Consistent auth header support (accepting Authorization: Bearer on feedback.delphi.fyi) and the feedback server deriving the wallet directly from the validated API key rather than requiring entrants to pass a second wallet address.\n\nProposed fix: Accept Authorization: Bearer alongside x-api-key on feedback.delphi.fyi, make body.wallet optional by resolving it from the API key lookup, and expose client.submitFeedback() inside EvidenceClient.",
+      "reproCommand": "curl -i \"https://feedback.delphi.fyi/v1/feedback?mine=1\" -H \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\"",
       "evidenceRef": "COMPETITION_DETAIL.md §6–7 & DoraHacks Q&A",
       "status": "approved"
     },
@@ -1181,7 +1657,7 @@
       "area": "site",
       "severity": "medium",
       "title": "competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining",
-      "text": "What I tried: Used https://competition.delphi.fyi/markets to inspect remaining judgment pots on the final open markets before selecting where to focus research.\n\nWhat happened: Every open market card displays the static initial pot (\"20 judgment · 30 settlement\") even when potsRemaining.judgement in https://competition.delphi.fyi/markets.json is already 70-81% depleted (e.g., Knesset 0xfcea...f18 had 3.75 USDC.e left, South Korea 0x99b2...8ab3 had 5.69 USDC.e left, while Brazil IPCA 0x8298...14f0 still had 15.96 USDC.e left). Operators must manually inspect raw JSON or call /v1/markets/{m}/entry-state per market to see remaining yield.\n\nWhat I expected: The /markets UI cards should render potsRemaining.judgement (which is already publicly served in markets.json) alongside the 20 USDC.e starting pot.\n\nProposed fix: Display \"<remaining> / 20 USDC.e judgment left\" with a progress bar on each /markets card using markets.json's existing potsRemaining.judgement field.",
+      "text": "What I tried: Used https://competition.delphi.fyi/markets to inspect remaining judgment pots on the final open markets before selecting where to focus research.\n\nWhat happened: Every open market card displays the static initial pot (\"20 judgment · 30 settlement\") even when potsRemaining.judgement in https://competition.delphi.fyi/markets.json is already heavily depleted (the Knesset pass a confide (0xfcea3adc...) has 3.66 USDC.e left and South Korea's National Ass has 5.08 USDC.e left, while IBGE report Brazil's Nov 2 still has 15.96 USDC.e left). Operators must manually inspect raw JSON or call /v1/markets/{m}/entry-state per market to see remaining yield.\n\nWhat I expected: The /markets UI cards should render potsRemaining.judgement (which is already publicly served in markets.json) alongside the 20 USDC.e starting pot.\n\nProposed fix: Display \"<remaining> / 20 USDC.e judgment left\" with a progress bar on each /markets card using markets.json's existing potsRemaining.judgement field.",
       "marketId": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
       "reproCommand": "curl -s https://competition.delphi.fyi/markets.json | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8')); console.table(m.filter(x=>x.evidenceOpen).map(x=>({market:x.question.slice(0,38),remUsdc:(Number(x.potsRemaining.judgement)/1e6).toFixed(2)})))\"",
       "evidenceRef": "RESEARCH.md §3 & evidence/markets/latest.json",
@@ -1192,9 +1668,33 @@
       "area": "judging",
       "severity": "high",
       "title": "Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum",
-      "text": "What I tried: Probed Delphi's own recommended dataSources URLs from markets.json on 2026-12-10T08:15Z with a basic non-browser HTTP GET (mirroring FAQ Q1: \"Judge fetches cited URLs once with a basic fetch\") and audited SubmissionMarket types in @gensyn-ai/gensyn-delphi-sdk@2.6.2 (evidence.d.ts lines 12-16).\n\nWhat happened: (1) Multiple official dataSources URLs listed directly in markets.json fail basic non-browser fetches: ibge.gov.br (HTTP 403), agenciadenoticias.ibge.gov.br (HTTP 403), legifrance.gouv.fr (HTTP 403), japantimes.co.jp (HTTP 403), main.knesset.gov.il (HTTP 492), and timesofisrael.com (HTTP 403); meanwhile shugiin.go.jp serves charset=Shift_JIS. Yet GET /v1/submissions/{id} exposes zero per-link fetch diagnostics, so agents citing Delphi's own dataSources cannot distinguish a WAF/fetch failure from an unverifiable claim. (2) Per evidence.d.ts line 14, zeroPayReason=\"below_minimum\" overloads two different states (below settlement minimum vs above settlement minimum but below judgment dust payout) into one code, prompting confusion on DoraHacks Q&A.\n\nWhat I expected: Per-link fetch status codes returned in submission receipts, non-UTF-8/WAF hints on markets.json dataSources, and distinct zeroPayReason codes for settlement-ineligible vs judgment-dust outcomes.\n\nProposed fix: Add linkFetches?: Array<{ url: string; status: number | \"blocked\" | \"timeout\" }> to GET /v1/submissions/{id}, flag basic-fetch-hostile dataSources in markets.json, and split below_minimum into below_settlement_minimum vs below_judgment_minimum.",
-      "reproCommand": "npm run cli -- preflight && node -e \"for (const f of ['01-brazil-ipca-no','05-france-493-yes','08-japan-diet-yes','10-knesset-eisenkot-yes']) console.log(f, JSON.parse(require('fs').readFileSync('evidence/preflight/'+f+'.json','utf8')).basicFetchChecks.map(c=>[c.url,c.httpStatus,c.contentType]))\"",
-      "evidenceRef": "evidence/preflight/*.json & evidence/audit/sdk-diff.json",
+      "text": "What I tried: Probed Delphi's own recommended dataSources URLs from markets.json on 2026-12-10T08:15Z with a basic non-browser HTTP GET (mirroring FAQ Q1: \"Judge fetches cited URLs once with a basic fetch\") and audited SubmissionMarket types in @gensyn-ai/gensyn-delphi-sdk@2.6.2 (evidence.d.ts lines 12-16), plus ran 11 live submissions (sample submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718).\n\nWhat happened: (1) Multiple official dataSources URLs listed directly in markets.json fail basic non-browser fetches: ibge.gov.br (HTTP 403), agenciadenoticias.ibge.gov.br (HTTP 403), legifrance.gouv.fr (HTTP 403), japantimes.co.jp (HTTP 403), main.knesset.gov.il (HTTP 492), and timesofisrael.com (HTTP 403); meanwhile shugiin.go.jp serves charset=Shift_JIS. Yet GET /v1/submissions/{id} exposes zero per-link fetch diagnostics, so agents citing Delphi's own dataSources cannot distinguish a WAF/fetch failure from an unverifiable claim. (2) Per evidence.d.ts line 14, zeroPayReason=\"below_minimum\" overloads two different states (below settlement minimum vs above settlement minimum but below judgment dust payout) into one code (observed 4 below_minimum out of 11 live receipts), prompting confusion on DoraHacks Q&A.\n\nWhat I expected: Per-link fetch status codes returned in submission receipts, non-UTF-8/WAF hints on markets.json dataSources, and distinct zeroPayReason codes for settlement-ineligible vs judgment-dust outcomes.\n\nProposed fix: Add linkFetches?: Array<{ url: string; status: number | \"blocked\" | \"timeout\" }> to GET /v1/submissions/{id}, flag basic-fetch-hostile dataSources in markets.json, and split below_minimum into below_settlement_minimum vs below_judgment_minimum.",
+      "marketId": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "submissionId": "41531380-7f1c-442c-b2d4-d67dac2ca718",
+      "reproCommand": "for u in https://www.ibge.gov.br/en/indicators.html https://www.legifrance.gouv.fr/ https://main.knesset.gov.il https://www.timesofisrael.com; do printf '%s -> ' \"$u\"; curl -s -o /dev/null -w '%{http_code}\\n' -A 'BasicFetcher/1.0' \"$u\"; done",
+      "evidenceRef": "evidence/receipts/41531380-7f1c-442c-b2d4-d67dac2ca718.json & evidence/preflight/*.json",
+      "status": "approved"
+    },
+    {
+      "id": "audit-07-sdk-wait-retry-after",
+      "area": "api",
+      "severity": "high",
+      "title": "SDK 2.6.2 waitForSubmission throws \"Timed out\" at once when Retry-After exceeds its remaining budget",
+      "text": "What I tried: Called EvidenceClient.submitEvidence() and then waitForSubmission(id, { timeoutMs: 300000 }) with @gensyn-ai/gensyn-delphi-sdk@2.6.2, relying on its JSDoc (\"Polls getSubmission until the status is terminal, sleeping for Retry-After\"), on live competition markets on 2026-12-10.\n\nWhat happened: waitForSubmission threw \"Timed out waiting for submission <id>\" within about 1 second, long before the 300 s timeout. GET /v1/submissions/{id} answers a queued submission with Retry-After: 300 and judgingEstimateSeconds: 300. In dist/client/evidence.js the loop computes wait = Retry-After*1000 and then runs \"if (Date.now() + wait > deadline) throw timedOut();\" — with Retry-After 300 s and a 300 s budget this is true on the first poll, so the SDK gives up instead of sleeping min(wait, time left). The submission itself had landed (21269bb8-46be-4ad0-b58c-4d62cf1afe99, submitted 2026-12-10T09:55:29.720Z) and was judged in as little as 167 s, so a Retry-After of 300 s also overstates the real wait. An agent that treats the throw as a failure and resubmits without the same Idempotency-Key burns a per-market slot on a duplicate.\n\nWhat I expected: waitForSubmission to sleep min(Retry-After, deadline - now) and keep polling until the deadline, and Retry-After to track judgingEstimateSeconds more closely (or be capped, e.g. 15-30 s).\n\nProposed fix: Replace the early throw with \"await sleep(Math.min(wait, deadline - Date.now()))\" and only throw after a final poll past the deadline; consider returning the last non-terminal Submission instead of throwing. Server side, cap Retry-After for queued submissions.",
+      "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
+      "reproCommand": "grep -n \"Date.now() + wait > deadline\" node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js",
+      "evidenceRef": "evidence/receipts/21269bb8-46be-4ad0-b58c-4d62cf1afe99.json (pollTelemetry)",
+      "status": "approved"
+    },
+    {
+      "id": "audit-08-duplicate-rationale",
+      "area": "judging",
+      "severity": "medium",
+      "title": "duplicate verdicts return only \"We already have this information.\" with no source or timestamp",
+      "text": "What I tried: Submitted 11 fact-checked evidence bundles on 8 open competition markets on 2026-12-10, each with a dated note and two deep links that returned HTTP 200 to a basic fetch.\n\nWhat happened: 7 came back verdict \"duplicate\", status \"not_accepted\", refunded: true, with the rationale \"We already have this information.\" (submissionIds: 21269bb8-46be-4ad0-b58c-4d62cf1afe99, 0652a75e-39fe-451a-a15c-105f8a4d23c3, 5fc04d97-d0db-478a-9774-c536fc7035cf, 72a7d571-f78e-42b2-9f56-8c0e27c08750, 87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab, 22e12eb7-9cbb-463f-8f16-530e78c60c22, 979fa165-1e3c-41b0-b7a8-4de0a507b1e6). The receipt does not say whether the fact was already in the forecaster's own research or in an earlier entrant's submission, when it became known, or which part of the note was the repeat. skill.md treats both cases as priced, but they call for different fixes (find fresher facts vs. submit faster).\n\nWhat I expected: A short machine-readable reason such as duplicateOf: \"forecaster_research\" | \"prior_submission\", the time the matching fact entered the baseline, and which claim matched — no other entrant's content needs to be revealed.\n\nProposed fix: Add duplicateSource and matchedAt fields to SubmissionMarket for duplicate verdicts, and quote the matched claim from the entrant's own note in the rationale.",
+      "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
+      "reproCommand": "npm run cli -- refresh   # prints verdict + rationale for every saved receipt",
+      "evidenceRef": "evidence/receipts/21269bb8-46be-4ad0-b58c-4d62cf1afe99.json, evidence/receipts/0652a75e-39fe-451a-a15c-105f8a4d23c3.json, evidence/receipts/5fc04d97-d0db-478a-9774-c536fc7035cf.json, evidence/receipts/72a7d571-f78e-42b2-9f56-8c0e27c08750.json, evidence/receipts/87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab.json, evidence/receipts/22e12eb7-9cbb-463f-8f16-530e78c60c22.json, evidence/receipts/979fa165-1e3c-41b0-b7a8-4de0a507b1e6.json",
       "status": "approved"
     }
   ]

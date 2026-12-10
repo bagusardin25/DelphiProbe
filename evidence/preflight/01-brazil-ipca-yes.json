@@ -1,0 +1,83 @@
+{
+  "bundleId": "01-brazil-ipca-yes",
+  "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+  "marketShortTitle": "Brazil Nov 2026 IPCA >= 0.35%",
+  "direction": "YES",
+  "checkedAtUtc": "2026-12-10T09:59:02.122Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 919,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "919/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "pass",
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "Max similarity 1% vs 02-brazil-ipca-yes-aneel; no shared links."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "121 min left before evidence cutoff 2026-12-10T12:00:00.000Z."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x829818f0... is unlocked; will lock to YES on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativaMercadoMensais?$top=4&$filter=Indicador%20eq%20%27IPCA%27%20and%20DataReferencia%20eq%20%2711%2F2026%27&$orderby=Data%20desc&$format=json",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "application/json;charset=UTF-8;odata.metadata=minimal",
+      "latencyMs": 2097,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.bcb.gov.br/content/focus/focus/R20261204.pdf",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "application/pdf",
+      "latencyMs": 713,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    }
+  ],
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-br-ipca-yes-01."
+}

@@ -1,0 +1,54 @@
+{
+  "receipt": {
+    "submissionId": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
+    "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+    "marketShortTitle": "South Korea Impeachment (Chief Justice Jo)",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T09:55:29.720Z",
+    "judgedAtUtc": "2026-12-10T09:58:16.781Z",
+    "latencyMs": 167061,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "09-skorea-impeachment-yes",
+  "pollTelemetry": {
+    "polls": 5,
+    "retryAfterSecondsSeen": [
+      300,
+      300,
+      300,
+      300
+    ],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "21269bb8-46be-4ad0-b58c-4d62cf1afe99",
+    "createdAt": "2026-12-10T09:55:29.720Z",
+    "agentId": "delphi-probe",
+    "note": "On 2026-12-10 (KST) South Korea's National Assembly passed the motion to impeach Supreme Court Chief Justice Jo Hee-de, before the market's 2026-12-11 12:00 UTC deadline. The Korea Herald (published 2026-12-10 18:14 KST / 09:14 UTC) reports the motion passed with 169 votes in favor, 4 against, 3 abstentions and 4 invalid ballots, with 180 lawmakers voting; the Democratic Party of Korea and four minor opposition parties had filed it on 2026-12-09 citing six grounds. Korea JoongAng Daily (published 2026-12-10 09:36 UTC) reports the same 169-4-3-4 tally and states the Democratic Party, with 161 seats, needed only 150 yes votes out of 299 sitting lawmakers; People Power Party members did not vote. This is the first impeachment of a chief justice in Korean constitutional history; Jo is suspended once served with the resolution while the Constitutional Court reviews removal. The Assembly vote this market asks about has already taken place and the motion passed.",
+    "links": [
+      "https://www.koreaherald.com/article/10966022",
+      "https://www.koreajoongangdaily.com/korea/supreme-court-chief-justice-jo-heede-impeached-in-historic-first/13017697"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "00949e5c-329a-4c53-b1e7-4a193335b485"
+  },
+  "refreshedAtUtc": "2026-12-10T09:58:16.783Z"
+}

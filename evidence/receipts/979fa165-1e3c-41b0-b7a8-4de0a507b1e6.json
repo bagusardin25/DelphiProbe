@@ -1,0 +1,54 @@
+{
+  "receipt": {
+    "submissionId": "979fa165-1e3c-41b0-b7a8-4de0a507b1e6",
+    "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+    "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T10:05:24.818Z",
+    "judgedAtUtc": "2026-12-10T10:09:05.560Z",
+    "latencyMs": 220742,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "06-france-493-censure-yes",
+  "pollTelemetry": {
+    "polls": 5,
+    "retryAfterSecondsSeen": [
+      300,
+      300,
+      300,
+      300
+    ],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "979fa165-1e3c-41b0-b7a8-4de0a507b1e6",
+    "createdAt": "2026-12-10T10:05:24.818Z",
+    "agentId": "delphi-probe",
+    "note": "Two motions de censure were filed at the Assemblee nationale on 2026-12-08 under Article 49, alinea 3, in response to the government's 49.3 on Part 1 of the 2027 PLFSS (text no. 3488). Official AN document MIONANR5L17B3488-N25, timed 8 December 2026 at 16:45 Paris time (15:45 UTC), is presented by Mathilde Panot, Cyrielle Chatelain, Stephane Peu and 115 colleagues; it states that the government used 49.3 to force through the first part of the social security financing bill and names Sebastien Lecornu. Document MIONANR5L17B3488-N26, timed 8 December 2026 at 19:45 Paris time (18:45 UTC), is presented by Boris Vallaud and 59 colleagues of the Socialistes et apparentes group. A motion de censure under Article 49, alinea 3 can only be filed after the government engages its responsibility on a text, so these two official filings independently confirm that 49.3 was invoked on the 2027 PLFSS on 2026-12-08, inside the 2026-11-28 to 2026-12-11 window.",
+    "links": [
+      "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N25.html",
+      "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "d4189251-4588-49ae-9222-aa2f8c6891e4"
+  },
+  "refreshedAtUtc": "2026-12-10T10:09:05.561Z"
+}

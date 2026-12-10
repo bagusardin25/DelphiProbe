@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { EvidenceBundle } from "../shared/types.js";
 import { runProtocolAudit } from "../lib/audit.js";
@@ -11,6 +11,7 @@ import { buildLiveSnapshot, loadBundles } from "../lib/snapshot.js";
 import {
   checkAccountStatus,
   classifyKeyRecoveryError,
+  refreshReceipt,
   submitEvidenceBundle,
 } from "../lib/submitter.js";
 import { startSnapshotServer } from "../server/index.js";
@@ -69,6 +70,7 @@ async function main(): Promise<void> {
       const target = args[1];
       const skipNetwork = args.includes("--offline");
       const locks = loadLocks(rootDir);
+      const peerBundles = loadBundles(rootDir);
       const bundles = target
         ? [JSON.parse(readFileSync(resolve(rootDir, target), "utf8")) as EvidenceBundle]
         : loadBundles(rootDir);
@@ -85,6 +87,7 @@ async function main(): Promise<void> {
           locks,
           skipNetworkFetch: skipNetwork,
           saveReport: true,
+          peerBundles,
         });
         console.log(
           `\n[${report.passed ? "PASS" : "BLOCKED"}] ${report.bundleId} (${report.direction} · ${report.itemCount}/3 items · ${report.noteChars}/8000 chars)`
@@ -109,10 +112,13 @@ async function main(): Promise<void> {
         return;
       }
       const bundle = JSON.parse(readFileSync(resolve(rootDir, bundleArg), "utf8")) as EvidenceBundle;
+      const waitArg = args.find((a) => a.startsWith("--wait="));
+      const waitSeconds = waitArg ? Number(waitArg.split("=")[1]) : 300;
       try {
         const result = await submitEvidenceBundle(config, bundle, {
           live,
           skipNetworkFetch: skipNetwork,
+          waitTimeoutMs: Math.max(0, waitSeconds) * 1000,
         });
         if (result.mode === "dry-run") {
           console.log(
@@ -126,6 +132,68 @@ async function main(): Promise<void> {
       } catch (err) {
         console.error("Submit failed:", classifyKeyRecoveryError(err));
         process.exitCode = 1;
+      }
+      break;
+    }
+
+    case "receipt": {
+      // Recover/refresh one receipt: npm run cli -- receipt <bundle.json> <submissionId> [waitSeconds]
+      const bundleArg = args[1];
+      const submissionId = args[2];
+      const waitSeconds = Number(args[3] ?? 0);
+      if (!bundleArg || !submissionId) {
+        console.error("Usage: npm run cli -- receipt <bundles/file.json> <submissionId> [waitSeconds]");
+        process.exitCode = 1;
+        return;
+      }
+      const bundle = JSON.parse(readFileSync(resolve(rootDir, bundleArg), "utf8")) as EvidenceBundle;
+      try {
+        const res = await refreshReceipt(config, bundle, submissionId, { timeoutMs: waitSeconds * 1000 });
+        console.log(JSON.stringify(res.receipt, null, 2));
+        console.log(
+          `Receipt saved: ${res.receiptPath} (polls=${res.telemetry.polls}, retryAfterSeen=${res.telemetry.retryAfterSecondsSeen.join(",") || "-"})`
+        );
+      } catch (err) {
+        console.error("Receipt refresh failed:", classifyKeyRecoveryError(err));
+        process.exitCode = 1;
+      }
+      break;
+    }
+
+    case "refresh": {
+      // Re-poll every saved receipt that is still queued/judging.
+      const receiptsDir = resolve(rootDir, "evidence", "receipts");
+      if (!existsSync(receiptsDir)) {
+        console.log("No receipts yet.");
+        return;
+      }
+      const bundlesById = new Map(loadBundles(rootDir).map((b) => [b.id, b]));
+      for (const name of readdirSync(receiptsDir).filter((n) => n.endsWith(".json"))) {
+        const saved = JSON.parse(readFileSync(resolve(receiptsDir, name), "utf8")) as {
+          receipt: import("../shared/types.js").SubmissionReceipt;
+          bundleId?: string;
+        };
+        const r0 = saved.receipt;
+        if (r0.verdict !== "queued") {
+          console.log(`${r0.submissionId} ${r0.marketShortTitle}: ${r0.verdict} ($${r0.judgmentRewardUsdc})`);
+          continue;
+        }
+        const bundle =
+          (saved.bundleId && bundlesById.get(saved.bundleId)) ||
+          [...bundlesById.values()].find(
+            (b) => b.marketAddress.toLowerCase() === r0.marketAddress.toLowerCase()
+          );
+        if (!bundle) {
+          console.log(`${r0.submissionId}: no matching bundle, skipped`);
+          continue;
+        }
+        const res = await refreshReceipt(config, bundle, r0.submissionId, {
+          submittedAtUtc: r0.submittedAtUtc,
+        });
+        const r = res.receipt;
+        console.log(
+          `${r.submissionId} ${r.marketShortTitle}: ${r.verdict} ($${r.judgmentRewardUsdc}) - ${r.rationale.slice(0, 160)}`
+        );
       }
       break;
     }
@@ -223,6 +291,8 @@ async function main(): Promise<void> {
           "  npm run cli -- check [--accept-terms]   Verify API key, /v1/limits, /v1/terms",
           "  npm run cli -- preflight [bundle.json]  Run 5-gate pre-flight validator on bundles",
           "  npm run cli -- submit <bundle> [--live] Submit via @gensyn-ai/gensyn-delphi-sdk (dry-run default)",
+          "  npm run cli -- receipt <bundle> <id> [s] Recover/refresh one live receipt (optional wait seconds)",
+          "  npm run cli -- refresh                  Re-poll every queued receipt",
           "  npm run cli -- audit [--offline]        Run OpenAPI + SDK + markets.json + docs audit",
           "  npm run cli -- feedback [--send]        Validate or POST approved Feedback Bounty reports",
           "  npm run cli -- status                   Print qualification & telemetry summary",

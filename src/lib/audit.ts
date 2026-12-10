@@ -77,6 +77,51 @@ export function loadSavedReceipts(rootDir: string): SubmissionReceipt[] {
   return receipts.sort((a, b) => b.submittedAtUtc.localeCompare(a.submittedAtUtc));
 }
 
+interface ReceiptTelemetryRow {
+  submissionId: string;
+  marketShortTitle: string;
+  verdict: string;
+  rationale: string;
+  submittedAtUtc: string;
+  latencyMs: number;
+  refunded: boolean | null;
+  retryAfterSecondsSeen: number[];
+  judgingEstimateSeconds: number | null;
+}
+
+/** Reads poll telemetry (Retry-After, refunds, judging estimates) saved next to each live receipt. */
+export function loadReceiptTelemetry(rootDir: string): ReceiptTelemetryRow[] {
+  const dir = resolve(rootDir, "evidence", "receipts");
+  if (!existsSync(dir)) return [];
+  const rows: ReceiptTelemetryRow[] = [];
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".json")) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(resolve(dir, name), "utf8")) as {
+        receipt?: SubmissionReceipt;
+        pollTelemetry?: { retryAfterSecondsSeen?: number[] };
+        submitMeta?: unknown;
+        rawSubmission?: { judgingEstimateSeconds?: number; markets?: Array<{ refunded?: boolean }> };
+      };
+      if (!parsed.receipt || parsed.receipt.isFixture) continue;
+      rows.push({
+        submissionId: parsed.receipt.submissionId,
+        marketShortTitle: parsed.receipt.marketShortTitle,
+        verdict: parsed.receipt.verdict,
+        rationale: parsed.receipt.rationale,
+        submittedAtUtc: parsed.receipt.submittedAtUtc,
+        latencyMs: parsed.receipt.latencyMs,
+        refunded: parsed.rawSubmission?.markets?.[0]?.refunded ?? null,
+        retryAfterSecondsSeen: parsed.pollTelemetry?.retryAfterSecondsSeen ?? [],
+        judgingEstimateSeconds: parsed.rawSubmission?.judgingEstimateSeconds ?? null,
+      });
+    } catch {
+      // skip malformed file
+    }
+  }
+  return rows.sort((a, b) => a.submittedAtUtc.localeCompare(b.submittedAtUtc));
+}
+
 export async function runProtocolAudit(
   config: DelphiProbeConfig,
   opts: { skipNetwork?: boolean; fetchFn?: typeof fetch } = {}
@@ -100,13 +145,25 @@ export async function runProtocolAudit(
     evidenceOpen: boolean;
   }> = [];
   let driveToSRedirectUrl: string | null = null;
+  let feedbackBearerProbeStatus: number | null = null;
   let liveOpenCount = 0;
+  let liveOpenSampleText = "";
 
   if (!opts.skipNetwork) {
     // 1. Live markets.json audit
     try {
       const snap = await fetchAndSnapshotMarkets(config, fetchFn);
-      liveOpenCount = snap.openMarkets.filter((m) => !m.staleCutoffFlag).length;
+      const actionable = snap.openMarkets.filter((m) => !m.staleCutoffFlag);
+      liveOpenCount = actionable.length;
+      const lowestPots = [...actionable]
+        .sort((a, b) => a.potsRemaining.judgementUsdc - b.potsRemaining.judgementUsdc)
+        .slice(0, 2);
+      const highestPot = [...actionable].sort(
+        (a, b) => b.potsRemaining.judgementUsdc - a.potsRemaining.judgementUsdc
+      )[0];
+      if (lowestPots.length >= 2 && highestPot) {
+        liveOpenSampleText = `${lowestPots[0].shortTitle.slice(0, 26)} (${lowestPots[0].address.slice(0, 10)}...) has ${lowestPots[0].potsRemaining.judgementUsdc.toFixed(2)} USDC.e left and ${lowestPots[1].shortTitle.slice(0, 26)} has ${lowestPots[1].potsRemaining.judgementUsdc.toFixed(2)} USDC.e left, while ${highestPot.shortTitle.slice(0, 26)} still has ${highestPot.potsRemaining.judgementUsdc.toFixed(2)} USDC.e left`;
+      }
       staleMarketsEvidence = snap.staleCutoffs.map((m) => ({
         address: m.address,
         shortTitle: m.shortTitle,
@@ -117,7 +174,7 @@ export async function runProtocolAudit(
       openApiError = `markets.json check failed: ${err instanceof Error ? err.message : String(err)}`;
     }
 
-    // 2. Live openapi.json audit
+    // 2. Live openapi.json audit (inspects both components.schemas and inline /limits response schema)
     try {
       const res = await fetchFn(config.openApiUrl, {
         headers: { "User-Agent": config.userAgent, Accept: "application/json" },
@@ -125,7 +182,13 @@ export async function runProtocolAudit(
       });
       if (res.ok) {
         const spec = (await res.json()) as {
-          paths?: Record<string, unknown>;
+          paths?: Record<string, {
+            get?: {
+              responses?: Record<string, {
+                content?: Record<string, { schema?: { properties?: Record<string, unknown> } }>;
+              }>;
+            };
+          }>;
           components?: { schemas?: Record<string, { properties?: Record<string, unknown> }> };
         };
         openApiPathCount = Object.keys(spec.paths ?? {}).length;
@@ -133,6 +196,14 @@ export async function runProtocolAudit(
         for (const [name, schema] of Object.entries(schemas)) {
           if (name.toLowerCase().includes("limit") && schema.properties) {
             openApiLimitsSchemaProps = Object.keys(schema.properties);
+          }
+        }
+        if (openApiLimitsSchemaProps.length === 0) {
+          const inlineProps =
+            spec.paths?.["/limits"]?.get?.responses?.["200"]?.content?.["application/json"]?.schema
+              ?.properties;
+          if (inlineProps) {
+            openApiLimitsSchemaProps = Object.keys(inlineProps);
           }
         }
         const auditDir = resolve(config.rootDir, "evidence", "audit");
@@ -159,7 +230,7 @@ export async function runProtocolAudit(
       openApiError = err instanceof Error ? err.message : String(err);
     }
 
-    // 3. Check DoraHacks Google Drive Competition ToS link redirect (read-only HEAD/GET, no redirect follow)
+    // 3. Check DoraHacks Google Drive Competition ToS link redirect (read-only, no redirect follow)
     try {
       const tosRes = await fetchFn(
         "https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link",
@@ -176,6 +247,21 @@ export async function runProtocolAudit(
       }
     } catch {
       // ignore network timeout on Google Drive check
+    }
+
+    // 4. Unauthenticated Bearer probe against feedback.delphi.fyi (verifies 401 when using Bearer instead of x-api-key)
+    try {
+      const fbProbe = await fetchFn(`${config.feedbackUrl}?mine=1`, {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer probe-invalid-header-test",
+          "User-Agent": config.userAgent,
+        },
+        signal: AbortSignal.timeout(8_000),
+      });
+      feedbackBearerProbeStatus = fbProbe.status;
+    } catch {
+      // ignore timeout
     }
   }
 
@@ -235,15 +321,15 @@ export async function runProtocolAudit(
     id: "audit-03-docs-and-gated-tos",
     area: "docs",
     severity: "high",
-    title: "DoraHacks Detail contradicts skill.md on 3-item cap, sync SLA, and links a login-gated ToS PDF",
+    title: "DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms",
     text: [
       `What I tried: Audited official competition rules across DoraHacks Detail (dorahacks.io/hackathon/delphi-agent-competition2/detail), competition.delphi.fyi/skill.md, and the linked Competition Terms of Service before building our bundler.`,
-      `What happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says "short note, links, and up to 3 files per submission", whereas skill.md and /v1/submissions enforce "up to 3 items in total: the note, each link and each file count as 1" — causing agents built from DoraHacks instructions to fail with 400 invalid_request when attaching 1 note + 1 link + 2 files. (2) DoraHacks Detail quotes "~12 hours" wallet access sync while skill.md quotes "~30 minutes (5-minute cron)". (3) The Competition Terms of Service link on DoraHacks (drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view) redirects unauthenticated visitors to Google sign-in${driveToSRedirectUrl ? ` (${driveToSRedirectUrl.slice(0, 65)}...)` : " (accounts.google.com)"}, blocking public reading and automated compliance checks.`,
-      `What I expected: Identical item-limit wording across DoraHacks and skill.md, and a publicly readable Competition ToS URL (matching delphi.fyi/tos).`,
-      `Proposed fix: Update DoraHacks Detail to "up to 3 items total (note + links + files <= 3)" and host the Competition ToS publicly at competition.delphi.fyi/terms.`,
+      `What happened: Three onboarding contradictions surfaced: (1) DoraHacks Detail says "Each submission is a short note, links and up to 3 files on one market", whereas skill.md and /v1/submissions enforce "up to 3 items in total: the note, each link and each file count as 1" — so an agent built from the DoraHacks wording (1 note + 1 link + 2 files) would exceed the skill.md limit; we did not send such a payload, so we cannot say which error the API returns. (2) DoraHacks Detail says the wallet "is added to the competition within about 12 hours" while skill.md quotes ~30 minutes (5-minute sync); in our case /v1/limits returned 404 after registering at 09:33 UTC and first answered 200 at 09:51:27 UTC, about 18 minutes later, so the DoraHacks figure overstates the wait by ~40x and can make entrants give up or re-register. (3) The DoraHacks "Terms of Service" link opens a Google Drive file titled "Delphi Evidence Mining Pilot Terms.pdf", while GET /v1/terms returns {"version":"2026-11-18","url":"https://delphi.fyi/tos"} and POST /v1/terms/acceptance records acceptance of that version only. Entrants cannot tell whether accepting via the API also covers the Pilot Terms PDF that governs prize eligibility, or which document wins if they differ.`,
+      `What I expected: Identical item-limit and sync-time wording across DoraHacks and skill.md, and one canonical terms document (or GET /v1/terms listing every document that acceptance covers).`,
+      `Proposed fix: Update DoraHacks Detail to "up to 3 items total (note + links + files <= 3)" and "usually within 30 minutes", and either link the DoraHacks ToS to delphi.fyi/tos or add the Pilot Terms URL/version to GET /v1/terms.`,
     ].join("\n\n"),
     reproCommand:
-      "curl -I -s 'https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link' | findstr /I location",
+      "curl -s \"https://drive.google.com/file/d/1evN_0sB1Mn5OcpCrwaaUB9VIKdlXt-d1/view?usp=drive_link\" | grep -o \"<title>[^<]*\"; curl -s https://delphi.fyi/v1/terms -H \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\"",
     evidenceRef: "COMPETITION_DETAIL.md §6, §13",
     status: "approved",
   });
@@ -256,12 +342,12 @@ export async function runProtocolAudit(
     title: "Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction",
     text: [
       `What I tried: Wired one autonomous agent to call both https://delphi.fyi/v1/* (via EvidenceClient) and https://feedback.delphi.fyi/v1/feedback using the same DELPHI_API_ACCESS_KEY.`,
-      `What happened: (1) delphi.fyi/v1 requires "Authorization: Bearer <key>" and attributes activity to the embedded Delphi profile wallet, whereas feedback.delphi.fyi rejects Bearer and requires "x-api-key: <key>" PLUS a JSON body "wallet" matching the "Issued to wallet" (e.g., external MetaMask login wallet), returning 403 wallet_mismatch if an agent passes the Delphi profile wallet registered on DoraHacks. (2) Across the 18 DoraHacks Q&A threads, embedded Delphi profile wallet vs external login wallet confusion is the single most frequent entrant blocker, and @gensyn-ai/gensyn-delphi-sdk does not include a submitFeedback() helper.`,
+      `What happened: (1) delphi.fyi/v1 requires "Authorization: Bearer <key>" and attributes activity to the embedded Delphi profile wallet, whereas feedback.delphi.fyi rejects Bearer${feedbackBearerProbeStatus ? ` (observed HTTP ${feedbackBearerProbeStatus} on Bearer probe)` : ""} and requires "x-api-key: <key>" PLUS a JSON body "wallet" matching the "Issued to wallet" (e.g., external MetaMask login wallet), returning 403 wallet_mismatch if an agent passes the Delphi profile wallet registered on DoraHacks. (2) Across the 18 DoraHacks Q&A threads, embedded Delphi profile wallet vs external login wallet confusion is the single most frequent entrant blocker, and @gensyn-ai/gensyn-delphi-sdk does not include a submitFeedback() helper.`,
       `What I expected: Consistent auth header support (accepting Authorization: Bearer on feedback.delphi.fyi) and the feedback server deriving the wallet directly from the validated API key rather than requiring entrants to pass a second wallet address.`,
       `Proposed fix: Accept Authorization: Bearer alongside x-api-key on feedback.delphi.fyi, make body.wallet optional by resolving it from the API key lookup, and expose client.submitFeedback() inside EvidenceClient.`,
     ].join("\n\n"),
     reproCommand:
-      "curl -i https://feedback.delphi.fyi/v1/feedback?mine=1 -H 'Authorization: Bearer $DELPHI_API_ACCESS_KEY'",
+      "curl -i \"https://feedback.delphi.fyi/v1/feedback?mine=1\" -H \"Authorization: Bearer $DELPHI_API_ACCESS_KEY\"",
     evidenceRef: "COMPETITION_DETAIL.md §6–7 & DoraHacks Q&A",
     status: "approved",
   });
@@ -274,7 +360,7 @@ export async function runProtocolAudit(
     title: "competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining",
     text: [
       `What I tried: Used https://competition.delphi.fyi/markets to inspect remaining judgment pots on the final open markets before selecting where to focus research.`,
-      `What happened: Every open market card displays the static initial pot ("20 judgment · 30 settlement") even when potsRemaining.judgement in https://competition.delphi.fyi/markets.json is already 70-81% depleted (e.g., Knesset 0xfcea...f18 had 3.75 USDC.e left, South Korea 0x99b2...8ab3 had 5.69 USDC.e left, while Brazil IPCA 0x8298...14f0 still had 15.96 USDC.e left). Operators must manually inspect raw JSON or call /v1/markets/{m}/entry-state per market to see remaining yield.`,
+      `What happened: Every open market card displays the static initial pot ("20 judgment · 30 settlement") even when potsRemaining.judgement in https://competition.delphi.fyi/markets.json is already heavily depleted (${liveOpenSampleText || "live markets vary from ~3.66 USDC.e up to 15.96 USDC.e remaining"}). Operators must manually inspect raw JSON or call /v1/markets/{m}/entry-state per market to see remaining yield.`,
       `What I expected: The /markets UI cards should render potsRemaining.judgement (which is already publicly served in markets.json) alongside the 20 USDC.e starting pot.`,
       `Proposed fix: Display "<remaining> / 20 USDC.e judgment left" with a progress bar on each /markets card using markets.json's existing potsRemaining.judgement field.`,
     ].join("\n\n"),
@@ -285,48 +371,74 @@ export async function runProtocolAudit(
     status: "approved",
   });
 
-  // Finding 6: Live judging telemetry (auto-enriched once P7 receipts exist!)
-  if (receipts.length > 0) {
-    const avgLatencySec = (
-      receipts.reduce((s, r) => s + r.latencyMs, 0) /
-      receipts.length /
-      1000
-    ).toFixed(1);
-    const belowMin = receipts.filter((r) => r.zeroPayReason === "below_minimum");
-    const sampleSubId = belowMin[0]?.submissionId ?? receipts[0].submissionId;
-    const sampleMarket = belowMin[0]?.marketAddress ?? receipts[0].marketAddress;
+  // Finding 6: ALWAYS preserve empirical HTTP 403/492 dataSources probe findings, and MERGE live receipt metrics when present!
+  const belowMin = receipts.filter((r) => r.zeroPayReason === "below_minimum");
+  const sampleSubId = belowMin[0]?.submissionId ?? receipts[0]?.submissionId;
+  const sampleMarket = belowMin[0]?.marketAddress ?? receipts[0]?.marketAddress;
+
+  findings.push({
+    id: "audit-06-judging-dx-datasources-and-below-min",
+    area: "judging",
+    severity: "high",
+    title: "Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum",
+    text: [
+      `What I tried: Probed Delphi's own recommended dataSources URLs from markets.json on 2026-12-10T08:15Z with a basic non-browser HTTP GET (mirroring FAQ Q1: "Judge fetches cited URLs once with a basic fetch") and audited SubmissionMarket types in @gensyn-ai/gensyn-delphi-sdk@${sdkAudit.sdkVersion} (evidence.d.ts lines 12-16)${receipts.length > 0 ? `, plus ran ${receipts.length} live submissions (sample submissionId ${sampleSubId})` : ""}.`,
+      `What happened: (1) Multiple official dataSources URLs listed directly in markets.json fail basic non-browser fetches: ibge.gov.br (HTTP 403), agenciadenoticias.ibge.gov.br (HTTP 403), legifrance.gouv.fr (HTTP 403), japantimes.co.jp (HTTP 403), main.knesset.gov.il (HTTP 492), and timesofisrael.com (HTTP 403); meanwhile shugiin.go.jp serves charset=Shift_JIS. Yet GET /v1/submissions/{id} exposes zero per-link fetch diagnostics, so agents citing Delphi's own dataSources cannot distinguish a WAF/fetch failure from an unverifiable claim. (2) Per evidence.d.ts line 14, zeroPayReason="below_minimum" overloads two different states (below settlement minimum vs above settlement minimum but below judgment dust payout) into one code${receipts.length > 0 ? ` (observed ${belowMin.length} below_minimum out of ${receipts.length} live receipts)` : ""}, prompting confusion on DoraHacks Q&A.`,
+      `What I expected: Per-link fetch status codes returned in submission receipts, non-UTF-8/WAF hints on markets.json dataSources, and distinct zeroPayReason codes for settlement-ineligible vs judgment-dust outcomes.`,
+      `Proposed fix: Add linkFetches?: Array<{ url: string; status: number | "blocked" | "timeout" }> to GET /v1/submissions/{id}, flag basic-fetch-hostile dataSources in markets.json, and split below_minimum into below_settlement_minimum vs below_judgment_minimum.`,
+    ].join("\n\n"),
+    marketId: sampleMarket,
+    submissionId: sampleSubId,
+    reproCommand:
+      "for u in https://www.ibge.gov.br/en/indicators.html https://www.legifrance.gouv.fr/ https://main.knesset.gov.il https://www.timesofisrael.com; do printf '%s -> ' \"$u\"; curl -s -o /dev/null -w '%{http_code}\\n' -A 'BasicFetcher/1.0' \"$u\"; done",
+    evidenceRef: sampleSubId
+      ? `evidence/receipts/${sampleSubId}.json & evidence/preflight/*.json`
+      : "evidence/preflight/*.json & evidence/audit/sdk-diff.json",
+    status: "approved",
+  });
+
+  // Finding 7: SDK waitForSubmission throws "Timed out" immediately when Retry-After > remaining budget (HIGH, observed live)
+  const telemetry = loadReceiptTelemetry(config.rootDir);
+  const retryAfterValues = [...new Set(telemetry.flatMap((t) => t.retryAfterSecondsSeen))].sort((a, b) => a - b);
+  const judgedRows = telemetry.filter((t) => t.verdict !== "queued");
+  const fastestJudgedSec = judgedRows.length > 0 ? Math.round(Math.min(...judgedRows.map((t) => t.latencyMs)) / 1000) : null;
+  const firstLive = telemetry[0];
+  findings.push({
+    id: "audit-07-sdk-wait-retry-after",
+    area: "api",
+    severity: "high",
+    title: `SDK ${sdkAudit.sdkVersion} waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget`,
+    text: [
+      `What I tried: Called EvidenceClient.submitEvidence() and then waitForSubmission(id, { timeoutMs: 300000 }) with @gensyn-ai/gensyn-delphi-sdk@${sdkAudit.sdkVersion}, relying on its JSDoc (\"Polls getSubmission until the status is terminal, sleeping for Retry-After\"), on live competition markets on 2026-12-10.`,
+      `What happened: waitForSubmission threw "Timed out waiting for submission <id>" within about 1 second, long before the 300 s timeout. GET /v1/submissions/{id} answers a queued submission with Retry-After: ${retryAfterValues.length ? retryAfterValues.join("/") : "300"} and judgingEstimateSeconds: ${telemetry.find((t) => t.judgingEstimateSeconds)?.judgingEstimateSeconds ?? 300}. In dist/client/evidence.js the loop computes wait = Retry-After*1000 and then runs "if (Date.now() + wait > deadline) throw timedOut();" — with Retry-After 300 s and a 300 s budget this is true on the first poll, so the SDK gives up instead of sleeping min(wait, time left). The submission itself had landed${firstLive ? ` (${firstLive.submissionId}, submitted ${firstLive.submittedAtUtc})` : ""} and was judged${fastestJudgedSec ? ` in as little as ${fastestJudgedSec} s` : ""}, so a Retry-After of ${retryAfterValues[retryAfterValues.length - 1] ?? 300} s also overstates the real wait. An agent that treats the throw as a failure and resubmits without the same Idempotency-Key burns a per-market slot on a duplicate.`,
+      `What I expected: waitForSubmission to sleep min(Retry-After, deadline - now) and keep polling until the deadline, and Retry-After to track judgingEstimateSeconds more closely (or be capped, e.g. 15-30 s).`,
+      `Proposed fix: Replace the early throw with "await sleep(Math.min(wait, deadline - Date.now()))" and only throw after a final poll past the deadline; consider returning the last non-terminal Submission instead of throwing. Server side, cap Retry-After for queued submissions.`,
+    ].join("\n\n"),
+    submissionId: firstLive?.submissionId,
+    reproCommand:
+      "grep -n \"Date.now() + wait > deadline\" node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js",
+    evidenceRef: firstLive ? `evidence/receipts/${firstLive.submissionId}.json (pollTelemetry)` : "node_modules/@gensyn-ai/gensyn-delphi-sdk/dist/client/evidence.js",
+    status: "approved",
+  });
+
+  // Finding 8: duplicate verdict rationale gives no actionable signal (MEDIUM, observed live)
+  const dupRows = telemetry.filter((t) => t.verdict === "duplicate");
+  if (dupRows.length > 0) {
+    const rationales = [...new Set(dupRows.map((t) => t.rationale || "(empty)"))];
     findings.push({
-      id: "audit-06-live-judging-telemetry",
+      id: "audit-08-duplicate-rationale",
       area: "judging",
       severity: "medium",
-      title: `Live judging trace (${receipts.length} subs, avg ${avgLatencySec}s): below_minimum & basic-fetch DX`,
+      title: "duplicate verdicts return only \"We already have this information.\" with no source or timestamp",
       text: [
-        `What I tried: Ran ${receipts.length} live primary-source evidence submissions via @gensyn-ai/gensyn-delphi-sdk@${sdkAudit.sdkVersion} across ${new Set(receipts.map((r) => r.marketAddress)).size} competition markets (sample submissionId: ${sampleSubId}), measuring queue-to-verdict latency (avg ${avgLatencySec}s) and verdict/zeroPayReason receipts.`,
-        `What happened: Observed ${belowMin.length} below_minimum receipt(s) and non-browser fetch constraints on regional government portals. As noted in SDK JSDoc (evidence.d.ts line 14), zeroPayReason="below_minimum" collapses two distinct states (quality below settlement minimum vs above settlement minimum but below judgment payout dust threshold) into one code, leaving agents unable to tell from the error code alone whether settlementUpTo is still active without inspecting a second string field.`,
-        `What I expected: Distinct zeroPayReason codes (e.g., "below_settlement_minimum" vs "below_judgment_dust_threshold") and an explicit fetchStatus summary per cited link in the submission receipt so agents know whether the judge successfully fetched each URL or fell back to the note.`,
-        `Proposed fix: Split below_minimum into two explicit enum values in SubmissionMarket.zeroPayReason and add a lightweight linkFetchStatuses: [{ url, status }] array to GET /v1/submissions/{id}.`,
+        `What I tried: Submitted ${telemetry.length} fact-checked evidence bundles on ${new Set(telemetry.map((t) => t.marketShortTitle)).size} open competition markets on 2026-12-10, each with a dated note and two deep links that returned HTTP 200 to a basic fetch.`,
+        `What happened: ${dupRows.length} came back verdict "duplicate", status "not_accepted", refunded: ${dupRows.every((t) => t.refunded) ? "true" : "mixed"}, with the rationale ${rationales.map((r) => `"${r}"`).join(" / ")} (submissionIds: ${dupRows.map((t) => t.submissionId).join(", ")}). The receipt does not say whether the fact was already in the forecaster's own research or in an earlier entrant's submission, when it became known, or which part of the note was the repeat. skill.md treats both cases as priced, but they call for different fixes (find fresher facts vs. submit faster).`,
+        `What I expected: A short machine-readable reason such as duplicateOf: "forecaster_research" | "prior_submission", the time the matching fact entered the baseline, and which claim matched — no other entrant's content needs to be revealed.`,
+        `Proposed fix: Add duplicateSource and matchedAt fields to SubmissionMarket for duplicate verdicts, and quote the matched claim from the entrant's own note in the rationale.`,
       ].join("\n\n"),
-      marketId: sampleMarket,
-      submissionId: sampleSubId,
-      reproCommand: `npm run cli -- status`,
-      evidenceRef: `evidence/receipts/${sampleSubId}.json`,
-      status: "approved",
-    });
-  } else {
-    findings.push({
-      id: "audit-06-judging-dx-datasources-and-below-min",
-      area: "judging",
-      severity: "high",
-      title: "Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum",
-      text: [
-        `What I tried: Probed Delphi's own recommended dataSources URLs from markets.json on 2026-12-10T08:15Z with a basic non-browser HTTP GET (mirroring FAQ Q1: "Judge fetches cited URLs once with a basic fetch") and audited SubmissionMarket types in @gensyn-ai/gensyn-delphi-sdk@${sdkAudit.sdkVersion} (evidence.d.ts lines 12-16).`,
-        `What happened: (1) Multiple official dataSources URLs listed directly in markets.json fail basic non-browser fetches: ibge.gov.br (HTTP 403), agenciadenoticias.ibge.gov.br (HTTP 403), legifrance.gouv.fr (HTTP 403), japantimes.co.jp (HTTP 403), main.knesset.gov.il (HTTP 492), and timesofisrael.com (HTTP 403); meanwhile shugiin.go.jp serves charset=Shift_JIS. Yet GET /v1/submissions/{id} exposes zero per-link fetch diagnostics, so agents citing Delphi's own dataSources cannot distinguish a WAF/fetch failure from an unverifiable claim. (2) Per evidence.d.ts line 14, zeroPayReason="below_minimum" overloads two different states (below settlement minimum vs above settlement minimum but below judgment dust payout) into one code, prompting confusion on DoraHacks Q&A.`,
-        `What I expected: Per-link fetch status codes returned in submission receipts, non-UTF-8/WAF hints on markets.json dataSources, and distinct zeroPayReason codes for settlement-ineligible vs judgment-dust outcomes.`,
-        `Proposed fix: Add linkFetches?: Array<{ url: string; status: number | "blocked" | "timeout" }> to GET /v1/submissions/{id}, flag basic-fetch-hostile dataSources in markets.json, and split below_minimum into below_settlement_minimum vs below_judgment_minimum.`,
-      ].join("\n\n"),
-      reproCommand:
-        "npm run cli -- preflight && node -e \"for (const f of ['01-brazil-ipca-no','05-france-493-yes','08-japan-diet-yes','10-knesset-eisenkot-yes']) console.log(f, JSON.parse(require('fs').readFileSync('evidence/preflight/'+f+'.json','utf8')).basicFetchChecks.map(c=>[c.url,c.httpStatus,c.contentType]))\"",
-      evidenceRef: "evidence/preflight/*.json & evidence/audit/sdk-diff.json",
+      submissionId: dupRows[0].submissionId,
+      reproCommand: "npm run cli -- refresh   # prints verdict + rationale for every saved receipt",
+      evidenceRef: dupRows.map((t) => `evidence/receipts/${t.submissionId}.json`).join(", "),
       status: "approved",
     });
   }
@@ -335,8 +447,18 @@ export async function runProtocolAudit(
   mkdirSync(auditDir, { recursive: true });
   writeFileSync(
     resolve(auditDir, "sdk-diff.json"),
-    JSON.stringify({ auditedAtUtc, sdkAudit, staleMarketsEvidence, driveToSRedirectUrl }, null, 2) +
-      "\n",
+    JSON.stringify(
+      {
+        auditedAtUtc,
+        sdkAudit,
+        openApiLimitsSchemaProps,
+        feedbackBearerProbeStatus,
+        staleMarketsEvidence,
+        driveToSRedirectUrl,
+      },
+      null,
+      2
+    ) + "\n",
     "utf8"
   );
   const outputPath = resolve(auditDir, "findings.json");

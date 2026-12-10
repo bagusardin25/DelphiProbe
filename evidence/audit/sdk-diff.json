@@ -1,5 +1,5 @@
 {
-  "auditedAtUtc": "2026-12-10T08:17:30.898Z",
+  "auditedAtUtc": "2026-12-10T10:11:35.771Z",
   "sdkAudit": {
     "sdkVersion": "2.6.2",
     "missingLimitsFields": [
@@ -14,8 +14,21 @@
     "html403MisclassifiedAsServerError": true,
     "validatesThreeItemCapClientSide": false,
     "openApiPathCount": 7,
-    "openApiCheckedAtUtc": "2026-12-10T08:17:30.898Z"
+    "openApiCheckedAtUtc": "2026-12-10T10:11:35.771Z"
   },
+  "openApiLimitsSchemaProps": [
+    "submitsPerHour",
+    "submissionsPerMarket",
+    "submitsLeftThisHour",
+    "hourEndsAt",
+    "dailyCapLeft",
+    "dailyCapResetAt",
+    "duplicateRefundsLeft",
+    "duplicateRefundsResetAt",
+    "standing",
+    "requestId"
+  ],
+  "feedbackBearerProbeStatus": 401,
   "staleMarketsEvidence": [],
   "driveToSRedirectUrl": null
 }

@@ -5,12 +5,12 @@
   "direction": "YES",
   "primaryLanguage": "EN / GitHub",
   "sourceTier": "technical_release",
-  "note": "In addition to v26.14.0 (2026-11-30), the Node.js Release Working Group published Node.js v26.15.0 ('Lithium' LTS) on 2026-12-09 as a security release patching high-severity vulnerabilities across http2, tls, crypto, and net (including CVE-2026-143941 and CVE-2026-143942). Both v26.14.0 and v26.15.0 appear in the official release index prior to Dec 11, 2026, confirming resolution to YES.",
+  "note": "Separately from v26.14.0, Node.js shipped v26.15.0 'Lithium' (LTS) as a security release. The official nodejs.org release post (dated 2026-12-09, releaser @aduh95) and the GitHub release tag v26.15.0 (published 2026-12-09 08:56 UTC) list fixes rated High for CVE-2026-143941 (http2), CVE-2026-143942 (tls), CVE-2026-143943 (tls) and CVE-2026-143948 (crypto), plus several Medium-rated http2/tls fixes. nodejs.org/dist/index.json lists v26.15.0 with \"date\": \"2026-12-07\" and \"security\": true. Because v26.15.0 is later than v26.14.0 and dated before 2026-12-11, the index already holds a second qualifying release, so the condition stays met even if any single entry were disputed.",
   "links": [
-    "https://github.com/nodejs/node/releases",
-    "https://nodejs.org/dist/index.json"
+    "https://nodejs.org/en/blog/release/v26.15.0",
+    "https://github.com/nodejs/node/releases/tag/v26.15.0"
   ],
   "files": [],
-  "idempotencyKey": "delphiprobe-20261210-nodejs-02",
-  "createdAtUtc": "2026-12-10T08:12:15.000Z"
+  "idempotencyKey": "delphiprobe-20261210-nodejs-02b",
+  "createdAtUtc": "2026-12-10T10:05:00.000Z"
 }

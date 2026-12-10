@@ -5,11 +5,12 @@
   "direction": "YES",
   "primaryLanguage": "FR",
   "sourceTier": "legislative_record",
-  "note": "Official Assemblee nationale parliamentary records confirm that following PM Sebastien Lecornu's 2026-12-08 invocation of Article 49.3 on the 2027 PLFSS, two motions de censure were formally filed on Dec 8, 2026: (1) at 16:45 CET by Mathilde Panot, Cyrielle Chatelain, Stephane Peu, and 115 deputies (LFI, Ecologistes, GDR), and (2) at 19:45 CET by Boris Vallaud and 59 deputies (Socialistes et apparentes), with public debate and vote scheduled for Friday, 2026-12-11 at 09:00 CET. Motions de censure under Art. 49.3 can only be triggered after a formal 49.3 engagement, independently verifying the YES outcome.",
+  "note": "Two motions de censure were filed at the Assemblee nationale on 2026-12-08 under Article 49, alinea 3, in response to the government's 49.3 on Part 1 of the 2027 PLFSS (text no. 3488). Official AN document MIONANR5L17B3488-N25, timed 8 December 2026 at 16:45 Paris time (15:45 UTC), is presented by Mathilde Panot, Cyrielle Chatelain, Stephane Peu and 115 colleagues; it states that the government used 49.3 to force through the first part of the social security financing bill and names Sebastien Lecornu. Document MIONANR5L17B3488-N26, timed 8 December 2026 at 19:45 Paris time (18:45 UTC), is presented by Boris Vallaud and 59 colleagues of the Socialistes et apparentes group. A motion de censure under Article 49, alinea 3 can only be filed after the government engages its responsibility on a text, so these two official filings independently confirm that 49.3 was invoked on the 2027 PLFSS on 2026-12-08, inside the 2026-11-28 to 2026-12-11 window.",
   "links": [
-    "https://www.assemblee-nationale.fr/"
+    "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N25.html",
+    "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html"
   ],
   "files": [],
-  "idempotencyKey": "delphiprobe-20261210-fr-493-02",
-  "createdAtUtc": "2026-12-10T08:12:25.000Z"
+  "idempotencyKey": "delphiprobe-20261210-fr-493-02b",
+  "createdAtUtc": "2026-12-10T10:05:00.000Z"
 }

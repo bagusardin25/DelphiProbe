@@ -3,36 +3,54 @@
   "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
   "marketShortTitle": "France Article 49.3 on 2027 PLFSS",
   "direction": "YES",
-  "checkedAtUtc": "2026-12-10T08:14:58.618Z",
+  "checkedAtUtc": "2026-12-10T10:05:24.582Z",
   "passed": true,
-  "itemCount": 2,
+  "itemCount": 3,
   "maxItems": 3,
-  "noteChars": 612,
+  "noteChars": 955,
   "maxNoteChars": 8000,
   "gates": [
     {
       "key": "item_cap",
       "label": "Total Item Cap (<= 3)",
       "status": "pass",
-      "detail": "1 note + 1 links + 0 files = 2/3 items (compliant with skill.md)."
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
     },
     {
       "key": "note_length",
       "label": "Note Length (<= 8,000 chars)",
       "status": "pass",
-      "detail": "612/8,000 chars; dated primary facts detected."
+      "detail": "955/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
     },
     {
       "key": "basic_fetch",
       "label": "Non-Browser Basic Fetch",
       "status": "pass",
-      "detail": "1/1 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "Max similarity 6% vs 05-france-493-yes; no shared links."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "835 min left before evidence cutoff 2026-12-10T23:59:59.000Z."
     },
     {
       "key": "directional_lock",
       "label": "1-Side Directional Lock",
       "status": "pass",
-      "detail": "Market 0x10f7f232... is unlocked; will lock to YES on submit."
+      "detail": "Matches locked direction YES on 0x10f7f232... (0 opposing-side cancellations)."
     },
     {
       "key": "waf_and_rules",
@@ -43,14 +61,23 @@
   ],
   "basicFetchChecks": [
     {
-      "url": "https://www.assemblee-nationale.fr/",
+      "url": "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N25.html",
       "httpStatus": 200,
       "reachable": true,
       "jsWallSuspected": false,
       "contentType": "text/html; charset=UTF-8",
-      "latencyMs": 404,
+      "latencyMs": 1403,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 298,
       "note": "HTTP 200 readable by basic non-browser fetcher."
     }
   ],
-  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-02."
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fr-493-02b."
 }

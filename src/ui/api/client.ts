@@ -3,7 +3,8 @@ import type { DataMode, OpsSnapshot } from "../../shared/types";
 
 export type SimulatedUiState = "normal" | "loading" | "empty" | "error";
 
-const DEFAULT_USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
+// Default to the real /api/snapshot (live Mainnet receipts); set VITE_USE_MOCK=true to start on the labelled demo fixture.
+const DEFAULT_USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));

@@ -74,7 +74,15 @@ export interface BasicFetchCheck {
 }
 
 export interface PreflightGate {
-  key: "item_cap" | "note_length" | "basic_fetch" | "directional_lock" | "waf_and_rules";
+  key:
+    | "item_cap"
+    | "note_length"
+    | "root_url"
+    | "basic_fetch"
+    | "near_duplicate"
+    | "cutoff_guard"
+    | "directional_lock"
+    | "waf_and_rules";
   label: string;
   status: "pass" | "warn" | "fail";
   detail: string;
@@ -105,7 +113,7 @@ export interface SubmissionReceipt {
   judgedAtUtc: string | null;
   latencyMs: number;
   httpStatus: number;
-  verdict: "accepted" | "duplicate" | "unverifiable" | "below_minimum" | "queued" | "manipulation";
+  verdict: "accepted" | "duplicate" | "unverifiable" | "below_minimum" | "rejected" | "queued" | "manipulation";
   rationale: string;
   zeroPayReason: string | null;
   judgmentRewardUsdc: number;

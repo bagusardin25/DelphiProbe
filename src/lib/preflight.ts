@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import type {
   BasicFetchCheck,
@@ -60,6 +60,78 @@ export function canonicalizeUrl(rawUrl: string): string {
   ];
   for (const p of stripParams) u.searchParams.delete(p);
   return u.toString();
+}
+
+const GENERIC_SEGMENT =
+  /^(internet|html|pages?|portal|landingpage|home|main|start|default|welcome|index(_[a-z]{1,3})?|[a-z]{2}(-[a-z]{2})?)(\.(do|nsf|html?|php|aspx?|jsp))?$/i;
+
+/**
+ * True when a URL is a site root or a generic landing page (e.g. `/`, `/en/`,
+ * `/en/main.do`, `/internet/index.nsf/html/index_e.htm`): every path segment is
+ * a generic token. The AI judge cannot verify a dated fact from a homepage.
+ * Query-addressed records (`?id=...`) count as deep.
+ */
+export function isRootOrLandingUrl(rawUrl: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(rawUrl.trim());
+  } catch {
+    return false;
+  }
+  if (u.search.length > 1) return false;
+  const segments = u.pathname.split("/").filter(Boolean);
+  return segments.every((seg) => GENERIC_SEGMENT.test(decodeURIComponent(seg)));
+}
+
+function shingles(text: string, size = 3): Set<string> {
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9.%\s-]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  const out = new Set<string>();
+  for (let i = 0; i + size <= words.length; i += 1) out.add(words.slice(i, i + size).join(" "));
+  return out;
+}
+
+/** Jaccard similarity of word 3-shingles (0 = unrelated, 1 = identical). */
+export function noteSimilarity(a: string, b: string): number {
+  const sa = shingles(a);
+  const sb = shingles(b);
+  if (sa.size === 0 || sb.size === 0) return 0;
+  let inter = 0;
+  for (const x of sa) if (sb.has(x)) inter += 1;
+  return inter / (sa.size + sb.size - inter);
+}
+
+function safeCanonical(url: string): string {
+  try {
+    const u = new URL(canonicalizeUrl(url));
+    u.hash = "";
+    return u.toString().replace(/\/$/, "").toLowerCase();
+  } catch {
+    return url.trim().toLowerCase();
+  }
+}
+
+export const NEAR_DUP_FAIL = 0.45;
+export const NEAR_DUP_WARN = 0.25;
+
+/** Reads the cached markets snapshot to find a market's evidence cutoff (no network). */
+export function lookupCachedCutoff(rootDir: string, marketAddress: string): string | null {
+  const snapPath = resolve(rootDir, "evidence", "markets", "latest.json");
+  if (!existsSync(snapPath)) return null;
+  try {
+    const snap = JSON.parse(readFileSync(snapPath, "utf8")) as {
+      allMarkets?: Array<{ address: string; evidenceCutoffAt?: string }>;
+      openMarkets?: Array<{ address: string; evidenceCutoffAt?: string }>;
+    };
+    const all = [...(snap.openMarkets ?? []), ...(snap.allMarkets ?? [])];
+    const hit = all.find((m) => m.address?.toLowerCase() === marketAddress.toLowerCase());
+    return hit?.evidenceCutoffAt ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function runBasicFetchProbe(
@@ -150,6 +222,12 @@ export interface PreflightOptions {
   skipNetworkFetch?: boolean;
   fetchFn?: typeof fetch;
   saveReport?: boolean;
+  /** Other local bundles, checked for same-market near-duplicates and shared links. */
+  peerBundles?: EvidenceBundle[];
+  /** Evidence cutoff override; defaults to the cached evidence/markets/latest.json value. */
+  marketCutoffAtUtc?: string | null;
+  /** Clock override for tests. */
+  nowMs?: number;
 }
 
 export async function runPreflight(
@@ -237,6 +315,31 @@ export async function runPreflight(
     });
   }
 
+  // Gate 2b: Root homepage / landing page check (judge needs a dated, specific page)
+  const rootLinks = links.filter((l) => isRootOrLandingUrl(l));
+  if (links.length === 0) {
+    gates.push({
+      key: "root_url",
+      label: "Deep Source Links (no homepages)",
+      status: "pass",
+      detail: "No links to check.",
+    });
+  } else if (rootLinks.length > 0) {
+    gates.push({
+      key: "root_url",
+      label: "Deep Source Links (no homepages)",
+      status: "fail",
+      detail: `${rootLinks.length}/${links.length} link(s) are a site root or generic landing page (${rootLinks.join(", ")}). Replace with the dated article, record, release or dataset URL that states the fact.`,
+    });
+  } else {
+    gates.push({
+      key: "root_url",
+      label: "Deep Source Links (no homepages)",
+      status: "pass",
+      detail: `${links.length}/${links.length} link(s) point to a specific page, record or dataset.`,
+    });
+  }
+
   // Gate 3: Non-Browser Basic-Fetch Check (FAQ Q1)
   const basicFetchChecks: BasicFetchCheck[] = [];
   if (links.length === 0) {
@@ -272,12 +375,20 @@ export async function runPreflight(
       basicFetchChecks.push(await runBasicFetchProbe(url, options.fetchFn ?? fetch));
     }
     const unreachable = basicFetchChecks.filter((c) => !c.reachable);
+    const allBlocked = unreachable.length === links.length;
     if (unreachable.length === 0) {
       gates.push({
         key: "basic_fetch",
         label: "Non-Browser Basic Fetch",
         status: "pass",
         detail: `${links.length}/${links.length} URL(s) returned readable HTTP 2xx on basic non-browser fetch.`,
+      });
+    } else if (allBlocked && files.length === 0) {
+      gates.push({
+        key: "basic_fetch",
+        label: "Non-Browser Basic Fetch",
+        status: "fail",
+        detail: `${unreachable.length}/${links.length} URL(s) failed basic fetch and no attachment is included. The judge cannot open any source, so the note alone is unverifiable — add a reachable primary link or attach the PDF/screenshot.`,
       });
     } else if (noteChars >= 180 || files.length > 0) {
       gates.push({
@@ -294,6 +405,81 @@ export async function runPreflight(
         detail: `${unreachable.length}/${links.length} URL(s) failed basic fetch AND note is too short (${noteChars} chars) with no attachment. High risk of \`unverifiable\` verdict.`,
       });
     }
+  }
+
+  // Gate 3b: Near-duplicate check against other local bundles on the same market
+  const peers = (options.peerBundles ?? []).filter(
+    (p) => p.id !== bundle.id && p.marketAddress.toLowerCase() === bundle.marketAddress.toLowerCase()
+  );
+  const myLinks = new Set(links.map(safeCanonical));
+  let worst: { id: string; sim: number; shared: string[]; risk: number } | null = null;
+  for (const peer of peers) {
+    const sim = noteSimilarity(noteTrimmed, peer.note ?? "");
+    const shared = (peer.links ?? []).map(safeCanonical).filter((l) => myLinks.has(l));
+    const risk = shared.length > 0 ? 2 : sim; // a shared source outranks any text similarity
+    if (!worst || risk > worst.risk) worst = { id: peer.id, sim, shared, risk };
+  }
+  if (!worst) {
+    gates.push({
+      key: "near_duplicate",
+      label: "Near-Duplicate vs Own Bundles",
+      status: "pass",
+      detail: peers.length === 0 ? "No other local bundle targets this market." : "No overlap with other bundles on this market.",
+    });
+  } else if (worst.shared.length > 0 || worst.sim >= NEAR_DUP_FAIL) {
+    gates.push({
+      key: "near_duplicate",
+      label: "Near-Duplicate vs Own Bundles",
+      status: "fail",
+      detail: worst.shared.length > 0
+        ? `Shares ${worst.shared.length} source link(s) with ${worst.id} on the same market (${worst.shared.join(", ")}). A repeated source is judged duplicate — cite a different primary record.`
+        : `Note is ${(worst.sim * 100).toFixed(0)}% similar to ${worst.id} on the same market (fail >= ${NEAR_DUP_FAIL * 100}%). Rewrite around a different, independent fact.`,
+    });
+  } else if (worst.sim >= NEAR_DUP_WARN) {
+    gates.push({
+      key: "near_duplicate",
+      label: "Near-Duplicate vs Own Bundles",
+      status: "warn",
+      detail: `Note is ${(worst.sim * 100).toFixed(0)}% similar to ${worst.id} on the same market. Make sure it adds a fact the other bundle does not.`,
+    });
+  } else {
+    gates.push({
+      key: "near_duplicate",
+      label: "Near-Duplicate vs Own Bundles",
+      status: "pass",
+      detail: `Max similarity ${(worst.sim * 100).toFixed(0)}% vs ${worst.id}; no shared links.`,
+    });
+  }
+
+  // Gate 3c: Local evidence-cutoff guard (never burn a request on a closed market)
+  const cutoffIso =
+    options.marketCutoffAtUtc !== undefined
+      ? options.marketCutoffAtUtc
+      : lookupCachedCutoff(options.rootDir, bundle.marketAddress);
+  const nowMs = options.nowMs ?? Date.now();
+  const cutoffMs = cutoffIso ? Date.parse(cutoffIso) : Number.NaN;
+  if (!cutoffIso || Number.isNaN(cutoffMs)) {
+    gates.push({
+      key: "cutoff_guard",
+      label: "Evidence Cutoff Guard",
+      status: "warn",
+      detail: "Market cutoff unknown locally — run `npm run cli -- markets` to cache evidenceCutoffAt.",
+    });
+  } else if (cutoffMs <= nowMs) {
+    gates.push({
+      key: "cutoff_guard",
+      label: "Evidence Cutoff Guard",
+      status: "fail",
+      detail: `Evidence cutoff ${cutoffIso} has passed (${Math.round((nowMs - cutoffMs) / 60000)} min ago). Submitting now would be refused.`,
+    });
+  } else {
+    const minsLeft = Math.round((cutoffMs - nowMs) / 60000);
+    gates.push({
+      key: "cutoff_guard",
+      label: "Evidence Cutoff Guard",
+      status: minsLeft < 10 ? "warn" : "pass",
+      detail: `${minsLeft} min left before evidence cutoff ${cutoffIso}${minsLeft < 10 ? " — judging queue may not finish in time" : ""}.`,
+    });
   }
 
   // Gate 4: 1-Side Directional Lock

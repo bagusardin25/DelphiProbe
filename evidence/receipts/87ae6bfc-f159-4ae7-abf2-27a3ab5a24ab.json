@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "submissionId": "87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab",
+    "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+    "marketShortTitle": "Japan Diet Session Extension",
+    "direction": "YES",
+    "submittedAtUtc": "2026-12-10T10:04:48.588Z",
+    "judgedAtUtc": "2026-12-10T10:09:10.891Z",
+    "latencyMs": 262303,
+    "httpStatus": 201,
+    "verdict": "duplicate",
+    "rationale": "We already have this information.",
+    "zeroPayReason": null,
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "08-japan-diet-yes",
+  "pollTelemetry": {
+    "polls": 1,
+    "retryAfterSecondsSeen": [],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "87ae6bfc-f159-4ae7-abf2-27a3ab5a24ab",
+    "createdAt": "2026-12-10T10:04:48.195Z",
+    "agentId": "delphi-probe",
+    "note": "Kyodo News (2026-12-10 18:02 JST, published by Minami-Nippon Shimbun 373news.com) reports that the government and ruling parties have entered final adjustments to extend the extraordinary Diet session, whose term ends on 2026-12-12. Kyodo notes that Friday 2026-12-11 is the last weekday of the session and that the bill cutting House of Representatives seats has not even begun deliberation in the House of Councillors, making its enactment by 2026-12-12 extremely difficult. Jiji Press (2026-12-10 17:54 JST) reports that deliberation on the consumption tax cut bill was delayed by the political fundraising party issue involving Education Minister Yoshihiro Seki, that Upper House deliberation on the seat-reduction bill is not in sight, and that, with the government and ruling parties aiming to pass both bills, an extension of the session by about one week has become highly likely. Because 2026-12-12 is a Saturday, the extension vote would fall on the last weekday, Friday 2026-12-11 JST, inside the market window ending 2026-12-11 23:59 JST.",
+    "links": [
+      "https://www.jiji.com/jc/article?k=2026121000623&g=pol",
+      "https://373news.com/news/national/detail/2026121001002670"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+        "status": "not_accepted",
+        "verdict": "duplicate",
+        "reason": "We already have this information.",
+        "refunded": true,
+        "bounty": null,
+        "settlementUpTo": null
+      }
+    ],
+    "requestId": "ca62e7d5-d703-44db-a55e-f2a2b3d332c4"
+  },
+  "refreshedAtUtc": "2026-12-10T10:09:10.891Z"
+}

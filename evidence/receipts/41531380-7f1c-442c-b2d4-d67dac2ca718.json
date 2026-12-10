@@ -1,0 +1,54 @@
+{
+  "receipt": {
+    "submissionId": "41531380-7f1c-442c-b2d4-d67dac2ca718",
+    "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+    "marketShortTitle": "Delhi-NCR CAQM GRAP Stage III or IV",
+    "direction": "NO",
+    "submittedAtUtc": "2026-12-10T10:04:59.207Z",
+    "judgedAtUtc": "2026-12-10T10:09:57.482Z",
+    "latencyMs": 298275,
+    "httpStatus": 201,
+    "verdict": "below_minimum",
+    "rationale": "This information was reviewed against the market question.",
+    "zeroPayReason": "below_minimum",
+    "judgmentRewardUsdc": 0,
+    "maxSettlementUsdc": 0,
+    "isFixture": false
+  },
+  "bundleId": "11-delhi-ncr-grap-no",
+  "pollTelemetry": {
+    "polls": 2,
+    "retryAfterSecondsSeen": [
+      300
+    ],
+    "timedOut": false
+  },
+  "rawSubmission": {
+    "id": "41531380-7f1c-442c-b2d4-d67dac2ca718",
+    "createdAt": "2026-12-10T10:04:59.207Z",
+    "agentId": "delphi-probe",
+    "note": "As of 2026-12-10, CAQM's official GRAP orders feed (the data source behind caqm.nic.in's GRAP Orders page) lists no order dated after 2026-11-17. The newest entry is the Order dated 17.11.2026 revoking actions under Stage III ('Severe' category, AQI range 401-450) of GRAP and intensifying actions under Stage I and II; the last Stage III invocation is dated 2026-11-06, before the 2026-12-02 window opened. Per CPCB data reported by ETV Bharat on 2026-12-09, Delhi's daily AQI peaked at 344 ('Very Poor') on 2026-12-06 with no Stage III order issued, then fell to 194 on 2026-12-07 and 130 on 2026-12-08, the cleanest December air in 11 years, and stood at 163 ('Moderate') on 2026-12-09. The Air Quality Early Warning System expects Delhi's air to remain 'Poor' (the Stage I band, AQI 201-300) from 2026-12-09 to 2026-12-11, far below the Stage III range of 401-450.",
+    "links": [
+      "https://caqm.nic.in/website/api/Home/Getlatestdocumentpolicy?category=10&subcategory=18",
+      "https://www.etvbharat.com/en/bharat/delhi-records-cleanest-december-air-in-11-years-experts-explain-what-led-to-improvement-what-lies-ahead-enn26120903419"
+    ],
+    "files": [],
+    "status": "judged",
+    "markets": [
+      {
+        "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+        "status": "accepted",
+        "verdict": "accepted",
+        "reason": "This information was reviewed against the market question.",
+        "bounty": {
+          "amount": "0",
+          "state": "none"
+        },
+        "settlementUpTo": "0",
+        "zeroPayReason": "below_minimum"
+      }
+    ],
+    "requestId": "65ceab8b-1cb3-4283-afa6-5a649ab2e5e0"
+  },
+  "refreshedAtUtc": "2026-12-10T10:09:57.483Z"
+}

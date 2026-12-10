@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type {
   AuditFinding,
@@ -50,7 +50,8 @@ export function computeQualification(receipts: SubmissionReceipt[]): Qualificati
     (r) => r.verdict !== "queued" && r.verdict !== "manipulation"
   );
   const distinctMarkets = new Set(judged.map((r) => r.marketAddress.toLowerCase())).size;
-  const accepted = judged.filter((r) => r.verdict === "accepted");
+  // "below_minimum" is an accepted verdict that paid 0 (API status "accepted", zeroPayReason below_minimum)
+  const accepted = judged.filter((r) => r.verdict === "accepted" || r.verdict === "below_minimum");
   const totalJudgmentUsdc = Number(
     judged.reduce((s, r) => s + r.judgmentRewardUsdc, 0).toFixed(4)
   );
@@ -95,11 +96,42 @@ export function buildLiveSnapshot(rootDir: string): OpsSnapshot {
   const auditFile = readJsonSafe<{ findings?: AuditFinding[] }>(
     resolve(rootDir, "evidence", "audit", "findings.json")
   );
+  const feedbackSubmitted = readJsonSafe<{
+    submitted?: Array<{ id: string; feedbackId: string; createdAt: string }>;
+  }>(resolve(rootDir, "evidence", "feedback", "submitted.json"));
+
+  const submittedById = new Map(
+    (feedbackSubmitted?.submitted ?? []).map((s) => [s.id, s])
+  );
+  const mergedFindings: AuditFinding[] = (auditFile?.findings ?? []).map((f) => {
+    const match = submittedById.get(f.id);
+    return match
+      ? { ...f, status: "submitted", feedbackId: match.feedbackId, submittedAtUtc: match.createdAt }
+      : f;
+  });
 
   const bundles = loadBundles(rootDir);
   const preflights = loadPreflights(rootDir);
   const receipts = loadSavedReceipts(rootDir);
   const qualification = computeQualification(receipts);
+
+  const evidenceDir = resolve(rootDir, "evidence");
+  if (existsSync(evidenceDir)) {
+    try {
+      mkdirSync(evidenceDir, { recursive: true });
+      writeFileSync(
+        resolve(evidenceDir, "qualification-summary.json"),
+        JSON.stringify(
+          { generatedAtUtc: new Date().toISOString(), qualification },
+          null,
+          2
+        ) + "\n",
+        "utf8"
+      );
+    } catch {
+      // ignore read-only environments
+    }
+  }
 
   const limits: LimitsSummary = limitsFile?.limits ?? {
     hourlyRemaining: 0,
@@ -122,6 +154,6 @@ export function buildLiveSnapshot(rootDir: string): OpsSnapshot {
     bundles,
     preflights,
     receipts,
-    findings: auditFile?.findings ?? [],
+    findings: mergedFindings,
   };
 }

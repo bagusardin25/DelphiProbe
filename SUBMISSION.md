@@ -1,6 +1,6 @@
 # SUBMISSION — Agent Arena Competition: Evidence Mining (Delphi / Gensyn)
 
-> v1 skeleton written at P4 and filled in as the live runs and audits complete. Judge-facing language: **English**.
+> Judge-facing submission kit. Live numbers are filled in from `evidence/` receipts; anything not yet run is marked *not yet*.
 > Note: This competition has two live API submission surfaces (`POST https://delphi.fyi/v1/submissions` and `POST https://feedback.delphi.fyi/v1/feedback`) plus an optional DoraHacks Build entry. Character limits for the official Feedback API fields are tracked below.
 
 | Field | Limit | Count | Text |
@@ -9,7 +9,7 @@
 | Tagline | 120 chars | 112/120 | Precision local-language Delphi evidence miner with pre-flight fetch validation & reproducible API audit engine. |
 | Short description | 280 chars | 252/280 | DelphiProbe mines primary non-English & registry facts on live Delphi markets via `@gensyn-ai/gensyn-delphi-sdk`, validates basic-fetch reachability & directional lock pre-submit, and converts wire-level traces into reproducible Feedback Bounty reports. |
 | Track(s) | — | — | Feedback Bounties (`5 × $250`), Direct Per-Evidence USDC.e Bounties, Main Leaderboard Qualification (`≥10 judged / ≥3 markets`) |
-| Delphi Profile Wallet | 42 chars (`0x...`) | TBD | *Filled by user privately (not committed to public repo)* |
+| Delphi Profile Wallet | 42 chars (`0x...`) | 42/42 | Registered on DoraHacks (kept out of the public repo) |
 | Repository URL | Optional | Public | https://github.com/bagusardin25/DelphiProbe |
 | Live demo URL | Optional | Live | https://delphi-agent-competition2.vercel.app |
 | Video URL | Not required | N/A | Not required by competition rules |
@@ -19,12 +19,14 @@
 
 | # | Area | Title (`≤120` chars) | Char count | Proof (`submissionId` / trace) | Status |
 |---|---|---|---|---|---|
-| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 1808/4000 | `evidence/audit/sdk-diff.json` | Approved (ready for G6) |
-| 2 | `markets` | `markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp` (96/120) | 1227/4000 | `evidence/markets/latest.json` | Approved (ready for G6) |
-| 3 | `docs` | `DoraHacks Detail contradicts skill.md on 3-item cap, sync SLA, and links a login-gated ToS PDF` (94/120) | 1295/4000 | `COMPETITION_DETAIL.md §6, §13` | Approved (ready for G6) |
-| 4 | `keys` | `Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction` (99/120) | 1281/4000 | `COMPETITION_DETAIL.md §6–7` | Approved (ready for G6) |
-| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 976/4000 | `evidence/markets/latest.json` | Approved (ready for G6) |
-| 6 | `judging` | `Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum` (112/120) | 1553/4000 | `evidence/preflight/*.json` | Approved (ready for G6) |
+| 1 | `api` | `@gensyn-ai/gensyn-delphi-sdk@2.6.2 omits standing/duplicateRefundsLeft & misclassifies WAF 403` (94/120) | 2020/4000 | `evidence/audit/sdk-diff.json` | Drafted (final review before sending) |
+| 2 | `markets` | `markets.json can expose stale evidenceOpen: true past evidenceCutoffAt without a cache timestamp` (96/120) | 1227/4000 | `evidence/markets/latest.json` | Drafted (final review before sending) |
+| 3 | `docs` | `DoraHacks Detail contradicts skill.md on the 3-item cap and sync time, and links a different ToS than /v1/terms` (111/120) | 1913/4000 | `COMPETITION_DETAIL.md §6, §13` | Drafted (final review before sending) |
+| 4 | `keys` | `Auth header & dual-wallet split between /v1/submissions and feedback.delphi.fyi causes 403 friction` (99/120) | 1317/4000 | `COMPETITION_DETAIL.md §6–7 & DoraHacks Q&A` | Drafted (final review before sending) |
+| 5 | `site` | `competition.delphi.fyi/markets cards show static 20/30 starting pots instead of potsRemaining` (93/120) | 998/4000 | `RESEARCH.md §3 & evidence/markets/latest.json` | Drafted (final review before sending) |
+| 6 | `judging` | `Official dataSources return HTTP 403/492 on basic fetch, yet receipts hide fetch status & overload below_minimum` (112/120) | 1693/4000 | `submissionId 41531380-7f1c-442c-b2d4-d67dac2ca718` | Drafted (final review before sending) |
+| 7 | `api` | `SDK 2.6.2 waitForSubmission throws "Timed out" at once when Retry-After exceeds its remaining budget` (100/120) | 1624/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Drafted (final review before sending) |
+| 8 | `judging` | `duplicate verdicts return only "We already have this information." with no source or timestamp` (94/120) | 1325/4000 | `submissionId 21269bb8-46be-4ad0-b58c-4d62cf1afe99` | Drafted (final review before sending) |
 
 ## Inspiration / Problem
 
@@ -45,36 +47,49 @@ Built as a lean TypeScript CLI + local React/Vite Ops Console on Node.js 22 usin
 
 | Primitive | What runs | Proof link |
 |---|---|---|
-| `@gensyn-ai/gensyn-delphi-sdk@^2.4.1` (`EvidenceClient`) | `getLimits`, `getTerms`, `acceptTerms`, `getEntryState`, `submitEvidence`, `waitForSubmission`, `listSubmissions` | `evidence/receipts/` *(populated in P7)* |
-| `https://competition.delphi.fyi/markets.json` | Dynamic market discovery + stale-cutoff discrepancy detection | `evidence/markets/` *(populated in P7)* |
-| `https://feedback.delphi.fyi/v1/feedback` | Reproducible engineering feedback submissions (`5 × $250` Feedback Bounties) | `evidence/feedback/mine.json` *(populated in P11)* |
+| `@gensyn-ai/gensyn-delphi-sdk@^2.4.1` (`EvidenceClient`) | `getLimits`, `getTerms`, `acceptTerms`, `getEntryState`, `submitEvidence`, `waitForSubmission`, `listSubmissions` | `evidence/receipts/` — 11 live Mainnet receipts (2026-12-10) |
+| `https://competition.delphi.fyi/markets.json` | Dynamic market discovery + stale-cutoff discrepancy detection | `evidence/markets/latest.json` (captured 2026-12-10) |
+| `https://feedback.delphi.fyi/v1/feedback` | Reproducible engineering feedback submissions (`5 × $250` Feedback Bounties) | `evidence/feedback/mine.json` *(not yet: written after the reports are sent)* |
 
 ## Criterion → evidence → verify by
 
 | Criterion | Evidence | Verify by (link / command) |
 |---|---|---|
-| Forecast-Moving Info Value | Live `submissionId` receipts & USDC.e payouts (`evidence/receipts/`) | `npm run cli -- status` |
+| Forecast-Moving Info Value | 11 live `submissionId` receipts (4 accepted, $0.00 so far) in `evidence/receipts/` | `npm run cli -- status` / `npm run cli -- refresh` |
 | Verification, Novelty & Anti-Dup | Pre-flight reports + live acceptance rate (`evidence/preflight/`) | `npm run verify` |
-| Feedback Bounty Quality | 5–8 reproducible reports (`201` receipts + `GET ?mine=1`) | `evidence/feedback/mine.json` |
+| Feedback Bounty Quality | 8 reproducible reports (sent after final review; `201` receipts + `GET ?mine=1` then saved) | `evidence/audit/findings.json` |
 | Rule Compliance & Qualification | `≥10` judged submissions across `≥3` markets, `0` opposing-side locks, `0` manipulation | `evidence/qualification-summary.json` |
 
 ## Challenges we ran into
 
-*(To be updated after P7 live execution and P8 testing.)*
+- **Late entry:** we joined on Day 15/16 with 8 of 107 markets still open and cutoffs 2–14 hours away, so every submission had to be right the first time.
+- **Draft facts that did not survive checking:** our first bundle drafts contained details that were wrong or unsupported once checked against the sources (e.g. a 151-of-300 impeachment threshold that is really 150 of 299 sitting members, a 261-page motion that is reported as 269 pages, a Node.js release date off by two days versus `index.json`). Every note is now rebuilt only from text we found in the linked page's raw HTML.
+- **Official sources a basic fetcher cannot read:** `main.knesset.gov.il` returns HTTP 492 and several government portals return 403 or JavaScript shells, so the validator now blocks bundles whose every link fails and pushes us to deep permalinks that pass.
+- **Root-homepage links:** our early bundles cited homepages (`fide.com/`, `assembly.go.kr/en/main.do`); a new pre-flight gate rejects these.
+- **Access sync:** `/v1/limits` returned 404 for about 18 minutes after DoraHacks registration (09:33 → 09:51 UTC).
+- **Priced facts:** 7 of our 11 live submissions were judged `duplicate` ("We already have this information."): on the last day the forecaster already had the mainstream reporting (e.g. the Korean impeachment vote result about an hour after it passed). The 4 accepted ones paid 0 (`below_minimum`).
+- **SDK timeout bug:** `waitForSubmission` threw "Timed out" one second after our first live submit because the API answers with `Retry-After: 300`; we replaced it with our own poller (`pollSubmission`) and reported it (Feedback report #7).
 
 ## Accomplishments we're proud of
 
-*(To be updated with measured acceptance rate, USDC.e earned, `submissionId` count, and verified Feedback Bounty receipts.)*
+- **Qualified:** 11 judged submissions across 8 competition markets on 2026-12-10 (minimum is 10 across 3), zero opposing-side submissions, zero manipulation verdicts (`npm run cli -- status`, `evidence/qualification-summary.json`).
+- An 8-gate pre-flight validator that caught root-homepage links, a same-market duplicate bundle and 403-only sources before any slot was spent (`npm run verify`: 12/12).
+- Evidence notes where every number traces to a line in the linked page's raw HTML.
+- Eight reproducible Feedback Bounty reports built from machine-generated traces, three of them tied to live `submissionId`s (`evidence/audit/findings.json`).
+- Live results, stated plainly: 4/11 accepted (36.4%), 7/11 duplicate, **$0.00** judgment rewards so far; settlement rewards, if any, arrive after markets settle.
 
 ## What we learned
 
-*(To be updated after P7–P10.)*
+- Against an AI judge with a basic fetcher, the link matters as much as the fact: a deep permalink that returns HTTP 200 beats a more official page that returns 403.
+- Fact-checking a draft note against raw HTML is cheap and catches errors an LLM-written draft confidently states.
+- Two submissions on one market only pay if they carry independent facts and different sources, so duplicate detection belongs before submission, not after.
 
 ## Honest scope
 
 - **Real:** All live evidence submissions on Delphi Mainnet (`/v1/submissions`), all `markets.json` / `openapi.json` / SDK diagnostics, and all feedback reports sent to `feedback.delphi.fyi`.
-- **Mocked or fixture (labelled in the UI):** Local Ops Console ships with a clearly labelled `DEMO FIXTURE` snapshot (`fixtures/demo-snapshot.json`) so reviewers can test all 3 views and run `npm run verify` without a Mainnet API key.
-- **Not yet:** Live submissions & live feedback POSTs *(pending Gate G2, user API key setup, P6–P7 execution, and Gate G6)*.
+- **Mocked or fixture (labelled in the UI):** Local Ops Console ships with a clearly labelled `DEMO FIXTURE` snapshot (`src/mocks/demoSnapshot.ts`) so reviewers can test all 3 views and run `npm run verify` without a Mainnet API key.
+- **Done live:** 11 evidence submissions on Delphi Mainnet (`evidence/receipts/`).
+- **Not yet:** live feedback POSTs to `feedback.delphi.fyi` (sent after final review).
 
 ## Prior work disclosure
 
@@ -90,6 +105,8 @@ All `DelphiProbe` code was written fresh starting `2026-12-10` using `@gensyn-ai
 
 - Competition Hub: https://competition.delphi.fyi/
 - DoraHacks Event: https://dorahacks.io/hackathon/delphi-agent-competition2/detail
+- Live Ops Console: https://delphi-agent-competition2.vercel.app
+- Repository: https://github.com/bagusardin25/DelphiProbe
 - Local Ops Console: `npm run dev:ui`
 
 ## Post draft (needs the user's OK before posting)

@@ -10,7 +10,8 @@ import {
 import type { EvidenceBundle, LimitsSummary, SubmissionReceipt } from "../shared/types.js";
 import { createEvidenceClient, type DelphiProbeConfig } from "./env.js";
 import { loadLocks, recordDirectionalLock } from "./locks.js";
-import { runPreflight } from "./preflight.js";
+import { canonicalizeUrl, runPreflight } from "./preflight.js";
+import { loadBundles } from "./snapshot.js";
 
 /**
  * Runtime response from GET /v1/limits includes `standing` and `duplicateRefundsLeft`
@@ -126,6 +127,7 @@ function mapSubmissionToReceipt(
     ) ?? sub.markets[0];
 
   const rawVerdict = (m?.verdict ?? sub.status ?? "queued").toLowerCase();
+  const terminalSub = sub.status === "judged" || sub.status === "rejected" || sub.status === "failed" || sub.status === "unmatched";
   let verdict: SubmissionReceipt["verdict"] = "queued";
   if (rawVerdict === "accepted" && m?.zeroPayReason === "below_minimum") {
     verdict = "below_minimum";
@@ -133,9 +135,12 @@ function mapSubmissionToReceipt(
     rawVerdict === "accepted" ||
     rawVerdict === "duplicate" ||
     rawVerdict === "unverifiable" ||
-    rawVerdict === "manipulation"
+    rawVerdict === "manipulation" ||
+    rawVerdict === "rejected"
   ) {
     verdict = rawVerdict;
+  } else if (terminalSub) {
+    verdict = "rejected";
   }
 
   return {
@@ -156,6 +161,80 @@ function mapSubmissionToReceipt(
   };
 }
 
+const TERMINAL_STATUSES = new Set(["judged", "rejected", "failed", "unmatched"]);
+
+export interface PollTelemetry {
+  polls: number;
+  retryAfterSecondsSeen: number[];
+  timedOut: boolean;
+}
+
+/**
+ * Polls GET /v1/submissions/{id} until terminal or until timeoutMs, sleeping
+ * min(Retry-After, maxIntervalMs, time left). Unlike SDK 2.6.2's
+ * waitForSubmission (which throws "Timed out" immediately whenever Retry-After
+ * exceeds the remaining budget), this never throws on timeout: it returns the
+ * last observed state so the receipt can still be saved and refreshed later.
+ */
+export async function pollSubmission(
+  client: ReturnType<typeof createEvidenceClient>,
+  id: string,
+  opts: { timeoutMs?: number; maxIntervalMs?: number } = {}
+): Promise<{ submission: Submission; telemetry: PollTelemetry }> {
+  const deadline = Date.now() + (opts.timeoutMs ?? 300_000);
+  const maxInterval = opts.maxIntervalMs ?? 15_000;
+  const telemetry: PollTelemetry = { polls: 0, retryAfterSecondsSeen: [], timedOut: false };
+  for (;;) {
+    const res = await client.getSubmission(id);
+    telemetry.polls += 1;
+    if (res.meta.retryAfterSeconds !== undefined) telemetry.retryAfterSecondsSeen.push(res.meta.retryAfterSeconds);
+    if (TERMINAL_STATUSES.has(res.data.status)) return { submission: res.data, telemetry };
+    const left = deadline - Date.now();
+    if (left <= 0) {
+      telemetry.timedOut = true;
+      return { submission: res.data, telemetry };
+    }
+    const wanted = (res.meta.retryAfterSeconds ?? 0) * 1000 || 3000;
+    await new Promise((r) => setTimeout(r, Math.max(1000, Math.min(wanted, maxInterval, left))));
+  }
+}
+
+export function writeReceiptFile(
+  rootDir: string,
+  receipt: SubmissionReceipt,
+  extra: Record<string, unknown>
+): string {
+  const receiptsDir = resolve(rootDir, "evidence", "receipts");
+  mkdirSync(receiptsDir, { recursive: true });
+  const receiptPath = resolve(receiptsDir, `${receipt.submissionId}.json`);
+  writeFileSync(receiptPath, JSON.stringify({ receipt, ...extra }, null, 2) + "\n", "utf8");
+  return receiptPath;
+}
+
+/** Re-fetches a submission by id and (re)writes its receipt — used for recovery and refresh. */
+export async function refreshReceipt(
+  config: DelphiProbeConfig,
+  bundle: EvidenceBundle,
+  submissionId: string,
+  opts: { submittedAtUtc?: string; timeoutMs?: number; fetchFn?: typeof fetch } = {}
+): Promise<{ receipt: SubmissionReceipt; receiptPath: string; telemetry: PollTelemetry }> {
+  const client = createEvidenceClient(config, opts.fetchFn);
+  const startMs = Date.now();
+  const { submission, telemetry } = await pollSubmission(client, submissionId, {
+    timeoutMs: opts.timeoutMs ?? 0,
+  });
+  const submittedAtUtc = opts.submittedAtUtc ?? submission.createdAt ?? new Date(startMs).toISOString();
+  const latencyMs = Math.max(0, Date.now() - Date.parse(submittedAtUtc));
+  const receipt = mapSubmissionToReceipt(bundle, submission, submittedAtUtc, latencyMs);
+  const receiptPath = writeReceiptFile(config.rootDir, receipt, {
+    bundleId: bundle.id,
+    pollTelemetry: telemetry,
+    rawSubmission: submission,
+    refreshedAtUtc: new Date().toISOString(),
+  });
+  return { receipt, receiptPath, telemetry };
+}
+
 export async function submitEvidenceBundle(
   config: DelphiProbeConfig,
   bundle: EvidenceBundle,
@@ -164,6 +243,7 @@ export async function submitEvidenceBundle(
     skipNetworkFetch?: boolean;
     fetchFn?: typeof fetch;
     waitTimeoutMs?: number;
+    peerBundles?: EvidenceBundle[];
   } = {}
 ): Promise<{
   mode: "dry-run" | "live";
@@ -178,6 +258,7 @@ export async function submitEvidenceBundle(
     skipNetworkFetch: opts.skipNetworkFetch,
     fetchFn: opts.fetchFn,
     saveReport: true,
+    peerBundles: opts.peerBundles ?? loadBundles(config.rootDir),
   });
 
   if (!preflight.passed) {
@@ -207,9 +288,16 @@ export async function submitEvidenceBundle(
 
   const startMs = Date.now();
   const submittedAtUtc = new Date(startMs).toISOString();
+  const cleanLinks = (bundle.links ?? []).map((u) => {
+    try {
+      return canonicalizeUrl(u);
+    } catch {
+      return u.trim();
+    }
+  });
   const submitRes = await client.submitEvidence({
     note: bundle.note,
-    links: bundle.links,
+    links: cleanLinks,
     files: blobs.length > 0 ? blobs : undefined,
     marketAddress: bundle.marketAddress,
     idempotencyKey: bundle.idempotencyKey,
@@ -219,33 +307,24 @@ export async function submitEvidenceBundle(
   recordDirectionalLock(config.rootDir, bundle.marketAddress, bundle.direction, submitRes.data.id);
 
   let finalSubmission = submitRes.data;
-  if (finalSubmission.status === "queued" || finalSubmission.status === "judging") {
-    const waited = await client.waitForSubmission(finalSubmission.id, {
+  let telemetry: PollTelemetry = { polls: 0, retryAfterSecondsSeen: [], timedOut: false };
+  if (!TERMINAL_STATUSES.has(finalSubmission.status)) {
+    const polled = await pollSubmission(client, finalSubmission.id, {
       timeoutMs: opts.waitTimeoutMs ?? 300_000,
     });
-    finalSubmission = waited.data;
+    finalSubmission = polled.submission;
+    telemetry = polled.telemetry;
   }
 
   const latencyMs = Date.now() - startMs;
   const receipt = mapSubmissionToReceipt(bundle, finalSubmission, submittedAtUtc, latencyMs);
-
-  const receiptsDir = resolve(config.rootDir, "evidence", "receipts");
-  mkdirSync(receiptsDir, { recursive: true });
-  const receiptPath = resolve(receiptsDir, `${receipt.submissionId}.json`);
-  writeFileSync(
-    receiptPath,
-    JSON.stringify(
-      {
-        receipt,
-        entryStateBefore: entryStateRes.data,
-        submitMeta: submitRes.meta,
-        rawSubmission: finalSubmission,
-      },
-      null,
-      2
-    ) + "\n",
-    "utf8"
-  );
+  const receiptPath = writeReceiptFile(config.rootDir, receipt, {
+    bundleId: bundle.id,
+    entryStateBefore: entryStateRes.data,
+    submitMeta: submitRes.meta,
+    pollTelemetry: telemetry,
+    rawSubmission: finalSubmission,
+  });
 
   return {
     mode: "live",

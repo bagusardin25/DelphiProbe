@@ -73,12 +73,27 @@ export function App(): ReactNode {
       >
         <div className="provenance-inner">
           <div className="provenance-left">
-            <StatusBadge tone={dataMode === "live" ? "ok" : "warn"} dot>
-              {dataMode === "live" ? "LIVE MAINNET EVIDENCE" : "DEMO FIXTURE — NOT LIVE"}
+            <StatusBadge
+              tone={
+                dataMode === "live"
+                  ? (snapshot?.receipts.length ?? 0) > 0
+                    ? "ok"
+                    : "accent"
+                  : "warn"
+              }
+              dot
+            >
+              {dataMode === "live"
+                ? (snapshot?.receipts.length ?? 0) > 0
+                  ? "LIVE MAINNET EVIDENCE"
+                  : "LIVE PUBLIC PROBES · 0 MAINNET RECEIPTS"
+                : "DEMO FIXTURE — NOT LIVE"}
             </StatusBadge>
             <span>
               {dataMode === "live"
-                ? "Reading verified traces from local evidence/ directory."
+                ? (snapshot?.receipts.length ?? 0) > 0
+                  ? "Showing verified live Mainnet receipts & audit traces."
+                  : "Showing real live markets.json, HTTP preflights & SDK audit findings (0 Mainnet receipts logged yet)."
                 : "Observed markets.json + audit findings with simulated preflight/receipt fixtures. Zero API key or spend required."}
             </span>
           </div>

@@ -3,11 +3,11 @@
   "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
   "marketShortTitle": "FIDE World Chess >= 7.5 pts (No Tiebreaks)",
   "direction": "YES",
-  "checkedAtUtc": "2026-12-10T08:15:04.005Z",
+  "checkedAtUtc": "2026-12-10T10:04:36.778Z",
   "passed": true,
   "itemCount": 3,
   "maxItems": 3,
-  "noteChars": 582,
+  "noteChars": 959,
   "maxNoteChars": 8000,
   "gates": [
     {
@@ -20,13 +20,31 @@
       "key": "note_length",
       "label": "Note Length (<= 8,000 chars)",
       "status": "pass",
-      "detail": "582/8,000 chars; dated primary facts detected."
+      "detail": "959/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
     },
     {
       "key": "basic_fetch",
       "label": "Non-Browser Basic Fetch",
       "status": "pass",
       "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "No other local bundle targets this market."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "235 min left before evidence cutoff 2026-12-10T14:00:00.000Z."
     },
     {
       "key": "directional_lock",
@@ -43,23 +61,23 @@
   ],
   "basicFetchChecks": [
     {
-      "url": "https://worldchampionship.fide.com/",
-      "httpStatus": 200,
-      "reachable": true,
-      "jsWallSuspected": false,
-      "contentType": "text/html; charset=utf-8",
-      "latencyMs": 267,
-      "note": "HTTP 200 readable by basic non-browser fetcher."
-    },
-    {
-      "url": "https://www.fide.com/",
+      "url": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-12-sindarov-scores-crucial-birthday-victory/",
       "httpStatus": 200,
       "reachable": true,
       "jsWallSuspected": false,
       "contentType": "text/html; charset=UTF-8",
-      "latencyMs": 2661,
+      "latencyMs": 1008,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=UTF-8",
+      "latencyMs": 825,
       "note": "HTTP 200 readable by basic non-browser fetcher."
     }
   ],
-  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fide-01."
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-fide-02."
 }

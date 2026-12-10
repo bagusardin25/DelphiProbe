@@ -22,11 +22,20 @@ export interface FeedbackValidationResult {
   bodyBytes: number;
 }
 
+export function buildFeedbackText(finding: AuditFinding): string {
+  const base = (finding.text ?? "").trim();
+  const repro = (finding.reproCommand ?? "").trim();
+  if (!repro || base.includes("Repro:")) return base;
+  const combined = `${base}\n\nRepro:\n${repro}`;
+  return combined.length <= 4000 ? combined : base;
+}
+
 export function validateFeedbackPayload(
   finding: AuditFinding,
   issuedWallet: string
 ): FeedbackValidationResult {
   const errors: string[] = [];
+  const fullText = buildFeedbackText(finding);
   if (!WALLET_REGEX.test(issuedWallet)) {
     errors.push(
       `Invalid DELPHI_ISSUED_WALLET ('${issuedWallet || "<empty>"}'). Must be 0x + 40 hex chars matching "Issued to wallet" on https://api-access.delphi.fyi.`
@@ -38,8 +47,8 @@ export function validateFeedbackPayload(
   if (!finding.title || finding.title.length > 120) {
     errors.push(`Title must be 1-120 chars (got ${finding.title?.length ?? 0}).`);
   }
-  if (!finding.text || finding.text.length < 1 || finding.text.length > 4000) {
-    errors.push(`Text must be 1-4000 chars (got ${finding.text?.length ?? 0}).`);
+  if (!fullText || fullText.length < 1 || fullText.length > 4000) {
+    errors.push(`Text (including Repro) must be 1-4000 chars (got ${fullText.length}).`);
   }
   const payload = buildFeedbackRequestBody(finding, issuedWallet);
   const bodyBytes = Buffer.byteLength(JSON.stringify(payload), "utf8");
@@ -57,7 +66,7 @@ export function buildFeedbackRequestBody(
     wallet: issuedWallet,
     area: finding.area,
     title: finding.title,
-    text: finding.text,
+    text: buildFeedbackText(finding),
     topic: "agent-competition-evidence-mining",
   };
   if (finding.marketId) body.marketId = finding.marketId;

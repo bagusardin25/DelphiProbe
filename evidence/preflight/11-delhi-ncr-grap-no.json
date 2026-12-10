@@ -1,0 +1,83 @@
+{
+  "bundleId": "11-delhi-ncr-grap-no",
+  "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+  "marketShortTitle": "Delhi-NCR CAQM GRAP Stage III or IV",
+  "direction": "NO",
+  "checkedAtUtc": "2026-12-10T10:04:58.955Z",
+  "passed": true,
+  "itemCount": 3,
+  "maxItems": 3,
+  "noteChars": 868,
+  "maxNoteChars": 8000,
+  "gates": [
+    {
+      "key": "item_cap",
+      "label": "Total Item Cap (<= 3)",
+      "status": "pass",
+      "detail": "1 note + 2 links + 0 files = 3/3 items (compliant with skill.md)."
+    },
+    {
+      "key": "note_length",
+      "label": "Note Length (<= 8,000 chars)",
+      "status": "pass",
+      "detail": "868/8,000 chars; dated primary facts detected."
+    },
+    {
+      "key": "root_url",
+      "label": "Deep Source Links (no homepages)",
+      "status": "pass",
+      "detail": "2/2 link(s) point to a specific page, record or dataset."
+    },
+    {
+      "key": "basic_fetch",
+      "label": "Non-Browser Basic Fetch",
+      "status": "pass",
+      "detail": "2/2 URL(s) returned readable HTTP 2xx on basic non-browser fetch."
+    },
+    {
+      "key": "near_duplicate",
+      "label": "Near-Duplicate vs Own Bundles",
+      "status": "pass",
+      "detail": "No other local bundle targets this market."
+    },
+    {
+      "key": "cutoff_guard",
+      "label": "Evidence Cutoff Guard",
+      "status": "pass",
+      "detail": "505 min left before evidence cutoff 2026-12-10T18:30:00.000Z."
+    },
+    {
+      "key": "directional_lock",
+      "label": "1-Side Directional Lock",
+      "status": "pass",
+      "detail": "Market 0x2a157ad1... is unlocked; will lock to NO on submit."
+    },
+    {
+      "key": "waf_and_rules",
+      "label": "WAF & Anti-Manipulation Lint",
+      "status": "pass",
+      "detail": "No prompt-injection, judge instructions, agent working notes, or SQL-WAF triggers detected."
+    }
+  ],
+  "basicFetchChecks": [
+    {
+      "url": "https://caqm.nic.in/website/api/Home/Getlatestdocumentpolicy?category=10&subcategory=18",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "application/json; charset=utf-8",
+      "latencyMs": 581,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    },
+    {
+      "url": "https://www.etvbharat.com/en/bharat/delhi-records-cleanest-december-air-in-11-years-experts-explain-what-led-to-improvement-what-lies-ahead-enn26120903419",
+      "httpStatus": 200,
+      "reachable": true,
+      "jsWallSuspected": false,
+      "contentType": "text/html; charset=utf-8",
+      "latencyMs": 132,
+      "note": "HTTP 200 readable by basic non-browser fetcher."
+    }
+  ],
+  "recommendation": "READY TO SUBMIT via EvidenceClient.submitEvidence with Idempotency-Key delphiprobe-20261210-delhi-grap-02."
+}

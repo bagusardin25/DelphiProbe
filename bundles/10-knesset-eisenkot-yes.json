@@ -3,14 +3,14 @@
   "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
   "marketShortTitle": "Knesset Confidence Vote (Gadi Eisenkot)",
   "direction": "YES",
-  "primaryLanguage": "HE",
-  "sourceTier": "legislative_record",
-  "note": "The Israeli Knesset plenum is scheduled to convene at 17:30 local time on Thursday, 2026-12-10 (15:30 UTC, 20.5 hours before the Dec 11 12:00 UTC deadline) for the confidence vote on Israel's 38th government led by Prime Minister-designate Gadi Eisenkot (Yashar party). Eisenkot formally announced coalition formation after signing a breakthrough coalition agreement with United Torah Judaism (UTJ), breaking UTJ's longstanding alliance with Benjamin Netanyahu, alongside expected support from coalition partners and Ra'am toward the required simple majority.",
+  "primaryLanguage": "EN / HE",
+  "sourceTier": "local_media",
+  "note": "JFeed (published 2026-12-10 08:17 UTC) reports the Knesset is expected to convene on Thursday 2026-12-10 at 5:30 p.m. Israel time (15:30 UTC), about 20.5 hours before the market's 2026-12-11 12:00 UTC deadline, for the confidence vote on the new government led by Gadi Eisenkot. Its whip count: 58 expected in favor (Yashar 20, The Democrats 8, Yisrael Beiteinu 6, six MKs who broke from Naftali Bennett, United Torah Judaism 5, Yesh Atid 5, and Ra'am 8 supporting from outside the coalition) versus 50 against (Likud 27, Otzma Yehudit 7, Religious Zionism-Zehut 6, Shas 6, plus Bennett, Elyasaf Peretz, Meir Porush and Eliakim Stark), with the Joint List's 11 MKs expected to abstain. A confidence vote needs only more yes than no votes, not 61, so the projected result is 58-50 in favor. The i24NEWS live blog (entries dated 2026-12-10) confirms a 5:30pm local-time confidence vote and swearing-in, and states Eisenkot announced his minority coalition on Sunday 2026-12-06, added a United Torah Judaism deal on Wednesday 2026-12-09, and expects Ra'am support; the ministers are sworn in if they win a majority of votes cast.",
   "links": [
-    "https://main.knesset.gov.il",
-    "https://www.timesofisrael.com"
+    "https://www.jfeed.com/news-israel/eisenkot-government-knesset-confidence-vote",
+    "https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog"
   ],
   "files": [],
-  "idempotencyKey": "delphiprobe-20261210-il-knesset-01",
-  "createdAtUtc": "2026-12-10T08:12:45.000Z"
+  "idempotencyKey": "delphiprobe-20261210-il-knesset-02",
+  "createdAtUtc": "2026-12-10T10:15:00.000Z"
 }
